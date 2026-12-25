@@ -583,6 +583,35 @@
   mobileMq.addEventListener?.('change', syncIndustryA11y);
 
   /* -------------------------------------------------------------------------
+     Selected Work Horizontal Slider Controls (Desktop/Tablet)
+     ------------------------------------------------------------------------- */
+  const workSlider = document.getElementById('workSlider');
+  const workPrevBtn = document.getElementById('workPrevBtn');
+  const workNextBtn = document.getElementById('workNextBtn');
+
+  const updateWorkArrows = () => {
+    if (!workSlider || !workPrevBtn || !workNextBtn) return;
+    const maxScroll = workSlider.scrollWidth - workSlider.clientWidth;
+    workPrevBtn.disabled = workSlider.scrollLeft <= 4;
+    workNextBtn.disabled = workSlider.scrollLeft >= maxScroll - 4;
+  };
+
+  const slideWorkBy = (dir) => {
+    if (!workSlider) return;
+    const card = workSlider.querySelector('.case-card');
+    const step = card ? card.offsetWidth + 22 : workSlider.clientWidth * 0.5;
+    workSlider.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  if (workSlider && workPrevBtn && workNextBtn) {
+    workPrevBtn.addEventListener('click', () => slideWorkBy(-1));
+    workNextBtn.addEventListener('click', () => slideWorkBy(1));
+    workSlider.addEventListener('scroll', updateWorkArrows, { passive: true });
+    window.addEventListener('resize', updateWorkArrows);
+    updateWorkArrows();
+  }
+
+  /* -------------------------------------------------------------------------
      Detail Modal
      ------------------------------------------------------------------------- */
   const modal = document.getElementById('detailModal');

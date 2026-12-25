@@ -23,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 
   <script>
     if ('scrollRestoration' in history) {
@@ -763,15 +763,25 @@
          ========================================================= -->
     <section id="work" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">Selected work</span>
-          <h2 class="section-title">Products we've shipped.</h2>
-          <p class="section-lead">
-            A few of the forty. Numbers are real, names are sometimes not — we respect NDAs.
-          </p>
+        <div class="work-head-row reveal">
+          <div class="section-header">
+            <span class="section-kicker">Selected work</span>
+            <h2 class="section-title">Products we've shipped.</h2>
+            <p class="section-lead">
+              A few of the forty. Numbers are real, names are sometimes not — we respect NDAs.
+            </p>
+          </div>
+          <div class="work-nav-btns" aria-label="Slide products">
+            <button type="button" class="work-arrow-btn" id="workPrevBtn" aria-label="Previous project" disabled>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="work-arrow-btn" id="workNextBtn" aria-label="Next project">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
         </div>
 
-        <div class="work-grid">
+        <div class="work-grid" id="workSlider">
           <article class="case-card reveal">
             <div class="card-accent-line"></div>
             <div class="case-media">
@@ -1344,7 +1354,7 @@
     </svg>
   </button>
 
-  <script src="js/main.js?v=8"></script>
+  <script src="js/main.js?v=11"></script>
 </body>
 
 </html>

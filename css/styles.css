@@ -2954,6 +2954,58 @@ button, input, select, textarea {
     gap: 14px;
   }
 
+  /* Mobile Selected Work: sleek horizontal swipeable showcase rail */
+  .work-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    align-items: stretch;
+    margin: 0 -18px;
+    padding: 0 18px 10px;
+    gap: 14px;
+  }
+
+  .work-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .work-grid .case-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work-grid .case-body {
+    padding: 20px;
+  }
+
+  .work-grid .case-title {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .work-grid .case-desc {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .work-grid .case-metrics {
+    padding: 14px 0;
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+
+  .work-grid .metric-val {
+    font-size: 19px;
+  }
+
+  .work-grid .metric-label {
+    font-size: 10px;
+  }
+
   /* Mobile hardware gallery: sleek horizontal swipe strip */
   .hardware-gallery {
     margin-top: 40px;

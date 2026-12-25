@@ -235,12 +235,6 @@
       if (active) {
         void t.offsetWidth;
         t.classList.add('is-active');
-        // Gently center active tab inside the horizontal swipe rail on mobile
-        if (window.innerWidth <= 640 && t.parentElement) {
-          const rail = t.parentElement;
-          const targetLeft = t.offsetLeft - (rail.clientWidth - t.offsetWidth) / 2;
-          rail.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-        }
       }
     });
 

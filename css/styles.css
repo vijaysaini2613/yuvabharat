@@ -2763,55 +2763,46 @@ button, input, select, textarea {
     line-height: 1.25;
   }
 
-  /* Native App-Style Horizontal Swipeable Carousel Tab Rail */
+  /* Exact nvidia.com Mobile Slide Indicators: 6 clean green progress lines (no topic text) */
   .nv-tabs-wrap {
-    padding: 14px 0 12px;
-    border-top: 1px solid var(--border);
+    padding: 4px 18px 14px;
+    border-top: none;
   }
 
   .nv-carousel-tabs {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 12px;
-    padding: 0 18px 6px;
-  }
-
-  .nv-carousel-tabs::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    padding: 0;
+    overflow: visible;
   }
 
   .nv-tab {
-    flex: 0 0 68%;
-    scroll-snap-align: start;
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    padding: 0 14px 12px;
-    border-radius: 2px;
-    transition: border-color var(--transition), background-color var(--transition);
+    background: transparent;
+    border: none;
+    padding: 12px 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
   }
 
   .nv-tab.is-active {
-    background: var(--surface);
-    border-color: var(--nv-green);
-    box-shadow: 0 6px 16px rgba(118, 185, 0, 0.12);
+    background: transparent;
+    border: none;
+    box-shadow: none;
   }
 
   .nv-tab-track {
-    margin: 0 -14px 10px;
-    width: calc(100% + 28px);
+    margin: 0;
+    width: 100%;
+    height: 3.5px;
+    background: var(--track-bg);
   }
 
-  .nv-tab-kicker {
-    font-size: 11.5px;
-    letter-spacing: 0.02em;
-  }
-
+  .nv-tab-kicker,
   .nv-tab-title {
-    font-size: 12.5px;
-    -webkit-line-clamp: 2;
+    display: none;
   }
 
   /* Clean symmetric 2x2 Stats Bar */

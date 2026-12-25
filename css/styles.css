@@ -2577,19 +2577,34 @@ button, input, select, textarea {
   }
 
   .nv-video-mobile-copy {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
     width: 100%;
-    padding: 24px 20px 24px;
+    padding: 20px 20px 18px;
+  }
+
+  .nv-mobile-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
   }
 
   .nv-slide-grid {
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    grid-template-columns: 1fr;
-    gap: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
     padding-top: 24px;
-    padding-bottom: 24px;
+    padding-bottom: 18px;
   }
 
   .nv-slide-copy,
@@ -2627,7 +2642,7 @@ button, input, select, textarea {
   }
 
   .nv-video-mobile-copy {
-    padding: 24px 18px 22px;
+    padding: 20px 18px 14px;
   }
 
   .site-header {
@@ -2701,10 +2716,11 @@ button, input, select, textarea {
     font-size: 14px;
   }
 
-  /* Crisp scaled lockups — zero horizontal clipping on 375px */
+  /* Crisp scaled lockups — balanced height matching 16:9 photo slides so zero empty gap */
   .nv-lockup {
     gap: 18px;
-    padding: 16px 12px;
+    padding: 24px 16px;
+    min-height: 176px;
     background: var(--bg-alt);
     border: 1px solid var(--border);
     border-radius: 2px;

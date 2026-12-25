@@ -403,20 +403,24 @@ button, input, select, textarea {
   position: relative;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .nv-hero-stage {
   position: relative;
   display: grid;
   align-items: stretch;
-  min-height: 520px;
+  min-height: 0;
 }
 
 .nv-slide {
   grid-area: 1 / 1;
   display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: stretch;
+  width: 100%;
+  min-width: 0;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -429,17 +433,20 @@ button, input, select, textarea {
   pointer-events: auto;
 }
 
-/* Slide 0: Full-Width Inline Video Banner directly under the white Navbar */
+/* Slide 0: Full-Width Inline Video Banner directly under the white Navbar (zoom-safe native aspect ratio) */
 .nv-slide-video {
   padding: 0;
   width: 100%;
+  justify-content: center;
   background: #000000;
 }
 
 .nv-video-banner {
   position: relative;
   width: 100%;
-  height: 520px;
+  aspect-ratio: 1280 / 520;
+  max-height: 580px;
+  height: auto;
   background: #000000;
   display: flex;
   align-items: center;
@@ -455,8 +462,12 @@ button, input, select, textarea {
 .nv-banner-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
+}
+
+.nv-video-mobile-copy {
+  display: none;
 }
 
 .nv-video-controls {
@@ -840,14 +851,14 @@ button, input, select, textarea {
   display: grid;
   grid-template-columns: minmax(0, 1.48fr) minmax(320px, 0.92fr);
   min-height: 186px;
-  max-width: 1600px;
+  max-width: var(--container-max);
   margin: 0 auto;
 }
 
 .nv-announce-left {
   display: flex;
   align-items: center;
-  padding: 36px 40px 36px max(32px, calc((100vw - var(--container-max)) / 2 + 32px));
+  padding: 36px 40px 36px 32px;
 }
 
 .nv-announce-copy {
@@ -2524,31 +2535,45 @@ button, input, select, textarea {
     font-weight: 700;
   }
 
-  /* Fix Hero height void & 457px slide overflow on tablet/mobile */
+  /* Zero-jerk stacked grid crossfade across all 6 slides on tablet/mobile */
   .nv-hero-stage {
+    display: grid;
+    align-items: stretch;
     min-height: 0;
-    display: block;
     width: 100%;
     overflow: hidden;
   }
 
   .nv-slide {
-    display: none;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
     width: 100%;
     max-width: 100%;
     min-width: 0;
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.36s ease, visibility 0.36s ease;
   }
 
   .nv-slide.is-active {
-    display: flex;
     opacity: 1;
-    animation: nv-mobile-fade 0.32s ease both;
+    visibility: visible;
+    pointer-events: auto;
+    animation: none;
   }
 
-  @keyframes nv-mobile-fade {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+  .nv-slide-video {
+    background: var(--bg);
+    justify-content: flex-start;
+  }
+
+  .nv-video-mobile-copy {
+    display: block;
+    width: 100%;
+    padding: 24px 20px 24px;
   }
 
   .nv-slide-grid {
@@ -2557,7 +2582,7 @@ button, input, select, textarea {
     min-width: 0;
     grid-template-columns: 1fr;
     gap: 24px;
-    padding-top: 28px;
+    padding-top: 24px;
     padding-bottom: 24px;
   }
 
@@ -2571,6 +2596,7 @@ button, input, select, textarea {
   .nv-video-banner {
     width: 100%;
     height: auto;
+    max-height: none;
     aspect-ratio: 1280 / 520;
     background: #000000;
   }
@@ -2592,6 +2618,10 @@ button, input, select, textarea {
 @media (max-width: 640px) {
   .container {
     padding: 0 18px;
+  }
+
+  .nv-video-mobile-copy {
+    padding: 24px 18px 22px;
   }
 
   .site-header {
@@ -3077,12 +3107,17 @@ button, input, select, textarea {
 
   .process-step {
     display: none;
-    min-height: 210px;
+    min-height: 238px;
   }
 
   .process-step.is-active {
     display: flex;
-    animation: nv-mobile-fade 0.34s ease both;
+    animation: nv-process-fade 0.32s ease both;
+  }
+
+  @keyframes nv-process-fade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .service-card,

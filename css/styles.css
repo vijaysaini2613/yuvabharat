@@ -1618,6 +1618,7 @@ button, input, select, textarea {
 
 .testimonial-photo-card {
   min-height: 290px;
+  max-height: 430px;
 }
 
 .testimonial-photo-card img,
@@ -1625,7 +1626,7 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 18%;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1657,8 +1658,10 @@ button, input, select, textarea {
 }
 
 .about-photo-frame {
-  margin-top: 28px;
-  aspect-ratio: 4 / 3;
+  margin-top: 0;
+  height: 100%;
+  min-height: 420px;
+  aspect-ratio: auto;
 }
 
 /* Press & Certification Grid (Journal Section) */
@@ -1765,10 +1768,13 @@ button, input, select, textarea {
 .testimonial-card {
   position: relative;
   margin: 0;
-  max-width: 900px;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 44px 48px 40px 56px;
+  padding: 40px 44px 36px 52px;
 }
 
 .testimonial-bar {
@@ -1783,11 +1789,45 @@ button, input, select, textarea {
 .testimonial-quote {
   margin: 0 0 28px;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
   font-weight: 600;
-  line-height: 1.42;
+  line-height: 1.44;
   color: var(--ink);
   letter-spacing: -0.015em;
+}
+
+.testimonial-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.testimonial-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.t-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.t-meta-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.t-meta-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .testimonial-author {
@@ -1857,12 +1897,19 @@ button, input, select, textarea {
    ============================================================================ */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 56px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: stretch;
+}
+
+.about-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .about-facts {
+  margin-top: 28px;
   border-top: 3px solid var(--nv-green);
   background: var(--surface);
   border-left: 1px solid var(--border);
@@ -2492,7 +2539,13 @@ button, input, select, textarea {
   .about-grid,
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 36px;
+  }
+
+  .about-photo-frame {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 
   .footer-cols {
@@ -3192,6 +3245,11 @@ button, input, select, textarea {
 
   .testimonial-card {
     padding: 24px 20px 24px 26px;
+  }
+
+  .testimonial-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .contact-form-wrap {

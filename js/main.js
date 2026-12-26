@@ -254,7 +254,7 @@
     certificate: {
       kicker: 'Official Certification · 11 May 2026',
       title: 'Certificate of Technology Transferred',
-      img: 'assets/real/cbri-certificate.jpg',
+      img: 'assets/real/cbri-certificate.jpg?v=2',
       alt: 'Official CSIR-CBRI Certificate of Technology Transferred',
       contain: true,
       desc: 'Issued by CSIR-Central Building Research Institute, Roorkee to M/s Yuva Bharat Technologies, Greater Noida, Gautam Buddha Nagar, UP – 201 310 for "Real-Time Tilt and Vibration Monitoring System with Wireless Receiver" (valid 11-05-2026 to 10-05-2031).',

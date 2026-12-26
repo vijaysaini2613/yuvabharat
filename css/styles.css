@@ -3213,10 +3213,42 @@ button, input, select, textarea {
     border-radius: 2px;
   }
 
-  .services-grid,
   .form-row {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  /* Mobile Services ("End-to-end embedded, one team."): sleek horizontal swipe rail */
+  .services-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 18px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    align-items: stretch;
+    margin: 0 -18px;
+    padding: 0 18px 10px;
+    gap: 14px;
+  }
+
+  .services-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .services-grid .service-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    padding: 24px 22px;
+  }
+
+  .services-grid .service-card.reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .services-grid .service-card.is-hidden {
+    display: none;
   }
 
   /* Mobile Journal & Recognition: sleek horizontal swipe rail */

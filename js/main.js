@@ -558,6 +558,7 @@
      ------------------------------------------------------------------------- */
   const filterTabs = document.querySelectorAll('.filter-tab');
   const serviceCards = document.querySelectorAll('.service-card');
+  const servicesGrid = document.getElementById('servicesGrid');
 
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -571,6 +572,9 @@
         const show = filter === 'all' || card.dataset.category === filter;
         card.classList.toggle('is-hidden', !show);
       });
+      if (servicesGrid) {
+        servicesGrid.scrollLeft = 0;
+      }
     });
   });
 

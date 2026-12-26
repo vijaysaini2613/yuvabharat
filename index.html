@@ -23,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <link rel="stylesheet" href="css/styles.css?v=21" />
 
   <script>
     if ('scrollRestoration' in history) {
@@ -116,8 +116,21 @@
         <article class="nv-slide nv-slide-video is-active" data-slide="0"
           aria-label="Yuva Bharat Technologies featured showcase">
           <div class="nv-video-banner" id="videoBanner">
-            <video id="introVideo" class="nv-banner-video" src="assets/intro-ybt.mp4?v=4"
-              poster="assets/intro-poster.jpg?v=4" autoplay muted playsinline preload="auto"></video>
+            <video id="introVideo" class="nv-banner-video"
+              data-src-desktop="assets/intro-ybt.mp4?v=4"
+              data-src-mobile="assets/intro-ybt-mobile.mp4?v=1"
+              data-poster-desktop="assets/intro-poster.jpg?v=4"
+              data-poster-mobile="assets/intro-poster-mobile.jpg?v=1"
+              autoplay muted playsinline preload="auto"></video>
+            <script>
+              (function () {
+                var v = document.getElementById('introVideo');
+                if (!v) return;
+                var m = window.matchMedia('(max-width: 640px)').matches;
+                v.poster = m ? v.dataset.posterMobile : v.dataset.posterDesktop;
+                v.src = m ? v.dataset.srcMobile : v.dataset.srcDesktop;
+              })();
+            </script>
             <div class="nv-video-controls">
               <button type="button" class="nv-video-ctrl" id="videoToggleBtn" aria-label="Pause video">Pause</button>
               <button type="button" class="nv-video-ctrl" id="nextSlideBtn" aria-label="Skip to next slide">Next <span
@@ -1389,7 +1402,7 @@
     </svg>
   </button>
 
-  <script src="js/main.js?v=18"></script>
+  <script src="js/main.js?v=19"></script>
 </body>
 
 </html>

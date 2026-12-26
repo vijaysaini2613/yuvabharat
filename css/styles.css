@@ -2982,10 +2982,34 @@ button, input, select, textarea {
     border-bottom: 1px solid var(--border);
   }
 
+  /* Exact nvidia.com mobile video slide: full-height portrait video only, no duplicate text below */
+  .nv-slide-video {
+    height: 100%;
+    background: #000000;
+  }
+
+  .nv-video-banner {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+    background: #000000;
+  }
+
+  .nv-banner-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .nv-video-mobile-copy {
+    display: none !important;
+  }
+
   /* Sleek compact video controls inside visible bounds */
   .nv-video-controls {
-    right: 10px;
-    bottom: 8px;
+    right: 12px;
+    bottom: 14px;
     gap: 6px;
   }
 

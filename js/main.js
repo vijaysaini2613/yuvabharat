@@ -272,6 +272,31 @@
   const videoBanner = document.getElementById('videoBanner');
   const introVideo = document.getElementById('introVideo');
   const videoTabFill = document.getElementById('videoTabFill');
+
+  // Keep hero reel matched to viewport orientation on live resize (mobile portrait vs desktop wide)
+  const mobileVideoMq = window.matchMedia('(max-width: 640px)');
+  const syncIntroVideoSource = (forceReload = false) => {
+    if (!introVideo) return;
+    const isMob = mobileVideoMq.matches;
+    const nextSrc = isMob ? introVideo.dataset.srcMobile : introVideo.dataset.srcDesktop;
+    const nextPoster = isMob ? introVideo.dataset.posterMobile : introVideo.dataset.posterDesktop;
+    if (nextPoster && introVideo.getAttribute('poster') !== nextPoster) {
+      introVideo.setAttribute('poster', nextPoster);
+    }
+    if (nextSrc && (forceReload || introVideo.getAttribute('src') !== nextSrc)) {
+      introVideo.setAttribute('src', nextSrc);
+      introVideo.load();
+      if (slides[0]?.classList.contains('is-active')) {
+        introVideo.play().catch(() => {});
+      }
+    }
+  };
+  if (introVideo) {
+    syncIntroVideoSource(false);
+    if (typeof mobileVideoMq.addEventListener === 'function') {
+      mobileVideoMq.addEventListener('change', () => syncIntroVideoSource(true));
+    }
+  }
   const videoToggleBtn = document.getElementById('videoToggleBtn');
   const nextSlideBtn = document.getElementById('nextSlideBtn');
   const replayIntroBtn = document.getElementById('replayIntroBtn');

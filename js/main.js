@@ -56,7 +56,7 @@
         'Python Flask REST JSON API'
       ],
       tags: ['CSIR-CBRI', 'TRL 8', 'IP67', 'LoRa'],
-      pageUrl: 'tilt-vibration-system.html',
+      pageUrl: 'tilt-vibration-system/',
       pageLabel: 'Full Datasheet',
       metrics: [
         { val: 'TRL 8', label: 'Qualified' },
@@ -720,6 +720,12 @@
   const messageInput = document.getElementById('message');
   let activeSubject = '';
 
+  const BASE_PATH = document.documentElement.dataset.base || '';
+  const resolveAsset = (p) => {
+    if (!p || /^(https?:|\/|data:)/.test(p)) return p;
+    return BASE_PATH + p;
+  };
+
   const openModal = ({ kicker, title, desc, tags, img, alt, metrics, contain, pageUrl, pageLabel, highlights }) => {
     activeSubject = title;
     modalKicker.textContent = kicker;
@@ -738,7 +744,7 @@
     }
 
     if (img) {
-      modalImg.src = img;
+      modalImg.src = resolveAsset(img);
       modalImg.alt = alt || title;
       modalMedia.classList.toggle('is-contain', Boolean(contain));
       modalMedia.hidden = false;
@@ -765,7 +771,7 @@
     oldExtra?.remove();
     if (pageUrl) {
       const a = document.createElement('a');
-      a.href = pageUrl;
+      a.href = resolveAsset(pageUrl);
       a.className = 'btn btn-outline modal-extra-link';
       a.innerHTML = `${escapeHtml(pageLabel || 'View Full Page')} &rsaquo;`;
       modalDismiss?.before(a);
@@ -882,7 +888,9 @@
   const backToTop = document.getElementById('backToTop');
   const navLinks = document.querySelectorAll('.primary-nav .nav-link, .secondary-nav .nav-link');
   const trackedSections = [...navLinks]
-    .map((l) => document.querySelector(l.getAttribute('href')))
+    .map((l) => l.getAttribute('href'))
+    .filter((href) => href && href.startsWith('#') && href.length > 1)
+    .map((href) => document.querySelector(href))
     .filter(Boolean);
 
   const onScroll = () => {

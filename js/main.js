@@ -81,6 +81,8 @@
     waterlevel: {
       kicker: 'CSIR-CBRI · Roorkee',
       title: 'Water-Level Measurement System',
+      img: 'assets/case-water-level.jpg',
+      alt: 'Sub-zero stainless-steel water-level measurement sensor with IP67 junction box',
       desc: 'Density-based water-level measurement system engineered for sub-zero cold-region environments specified down to −40°C, documented in association with CSIR-Central Building Research Institute (CBRI), Roorkee.',
       highlights: [
         'Water-density measurement principles',
@@ -100,6 +102,8 @@
     energymeter: {
       kicker: 'CSIR-CBRI · Roorkee',
       title: 'High Current Energy Meter',
+      img: 'assets/case-energy-meter.jpg',
+      alt: 'High-current 200A industrial energy meter hardware with copper busbars and green waveform display',
       desc: 'Industrial electrical measurement and signal-conditioning hardware engineered for high-current monitoring workloads rated up to 200 Amps, documented with CSIR-Central Building Research Institute (CBRI), Roorkee.',
       highlights: [
         'High-current input up to 200 Amps',
@@ -119,6 +123,8 @@
     ptz: {
       kicker: 'Healthcare Surveillance',
       title: 'PTZ Camera Surveillance (Delhi MCD Hospital)',
+      img: 'assets/case-ptz-camera.jpg',
+      alt: 'Matte-black dome PTZ surveillance camera mounted in a contemporary hospital corridor',
       desc: 'Pan-Tilt-Zoom (PTZ) camera surveillance system engineering work for Delhi MCD Hospital, associated with Matrix and VVDN as documented in Yuva Bharat Technologies corporate records. Referenced strictly per supplied project descriptions without implying formal corporate partnership, sole delivery, or endorsement.',
       highlights: [
         'Pan-Tilt-Zoom (PTZ) camera system',

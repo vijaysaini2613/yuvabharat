@@ -1012,6 +1012,10 @@ button, input, select, textarea {
   color: var(--ink);
 }
 
+.nv-announce-tab {
+  display: none;
+}
+
 @media (max-width: 960px) {
   .nv-announce-inner {
     grid-template-columns: 1fr;
@@ -2905,21 +2909,77 @@ button, input, select, textarea {
   }
 
   .site-header {
-    height: 60px;
+    height: 58px;
   }
 
   :root {
-    --header-h: 60px;
+    --header-h: 58px;
+  }
+
+  /* Exact nvidia.com/en-in/ mobile header: hamburger left, centered brand mark */
+  .header-inner {
+    position: relative;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .header-left {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .header-right {
+    position: static;
+    gap: 0;
+  }
+
+  .header-utils {
+    position: static;
+    gap: 0;
+  }
+
+  .menu-toggle {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    padding: 9px 7px;
   }
 
   .brand-wordmark {
-    font-size: 13.5px;
+    font-size: 13px;
     letter-spacing: 0.015em;
   }
 
   .brand-logo {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Exact nvidia.com/en-in/ mobile flow: Hero -> 6 Green Lines -> White Hatched Banner -> Q3 Copy -> Stats */
+  main#top {
+    display: flex;
+    flex-direction: column;
+  }
+
+  main#top > * {
+    order: 10;
+  }
+
+  main#top > .nv-hero-shell {
+    order: 1;
+    border-bottom: none;
+  }
+
+  main#top > .nv-announce-band {
+    order: 2;
+  }
+
+  main#top > .stats-bar {
+    order: 3;
+    border-top: none;
+    border-bottom: 1px solid var(--border);
   }
 
   /* Sleek compact video controls inside visible bounds */
@@ -2935,72 +2995,87 @@ button, input, select, textarea {
     letter-spacing: 0.05em;
   }
 
-  /* Refined mobile hero typography */
+  .nv-slide-grid {
+    gap: 16px;
+    padding-top: 22px;
+    padding-bottom: 10px;
+  }
+
+  /* Refined nvidia.com/en-in/ mobile hero typography */
   .nv-kicker {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--nv-green-dark);
-    margin-bottom: 10px;
-  }
-
-  [data-theme="dark"] .nv-kicker {
-    color: var(--nv-green);
-  }
-
-  .nv-headline {
-    font-size: 1.75rem;
-    line-height: 1.14;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--ink);
     margin-bottom: 12px;
   }
 
+  [data-theme="dark"] .nv-kicker {
+    color: var(--ink);
+  }
+
+  .nv-headline {
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+
   .nv-subcopy {
-    font-size: 15px;
-    line-height: 1.5;
-    margin-bottom: 20px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    margin-bottom: 22px;
   }
 
   .nv-cta-row {
-    gap: 10px;
+    gap: 14px;
+    align-items: center;
   }
 
   .nv-cta-row .btn-primary {
-    flex: 1 1 auto;
-    padding: 12px 18px;
-    font-size: 14px;
+    flex: 0 0 auto;
+    padding: 12px 22px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: 2px;
   }
 
   .nv-cta-row .btn-ghost {
-    padding: 12px 10px;
+    padding: 10px 4px;
     font-size: 14px;
   }
 
-  /* Crisp scaled lockups — balanced height matching 16:9 photo slides so zero empty gap */
+  /* Open, borderless co-branded lockup matching perplexity | NVIDIA on mobile */
   .nv-lockup {
-    gap: 18px;
-    padding: 24px 16px;
-    min-height: 176px;
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    border-radius: 2px;
+    gap: 24px;
+    padding: 12px 4px 10px;
+    min-height: 150px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
     width: 100%;
     max-width: 100%;
     overflow: hidden;
   }
 
   .nv-lockup-logo {
-    width: 64px;
-    height: 64px;
+    width: 68px;
+    height: 68px;
+    padding: 4px;
   }
 
   .nv-lockup-logo-sm {
-    width: 48px;
-    height: 48px;
+    width: 50px;
+    height: 50px;
+    padding: 3px;
   }
 
   .nv-lockup-divider {
-    height: 68px;
-    width: 1.5px;
+    height: 92px;
+    width: 1px;
+    background: var(--border-strong);
   }
 
   .nv-eyemark {
@@ -3020,13 +3095,13 @@ button, input, select, textarea {
   }
 
   .partner-monogram {
-    width: 52px;
-    height: 52px;
+    width: 54px;
+    height: 54px;
     font-size: 20px;
   }
 
   .partner-label {
-    font-size: 10px;
+    font-size: 10.5px;
     letter-spacing: 0.07em;
     white-space: nowrap;
   }
@@ -3040,14 +3115,14 @@ button, input, select, textarea {
 
   /* Exact nvidia.com Mobile Slide Indicators: 6 clean green progress lines (no topic text) */
   .nv-tabs-wrap {
-    padding: 4px 18px 14px;
+    padding: 2px 18px 16px;
     border-top: none;
   }
 
   .nv-carousel-tabs {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
+    gap: 10px;
     padding: 0;
     overflow: visible;
   }
@@ -3055,7 +3130,7 @@ button, input, select, textarea {
   .nv-tab {
     background: transparent;
     border: none;
-    padding: 12px 0;
+    padding: 10px 0;
     border-radius: 0;
     box-shadow: none;
     display: flex;
@@ -3071,7 +3146,7 @@ button, input, select, textarea {
   .nv-tab-track {
     margin: 0;
     width: 100%;
-    height: 3.5px;
+    height: 4px;
     background: var(--track-bg);
   }
 
@@ -3113,14 +3188,41 @@ button, input, select, textarea {
     line-height: 1.3;
   }
 
-  /* Polished Announcement Strip on Mobile */
+  /* Exact nvidia.com GTC-style Mobile Announcement Strip (white hatched mark directly under slide bars) */
+  .nv-announce-inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .nv-announce-right {
+    order: 1;
+    border-top: none;
+    padding: 26px 18px 34px;
+    min-height: 132px;
+  }
+
+  .nv-announce-tab {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 156px;
+    height: 20px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
   .nv-announce-left {
-    padding: 26px 18px 22px;
+    order: 2;
+    padding: 22px 18px 24px;
+    border-top: 1px solid var(--border);
   }
 
   .nv-announce-title {
-    font-size: 1.4rem;
-    margin-bottom: 10px;
+    font-size: 1.35rem;
+    margin-bottom: 8px;
   }
 
   .nv-announce-desc {
@@ -3132,10 +3234,6 @@ button, input, select, textarea {
     width: fit-content;
     margin-left: 0;
     margin-top: 12px;
-  }
-
-  .nv-announce-right {
-    padding: 20px 18px;
   }
 
   .nv-announce-logo-box {

@@ -883,6 +883,28 @@
   });
 
   /* -------------------------------------------------------------------------
+     Clean URLs: Smooth scroll to #sections without putting #hash in the URL
+     ------------------------------------------------------------------------- */
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest?.('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = href === '#top' ? document.body : document.querySelector(href);
+    if (!target) return;
+
+    e.preventDefault();
+    if (href === '#top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  });
+
+  /* -------------------------------------------------------------------------
      Scroll Spy & Back to Top
      ------------------------------------------------------------------------- */
   const backToTop = document.getElementById('backToTop');
@@ -896,6 +918,7 @@
   const onScroll = () => {
     const y = window.scrollY;
     backToTop?.classList.toggle('is-visible', y > 480);
+    if (!trackedSections.length) return;
     let activeId = '';
     for (const sec of trackedSections) {
       if (y + 140 >= sec.offsetTop) activeId = `#${sec.id}`;

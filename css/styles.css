@@ -4342,3 +4342,407 @@ button, input, select, textarea {
     padding: 24px 20px;
   }
 }
+
+/* ============================================================================
+   Automotive, EV & Platforms Section + Spec Poster Case Headers + References
+   ============================================================================ */
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.platform-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.platform-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.platform-card:hover .card-accent-line {
+  transform: scaleX(1);
+}
+
+.platform-icon {
+  color: var(--nv-green);
+  display: inline-flex;
+}
+
+.platform-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.platform-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  flex-grow: 1;
+}
+
+.platform-list li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.platform-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  background: var(--nv-green);
+}
+
+.tech-stack-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tech-pillar {
+  padding: 22px 24px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tech-pillar:last-child {
+  border-right: none;
+}
+
+.tech-pillar-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nv-green-dark);
+}
+
+[data-theme="dark"] .tech-pillar-kicker {
+  color: var(--nv-green);
+}
+
+.tech-pillar .tag-list {
+  margin-bottom: 0;
+}
+
+.tech-disclaimer {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Pure architectural typographic header for verified R&D project cards without site photos */
+.case-media-spec {
+  background: linear-gradient(135deg, #0b0d0e 0%, #141916 62%, #0d120a 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px 24px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.case-media-spec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(118, 185, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(118, 185, 0, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.case-spec-stat {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.2vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #76b900;
+  margin-top: 14px;
+}
+
+.case-spec-sub {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 6px;
+}
+
+/* About Vision, Mission & Documented References */
+.about-vision-block {
+  margin-top: 40px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.vision-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--nv-green);
+  padding: 24px 28px;
+}
+
+.vision-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--nv-green-dark);
+  margin-bottom: 8px;
+}
+
+[data-theme="dark"] .vision-kicker {
+  color: var(--nv-green);
+}
+
+.vision-quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.mission-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  border-top: 2px solid var(--nv-green);
+}
+
+.references-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.ref-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ref-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ref-chip {
+  padding: 7px 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.ref-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* Official Contact Details List in Contact Section */
+.contact-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.contact-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-detail-key {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.contact-detail-val {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+a.contact-detail-val:hover {
+  color: var(--nv-green-dark);
+}
+
+[data-theme="dark"] a.contact-detail-val:hover {
+  color: var(--nv-green);
+}
+
+.contact-phone-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+/* Trust strip secondary partner separator */
+.trust-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border-strong);
+}
+
+.trust-mark-muted {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Tilt & Vibration Sub-Page: 8 Application Areas Grid */
+.app-areas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.app-area-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--nv-green);
+  padding: 18px 20px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+/* Mobile Responsive Styles for New Corporate Profile Sections */
+@media (max-width: 960px) {
+  .platforms-grid,
+  .mission-grid,
+  .app-areas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tech-stack-strip,
+  .references-row {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-pillar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tech-pillar:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .trust-sep {
+    display: none;
+  }
+
+  .platforms-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 18px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    align-items: stretch;
+    margin: 0 -18px 22px;
+    padding: 0 18px 10px;
+    gap: 14px;
+  }
+
+  .platforms-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .platforms-grid .platform-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  .platforms-grid .platform-card.reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mission-grid,
+  .app-areas-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .vision-card {
+    padding: 20px 18px;
+  }
+}

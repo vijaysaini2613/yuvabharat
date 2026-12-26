@@ -77,6 +77,62 @@
         { val: '3×', label: 'Relays' },
         { val: 'AC/DC', label: 'Onboard PSU' }
       ]
+    },
+    waterlevel: {
+      kicker: 'CSIR-CBRI · Roorkee',
+      title: 'Water-Level Measurement System',
+      desc: 'Density-based water-level measurement system engineered for sub-zero cold-region environments specified down to −40°C, documented in association with CSIR-Central Building Research Institute (CBRI), Roorkee.',
+      highlights: [
+        'Water-density measurement principles',
+        'Specified down to −40°C operation',
+        'Sub-zero field environment design',
+        'Hydro & cold-region sensing',
+        'Research installation context',
+        'Environmental monitoring support'
+      ],
+      tags: ['CSIR-CBRI', '−40°C Rated', 'Density Sensing', 'Hydro R&D'],
+      metrics: [
+        { val: '−40°C', label: 'Low-temp spec' },
+        { val: 'Density', label: 'Sensing mode' },
+        { val: 'CBRI', label: 'Institution' }
+      ]
+    },
+    energymeter: {
+      kicker: 'CSIR-CBRI · Roorkee',
+      title: 'High Current Energy Meter',
+      desc: 'Industrial electrical measurement and signal-conditioning hardware engineered for high-current monitoring workloads rated up to 200 Amps, documented with CSIR-Central Building Research Institute (CBRI), Roorkee.',
+      highlights: [
+        'High-current input up to 200 Amps',
+        'Electrical signal acquisition',
+        'Signal conditioning circuitry',
+        'Structured parameter monitoring',
+        'Industrial metering workloads',
+        'CBRI Roorkee R&D context'
+      ],
+      tags: ['CSIR-CBRI', '200 Amps', 'Power Metering', 'Industrial'],
+      metrics: [
+        { val: '200 A', label: 'Current rating' },
+        { val: 'AC/DC', label: 'Signal cond.' },
+        { val: 'CBRI', label: 'Institution' }
+      ]
+    },
+    ptz: {
+      kicker: 'Healthcare Surveillance',
+      title: 'PTZ Camera Surveillance (Delhi MCD Hospital)',
+      desc: 'Pan-Tilt-Zoom (PTZ) camera surveillance system engineering work for Delhi MCD Hospital, associated with Matrix and VVDN as documented in Yuva Bharat Technologies corporate records. Referenced strictly per supplied project descriptions without implying formal corporate partnership, sole delivery, or endorsement.',
+      highlights: [
+        'Pan-Tilt-Zoom (PTZ) camera system',
+        'Delhi MCD Hospital context',
+        'Associated with Matrix',
+        'Associated with VVDN',
+        'Healthcare surveillance domain'
+      ],
+      tags: ['PTZ', 'Delhi MCD Hospital', 'Matrix', 'VVDN'],
+      metrics: [
+        { val: 'PTZ', label: 'Surveillance' },
+        { val: 'MCD', label: 'Hospital context' },
+        { val: '2', label: 'Assoc. entities' }
+      ]
     }
   };
 

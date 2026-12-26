@@ -169,6 +169,87 @@
       contain: true,
       desc: 'Newspaper coverage highlighting innovation showcases and collaborative hardware technology demonstrations at CSIR-CBRI Roorkee.',
       tags: ['Press', 'CSIR-CBRI', 'Showcase']
+    },
+    coneNodes: {
+      kicker: 'R&D Prototype · Wireless Nodes',
+      title: '3-Node Sensor Mount Prototype',
+      img: 'assets/lab/cone-sensor-trio.jpg',
+      alt: 'Three wireless sensor node mounts for smart cone testing',
+      contain: true,
+      desc: 'Benchtop lineup of three mounted wireless sensor units with battery packs prepared for multi-node Smart Traffic Cone field range testing.',
+      tags: ['Wireless', 'Smart Cone', 'Prototype']
+    },
+    sensorCloseup: {
+      kicker: 'Hardware Close-Up',
+      title: 'Compact Wireless Sensor Node PCB',
+      img: 'assets/lab/sensor-node-closeup.jpg',
+      alt: 'Close-up of compact wireless sensor node PCB inside enclosure',
+      contain: true,
+      desc: 'Close-up view of the compact circular sensor PCB mounted inside its protective housing with wired field terminals.',
+      tags: ['PCB', 'Sensor Node', 'Enclosure']
+    },
+    acRelay: {
+      kicker: 'Power & Relay Testing',
+      title: 'AC Load & Transformer Test Bench',
+      img: 'assets/lab/ac-relay-load-bench.jpg',
+      alt: 'Multi-transformer AC bulb load relay test bench',
+      contain: true,
+      desc: 'Three-channel AC load and step-down transformer bench validating relay switching reliability under real lamp loads.',
+      tags: ['AC Load', 'Relay', 'Bench Test']
+    },
+    automationBench: {
+      kicker: 'Automation Testbed',
+      title: 'Switching & Wiring Verification Bench',
+      img: 'assets/lab/automation-wiring-bench.jpg',
+      alt: 'Multi-load automation wiring and relay switching bench',
+      contain: true,
+      desc: 'Multi-load automation testbed combining display module, relay bank, and discrete load switching harness.',
+      tags: ['Automation', 'Wiring', 'Verification']
+    },
+    motorDisplay: {
+      kicker: 'Control Systems',
+      title: 'DC Motor & Display Control Prototype',
+      img: 'assets/lab/motor-display-proto.jpg',
+      alt: 'DC motor driver and 7-segment display breadboard prototype',
+      contain: true,
+      desc: 'Early proof-of-concept pairing a geared DC motor driver with a 7-segment numeric display and microcontroller board.',
+      tags: ['Motor Control', 'Display', 'PoC']
+    },
+    arduinoDebug: {
+      kicker: 'Firmware Bring-Up',
+      title: 'Microcontroller USB Serial Debugging',
+      img: 'assets/lab/arduino-debug-bench.jpg',
+      alt: 'Microcontroller board active serial USB debugging',
+      contain: true,
+      desc: 'Active hardware bring-up and live serial telemetry debugging session during initial firmware validation.',
+      tags: ['Bring-Up', 'Serial Debug', 'Firmware']
+    },
+    breadboardProto: {
+      kicker: 'PoC Circuit',
+      title: 'Multi-Sensor Breadboard Prototype',
+      img: 'assets/lab/breadboard-sensor-proto.jpg',
+      alt: 'Breadboard sensor array wiring prototype',
+      contain: true,
+      desc: 'Rapid breadboard circuit verifying multi-sensor pinout mapping and signal response prior to PCB capture.',
+      tags: ['Breadboard', 'Sensors', 'PoC']
+    },
+    mcuRig: {
+      kicker: 'Test Rig',
+      title: 'Vertical Microcontroller Bench Rig',
+      img: 'assets/lab/mcu-breadboard-rig.jpg',
+      alt: 'Vertical microcontroller test rig with jumper harness',
+      contain: true,
+      desc: 'Compact vertical microcontroller mounting rig wired for continuous power and LED indicator validation.',
+      tags: ['MCU', 'Test Rig', 'Validation']
+    },
+    opticalRig: {
+      kicker: 'Sensor Validation',
+      title: 'Optical & Beam Trigger Test Bench',
+      img: 'assets/lab/optical-trigger-rig.jpg',
+      alt: 'Optical and beam trigger sensor test bench',
+      contain: true,
+      desc: 'Controlled bench setup evaluating optical trigger detection thresholds under varying ambient lighting conditions.',
+      tags: ['Optical', 'Trigger', 'Testing']
     }
   };
 
@@ -224,6 +305,7 @@
   };
 
   const goToSlide = (index) => {
+    if (!slides.length) return;
     stopTimers();
     currentSlide = (index + slides.length) % slides.length;
 
@@ -320,17 +402,17 @@
   const isReload = navEntry?.type === 'reload';
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (isReload) {
+  if (isReload && slides.length) {
     if (window.location.hash) {
       history.replaceState(null, '', window.location.pathname);
     }
     forceScrollTop();
     goToSlide(0);
-  } else if (startSlideParam !== null && !Number.isNaN(Number(startSlideParam))) {
+  } else if (slides.length && startSlideParam !== null && !Number.isNaN(Number(startSlideParam))) {
     goToSlide(Number(startSlideParam));
-  } else if (prefersReduced) {
+  } else if (slides.length && prefersReduced) {
     goToSlide(1);
-  } else {
+  } else if (slides.length) {
     goToSlide(0);
   }
 

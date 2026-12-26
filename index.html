@@ -23,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=12" />
+  <link rel="stylesheet" href="css/styles.css?v=14" />
 
   <script>
     if ('scrollRestoration' in history) {
@@ -264,13 +264,13 @@
                 pre-compliance rigs.
               </p>
               <div class="nv-cta-row">
-                <a href="#services" class="btn btn-primary">Explore 9 Services</a>
-                <a href="#process" class="btn btn-ghost">See Process <span aria-hidden="true">&rsaquo;</span></a>
+                <a href="prototyping-lab.html" class="btn btn-primary">Explore R&amp;D Lab</a>
+                <a href="#services" class="btn btn-ghost">All 9 Services <span aria-hidden="true">&rsaquo;</span></a>
               </div>
             </div>
             <div class="nv-slide-visual">
               <div class="nv-visual-frame">
-                <img src="assets/hero-embedded-board.jpg" alt="Matte-black embedded systems PCB macro photography" />
+                <img src="assets/lab/lab-banner.jpg" alt="Embedded hardware prototyping workbench with oscilloscope, drones, PCBs, and sensors" />
               </div>
             </div>
           </div>
@@ -847,15 +847,19 @@
               <p class="case-desc">Authorized CSIR-CBRI Roorkee licensed technology: real-time tilt and vibration
                 monitoring with wireless receiver and IP67 field hardware.</p>
               <div class="case-metrics">
-                <div class="metric"><span class="metric-val">5yr</span><span class="metric-label">License term</span>
+                <div class="metric"><span class="metric-val">TRL 8</span><span class="metric-label">Qualified</span>
+                </div>
+                <div class="metric"><span class="metric-val">2&ndash;5 km</span><span class="metric-label">LoRa range</span>
                 </div>
                 <div class="metric"><span class="metric-val">IP67</span><span class="metric-label">Protection</span>
                 </div>
-                <div class="metric"><span class="metric-val">RS485</span><span class="metric-label">Field bus</span>
-                </div>
               </div>
-              <button type="button" class="nv-link" data-open-case="tilt">Inspect case details <span class="chevron"
-                  aria-hidden="true">&rsaquo;</span></button>
+              <div class="case-actions">
+                <a href="tilt-vibration-system.html" class="nv-link">Full datasheet <span class="chevron"
+                    aria-hidden="true">&rsaquo;</span></a>
+                <button type="button" class="nv-link" data-open-case="tilt">Quick view <span class="chevron"
+                    aria-hidden="true">&rsaquo;</span></button>
+              </div>
             </div>
           </article>
 
@@ -880,6 +884,31 @@
               </div>
               <button type="button" class="nv-link" data-open-case="relay">Inspect case details <span class="chevron"
                   aria-hidden="true">&rsaquo;</span></button>
+            </div>
+          </article>
+
+          <article class="case-card reveal">
+            <div class="card-accent-line"></div>
+            <div class="case-media case-media-contain">
+              <img src="assets/lab/smart-traffic-cones.jpg"
+                alt="Smart Traffic Cone safety trio labeled Slave I cone, Slave II cone, and Master cone"
+                loading="lazy" />
+              <span class="case-badge">CSIR-CBRI &middot; Safety IoT</span>
+            </div>
+            <div class="case-body">
+              <h3 class="case-title">Smart Traffic Cone system</h3>
+              <p class="case-desc">Solar-powered Master/Slave wireless traffic cone network showcased at CSIR-CBRI
+                Foundation Day for fog safety and tamper alerts.</p>
+              <div class="case-metrics">
+                <div class="metric"><span class="metric-val">1 km</span><span class="metric-label">Cone range</span>
+                </div>
+                <div class="metric"><span class="metric-val">Solar</span><span class="metric-label">Powered</span>
+                </div>
+                <div class="metric"><span class="metric-val">3&times;</span><span class="metric-label">Mesh nodes</span>
+                </div>
+              </div>
+              <a href="prototyping-lab.html" class="nv-link">Explore R&amp;D Lab <span class="chevron"
+                  aria-hidden="true">&rsaquo;</span></a>
             </div>
           </article>
         </div>
@@ -920,6 +949,26 @@
                 loading="lazy" />
               <span class="gallery-caption">Sensor &amp; Cable Kit</span>
             </button>
+          </div>
+
+          <!-- Dedicated Multi-Page CTA Strip -->
+          <div class="subpage-links-row">
+            <a href="tilt-vibration-system.html" class="subpage-link-card">
+              <div>
+                <span class="section-kicker">Technical Datasheet</span>
+                <h4>Tilt &amp; Vibration Monitoring System (TRL 8)</h4>
+                <p>Full LoRa 865&ndash;868 MHz specs, architecture diagram, transmitter/receiver ratings &amp; API details.</p>
+              </div>
+              <span class="subpage-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="prototyping-lab.html" class="subpage-link-card">
+              <div>
+                <span class="section-kicker">R&amp;D &amp; Prototyping</span>
+                <h4>Prototyping Lab &amp; Smart Traffic Cone</h4>
+                <p>Explore real bench builds, relay load testbeds, wireless sensor nodes &amp; live prototype clip.</p>
+              </div>
+              <span class="subpage-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </div>
       </div>
@@ -1204,15 +1253,14 @@
           <div class="footer-col">
             <h4 class="footer-heading">Popular Links</h4>
             <ul class="footer-links">
+              <li><a href="tilt-vibration-system.html">Tilt &amp; Vibration Datasheet</a></li>
+              <li><a href="prototyping-lab.html">R&amp;D &amp; Prototyping Lab</a></li>
               <li><button type="button" class="footer-link-btn" data-open-case="wearable">30-Day Wearable Patch</button>
               </li>
               <li><button type="button" class="footer-link-btn" data-open-case="soil">Soil-Sensor Mesh (12k
                   Nodes)</button></li>
               <li><a href="#testimonials">CBRI Roorkee R&amp;D Case</a></li>
               <li><a href="#journal">Engineering Journal</a></li>
-              <li><a href="#industries">Medical Devices</a></li>
-              <li><a href="#industries">Agriculture &amp; IoT</a></li>
-              <li><a href="#industries">Industrial &amp; Energy</a></li>
               <li><button type="button" class="footer-link-btn" id="footerWatchVideo">Watch Featured Reel</button></li>
             </ul>
           </div>
@@ -1360,7 +1408,7 @@
     </svg>
   </button>
 
-  <script src="js/main.js?v=11"></script>
+  <script src="js/main.js?v=13"></script>
 </body>
 
 </html>

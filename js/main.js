@@ -197,6 +197,42 @@
       desc: 'Ready-to-deploy submersible sensor kit including shielded cable, calibration datasheet, and protective packaging.',
       tags: ['Turnkey Kit', 'Calibration', 'Deployment']
     },
+    telemetryKit: {
+      kicker: 'Field Hardware · CSIR-CBRI',
+      title: 'IP67 Tilt & Vibration Field Telemetry Kit',
+      img: 'assets/real/telemetry-kit.jpg',
+      alt: 'Complete IP67 tilt and vibration monitoring kit with enclosures and surge boxes',
+      contain: true,
+      desc: 'Complete field-ready hardware assembly for the CSIR-CBRI licensed Real-Time Tilt & Vibration Monitoring System, including IP67 enclosures and surge protection units.',
+      tags: ['CSIR-CBRI', 'TRL 8', 'IP67']
+    },
+    pcbBench: {
+      kicker: 'Prototyping · Custom PCB',
+      title: 'ESP32 Control PCB Bench Bring-Up',
+      img: 'assets/real/esp32-pcb-bench.jpg',
+      alt: 'Custom ESP32 PCB during workbench inspection and bring-up',
+      contain: true,
+      desc: 'In-house ESP32 multi-relay PCB undergoing hardware inspection, continuity checks, and firmware bring-up on the engineering workbench.',
+      tags: ['ESP32', 'PCB Bring-Up', 'Bench Test']
+    },
+    probeKit: {
+      kicker: 'Field Hardware',
+      title: 'Industrial Probe Assembly & Accessories',
+      img: 'assets/real/sensor-probe-kit.jpg',
+      alt: 'Industrial stainless-steel sensor probe kit laid out for deployment',
+      contain: true,
+      desc: 'Sealed stainless-steel sensor probe kit prepared with field-grade cabling and connector hardware for outdoor telemetry installations.',
+      tags: ['Sensor Probe', 'Field Ready', 'Telemetry']
+    },
+    surgeCable: {
+      kicker: 'Field Hardware · Protection',
+      title: 'Surge Protection & Armored Cable Set',
+      img: 'assets/real/surge-cable-box.jpg',
+      alt: 'Surge protection enclosure paired with sealed industrial cable glands',
+      contain: true,
+      desc: 'Weatherproof surge protection enclosure paired with sealed glands and shielded field cables for harsh industrial telemetry runs.',
+      tags: ['Surge Box', 'IP67', 'Shielded Cable']
+    },
     handover: {
       kicker: 'Recognition · CSIR-CBRI Roorkee',
       title: 'Technology Transfer & Recognition Handover',
@@ -662,6 +698,27 @@
       if (servicesGrid) {
         servicesGrid.scrollLeft = 0;
       }
+    });
+  });
+
+  /* -------------------------------------------------------------------------
+     Dedicated /gallery/ Page Category Filter Tabs
+     ------------------------------------------------------------------------- */
+  const galleryFilterBtns = document.querySelectorAll('.gallery-filter-btn');
+  const galleryCards = document.querySelectorAll('.full-gallery-card');
+
+  galleryFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.galleryFilter;
+      galleryFilterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      galleryCards.forEach((card) => {
+        const show = cat === 'all' || card.dataset.galleryCat === cat;
+        card.classList.toggle('is-hidden', !show);
+      });
     });
   });
 

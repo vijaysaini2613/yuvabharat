@@ -20,10 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=23" />
+  <link rel="stylesheet" href="css/styles.css?v=24" />
 
   <script>
     if ('scrollRestoration' in history) {
@@ -65,15 +65,15 @@
 
         <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
           <a href="#services" class="nav-link">Services</a>
-          <a href="#process" class="nav-link">Process</a>
-          <a href="#industries" class="nav-link">Industries</a>
+          <a href="automotive-ev/" class="nav-link">EV &amp; Auto</a>
+          <a href="#work" class="nav-link">Work</a>
         </nav>
       </div>
 
       <div class="header-right">
         <nav class="secondary-nav" aria-label="Secondary navigation">
-          <a href="#work" class="nav-link">Work</a>
-          <a href="#journal" class="nav-link">Journal</a>
+          <a href="technology-associations/" class="nav-link">Associations</a>
+          <a href="gallery/" class="nav-link">Gallery</a>
           <a href="#about" class="nav-link">About Us</a>
         </nav>
 
@@ -95,9 +95,12 @@
       <nav class="mobile-nav" aria-label="Mobile navigation">
         <a href="#services" class="mobile-link">Services</a>
         <a href="#process" class="mobile-link">Process</a>
-        <a href="#industries" class="mobile-link">Industries</a>
-        <a href="#work" class="mobile-link">Work</a>
-        <a href="#journal" class="mobile-link">Journal</a>
+        <a href="automotive-ev/" class="mobile-link">Automotive &amp; EV Systems</a>
+        <a href="#work" class="mobile-link">Selected Work</a>
+        <a href="tilt-vibration-system/" class="mobile-link">Tilt &amp; Vibration Datasheet</a>
+        <a href="prototyping-lab/" class="mobile-link">R&amp;D &amp; Prototyping Lab</a>
+        <a href="technology-associations/" class="mobile-link">Technology Associations</a>
+        <a href="gallery/" class="mobile-link">Hardware Gallery</a>
         <a href="#about" class="mobile-link">About Us</a>
         <button type="button" class="btn btn-outline btn-block" id="mobileReplayBtn">Watch Featured Reel</button>
         <a href="#contact" class="btn btn-primary btn-block">Let's talk</a>
@@ -1185,6 +1188,24 @@
               <span class="subpage-arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
+          <div class="subpage-links-row" style="margin-top:16px;">
+            <a href="gallery/" class="subpage-link-card">
+              <div>
+                <span class="section-kicker">Complete Archive</span>
+                <h4>Hardware, Lab &amp; Recognition Gallery (24 Photos)</h4>
+                <p>Filterable archive of CSIR-CBRI recognition, IP67 field hardware, custom PCBs, lab benches &amp; press.</p>
+              </div>
+              <span class="subpage-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="automotive-ev/" class="subpage-link-card">
+              <div>
+                <span class="section-kicker">Electric Mobility</span>
+                <h4>Automotive Electronics &amp; EV Systems</h4>
+                <p>Sensorless BLDC/BDC drives, body actuators, digital clusters, infotainment, LED/LCD drivers &amp; power.</p>
+              </div>
+              <span class="subpage-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1247,8 +1268,9 @@
             </div>
 
             <div class="nv-cta-row">
-              <a href="tilt-vibration-system/" class="btn btn-primary">View Full Datasheet <span
+              <a href="technology-associations/" class="btn btn-primary">Full Associations Page <span
                   aria-hidden="true">&rsaquo;</span></a>
+              <a href="tilt-vibration-system/" class="btn btn-outline">View Datasheet</a>
               <button type="button" class="btn btn-ghost" data-open-photo="certificate">View Certificate <span
                   aria-hidden="true">&rsaquo;</span></button>
             </div>
@@ -1622,6 +1644,9 @@
             <ul class="footer-links">
               <li><a href="tilt-vibration-system/">Tilt &amp; Vibration Datasheet</a></li>
               <li><a href="prototyping-lab/">R&amp;D &amp; Prototyping Lab</a></li>
+              <li><a href="technology-associations/">Technology Associations</a></li>
+              <li><a href="automotive-ev/">Automotive &amp; EV Systems</a></li>
+              <li><a href="gallery/">Hardware &amp; Recognition Gallery</a></li>
               <li><button type="button" class="footer-link-btn" data-open-case="waterlevel">Water-Level System
                   (&minus;40&deg;C)</button></li>
               <li><button type="button" class="footer-link-btn" data-open-case="energymeter">High Current Meter (200
@@ -1754,7 +1779,7 @@
     </svg>
   </button>
 
-  <script src="js/main.js?v=21"></script>
+  <script src="js/main.js?v=22"></script>
 </body>
 
 </html>

@@ -46,12 +46,22 @@
       img: 'assets/real/telemetry-kit.jpg',
       alt: 'IP67 tilt and vibration monitoring kit with enclosures and surge protectors',
       contain: true,
-      desc: 'Technology transferred by CSIR-Central Building Research Institute (CBRI), Roorkee to M/s Yuva Bharat Technologies, Greater Noida (authorized non-exclusive license, 11 May 2026 – 10 May 2031). Complete kit includes IP67 field enclosures, surge protection units, and RS485 interface modules.',
-      tags: ['CSIR-CBRI', 'Wireless Receiver', 'IP67', 'RS485'],
+      desc: 'Technology transferred by CSIR-Central Building Research Institute (CBRI), Roorkee to M/s Yuva Bharat Technologies, Greater Noida (authorized non-exclusive license, 11 May 2026 – 10 May 2031).',
+      highlights: [
+        '865–868 MHz LoRa (India ISM)',
+        '2 km @ 10 Hz / ~5 km low-freq',
+        '0.0057° tri-axial tilt resolution',
+        '4 ch × 2 sensors (8 total)',
+        '16 GB local receiver storage',
+        'Python Flask REST JSON API'
+      ],
+      tags: ['CSIR-CBRI', 'TRL 8', 'IP67', 'LoRa'],
+      pageUrl: 'tilt-vibration-system.html',
+      pageLabel: 'Full Datasheet',
       metrics: [
-        { val: '5yr', label: 'License term' },
-        { val: 'IP67', label: 'Protection' },
-        { val: 'RS485', label: 'Field bus' }
+        { val: 'TRL 8', label: 'Qualified' },
+        { val: '2–5 km', label: 'LoRa range' },
+        { val: 'IP67', label: 'Protection' }
       ]
     },
     relay: {
@@ -710,11 +720,22 @@
   const messageInput = document.getElementById('message');
   let activeSubject = '';
 
-  const openModal = ({ kicker, title, desc, tags, img, alt, metrics, contain }) => {
+  const openModal = ({ kicker, title, desc, tags, img, alt, metrics, contain, pageUrl, pageLabel, highlights }) => {
     activeSubject = title;
     modalKicker.textContent = kicker;
     modalTitle.textContent = title;
-    modalDesc.textContent = desc;
+
+    // Structured NVIDIA-style summary + crisp highlight bullets inside #modalDesc
+    const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const derivedBullets = highlights || (desc && desc.includes(',') && !img
+      ? desc.split(/[.,]/).map((s) => s.trim()).filter((s) => s.length > 2 && s.length < 42).slice(0, 6)
+      : []);
+
+    if (derivedBullets.length >= 2) {
+      modalDesc.innerHTML = `<span class="modal-desc-lead">${escapeHtml(desc)}</span><ul class="modal-spec-bullets">${derivedBullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`;
+    } else {
+      modalDesc.textContent = desc;
+    }
 
     if (img) {
       modalImg.src = img;
@@ -727,16 +748,27 @@
       modalImg.removeAttribute('src');
     }
 
-    modalTags.innerHTML = (tags || []).map((t) => `<span class="tag">${t}</span>`).join('');
+    modalTags.innerHTML = (tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
 
     if (metrics && metrics.length) {
       modalMetrics.innerHTML = metrics
-        .map((m) => `<div class="metric"><span class="metric-val">${m.val}</span><span class="metric-label">${m.label}</span></div>`)
+        .map((m) => `<div class="metric"><span class="metric-val">${escapeHtml(m.val)}</span><span class="metric-label">${escapeHtml(m.label)}</span></div>`)
         .join('');
       modalMetrics.hidden = false;
     } else {
       modalMetrics.hidden = true;
       modalMetrics.innerHTML = '';
+    }
+
+    // Optional dedicated page button (e.g. Full Datasheet -> tilt-vibration-system.html)
+    const oldExtra = modal.querySelector('.modal-extra-link');
+    oldExtra?.remove();
+    if (pageUrl) {
+      const a = document.createElement('a');
+      a.href = pageUrl;
+      a.className = 'btn btn-outline modal-extra-link';
+      a.innerHTML = `${escapeHtml(pageLabel || 'View Full Page')} &rsaquo;`;
+      modalDismiss?.before(a);
     }
 
     modal.classList.add('is-open');

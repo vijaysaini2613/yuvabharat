@@ -2365,21 +2365,22 @@ button, input, select, textarea {
 }
 
 /* ============================================================================
-   Modal
+   Modal (Upgraded Technical Inspector Popup)
    ============================================================================ */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 250;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 20px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.24s ease;
 }
 
 .modal-backdrop.is-open {
@@ -2390,47 +2391,98 @@ button, input, select, textarea {
 .modal-panel {
   position: relative;
   width: 100%;
-  max-width: 620px;
+  max-width: 680px;
   max-height: 90vh;
   overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  padding: 36px;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  padding: 34px 36px 32px;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.48);
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.is-open .modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+.modal-panel .card-accent-line {
+  height: 4px;
 }
 
 .modal-close {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 34px;
-  height: 34px;
-  background: transparent;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-alt);
   border: 1px solid var(--border);
+  border-radius: 2px;
   color: var(--ink-secondary);
   font-size: 22px;
+  line-height: 1;
   cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 .modal-close:hover {
+  background: var(--nv-green);
   border-color: var(--nv-green);
+  color: #000000;
+}
+
+#modalKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: rgba(118, 185, 0, 0.12);
+  border: 1px solid rgba(118, 185, 0, 0.38);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nv-green-dark);
+  margin-bottom: 14px;
+}
+
+[data-theme="dark"] #modalKicker {
   color: var(--nv-green);
+  background: rgba(118, 185, 0, 0.14);
+}
+
+#modalKicker::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--nv-green);
+  box-shadow: 0 0 8px rgba(118, 185, 0, 0.7);
 }
 
 .modal-title {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-family: var(--font-display);
-  font-size: 27px;
-  font-weight: 700;
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   color: var(--ink);
-  padding-right: 40px;
+  padding-right: 44px;
 }
 
 .modal-media {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid var(--border);
+  border-radius: 2px;
+  background: #0d0d0d;
 }
 
 .modal-media img {
@@ -2439,34 +2491,132 @@ button, input, select, textarea {
   object-fit: cover;
 }
 
+/* Upgraded Spec Summary Callout Box */
 .modal-desc {
   margin: 0 0 20px;
-  font-size: 15.5px;
-  line-height: 1.65;
+  padding: 16px 20px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--nv-green);
+  border-radius: 2px;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.modal-desc-lead {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.modal-spec-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+}
+
+.modal-spec-bullets li {
+  position: relative;
+  padding-left: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--ink-secondary);
+}
+
+.modal-spec-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  background: var(--nv-green);
 }
 
 .modal-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
+.modal-tags .tag {
+  padding: 5px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+/* Upgraded Telemetry Metric Cards */
 .modal-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  padding: 16px 0;
+  gap: 12px;
+  padding: 0;
   margin-bottom: 24px;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border: none;
+}
+
+.modal-metrics .metric {
+  padding: 14px 16px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--nv-green);
+  border-radius: 2px;
+}
+
+.modal-metrics .metric-val {
+  font-size: 22px;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.modal-metrics .metric-label {
+  font-size: 10.5px;
 }
 
 .modal-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .modal-panel {
+    padding: 26px 20px 24px;
+  }
+
+  .modal-spec-bullets {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-metrics {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .modal-metrics .metric {
+    padding: 10px 10px;
+  }
+
+  .modal-metrics .metric-val {
+    font-size: 17px;
+  }
 }
 
 /* Floating draggable theme toggle button (bottom-right, round NVIDIA green) */

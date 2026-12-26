@@ -4746,3 +4746,297 @@ a.contact-detail-val:hover {
     padding: 20px 18px;
   }
 }
+
+/* ============================================================================
+   Official CSIR-CBRI Logo Badges & "OUR TECHNOLOGY ASSOCIATIONS" Section
+   ============================================================================ */
+.partner-logo-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 10px 14px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.partner-logo-box img {
+  width: 118px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.trust-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 3px 6px;
+}
+
+.trust-logo-badge img {
+  height: 22px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.assoc-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--nv-green);
+  padding: 34px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr);
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+
+.assoc-entity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.assoc-logo-frame {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 14px 22px;
+  display: grid;
+  place-items: center;
+  min-height: 116px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.assoc-logo-frame img {
+  max-height: 86px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.assoc-entity-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.assoc-entity-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--nv-green-dark);
+  letter-spacing: 0.03em;
+}
+
+[data-theme="dark"] .assoc-entity-sub {
+  color: var(--nv-green);
+}
+
+.assoc-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  text-align: center;
+}
+
+.assoc-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--nv-green);
+  color: #000000;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.assoc-bridge-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.assoc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.assoc-body-card,
+.assoc-highlights-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.assoc-highlights-card {
+  border-top: 3px solid var(--nv-green);
+}
+
+.assoc-card-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.assoc-copy {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.assoc-objective {
+  margin: 10px 0 24px;
+  padding: 18px 20px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--nv-green);
+}
+
+.assoc-objective p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.assoc-highlight-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-grow: 1;
+}
+
+.assoc-highlight-list li {
+  position: relative;
+  padding: 12px 14px 12px 34px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.assoc-highlight-list li::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--nv-green);
+}
+
+.sub-partner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 8px 14px 8px 8px;
+  margin-bottom: 18px;
+  width: fit-content;
+}
+
+.sub-partner-pill-logo {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+}
+
+.sub-partner-pill-logo img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.sub-partner-pill span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 960px) {
+  .assoc-banner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 26px 22px;
+  }
+
+  .assoc-arrow {
+    transform: rotate(90deg);
+  }
+
+  .assoc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .partner-logo-box {
+    padding: 8px 10px;
+  }
+
+  .partner-logo-box img {
+    width: 90px;
+  }
+
+  .assoc-body-card,
+  .assoc-highlights-card {
+    padding: 22px 18px;
+  }
+
+  .assoc-card-title {
+    font-size: 19px;
+  }
+
+  .assoc-logo-frame {
+    min-height: 98px;
+    padding: 12px 16px;
+  }
+
+  .assoc-logo-frame img {
+    max-height: 74px;
+  }
+}

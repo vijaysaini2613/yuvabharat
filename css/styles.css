@@ -319,24 +319,35 @@ button, input, select, textarea {
 }
 
 /* ============================================================================
-   Header & Navigation (Sticky Deep Navy -> Crisp Backdrop on Scroll)
+   Header & Navigation (Logo-Matched Royal Blue & Gold Theme)
+   Sampled from YB logo: #2357AB (deep blue) · #3A79CB (royal blue) · #E8AF14 (gold)
    ============================================================================ */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 90;
   height: var(--header-h);
-  background: rgba(16, 29, 42, 0.94);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(100deg, rgba(13, 34, 66, 0.97) 0%, rgba(22, 58, 110, 0.97) 54%, rgba(35, 87, 171, 0.96) 100%);
+  border-bottom: none;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
+  transition: background var(--ease), box-shadow var(--ease);
+}
+
+.site-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #2357AB 0%, #3A79CB 38%, #E8AF14 100%);
+  pointer-events: none;
 }
 
 .site-header.is-scrolled {
-  background: rgba(16, 29, 42, 0.98);
-  border-bottom-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 8px 28px rgba(8, 16, 24, 0.28);
+  background: linear-gradient(100deg, rgba(10, 27, 54, 0.99) 0%, rgba(19, 50, 96, 0.99) 54%, rgba(30, 78, 152, 0.99) 100%);
+  box-shadow: 0 8px 28px rgba(8, 22, 46, 0.36);
 }
 
 .header-inner {
@@ -364,7 +375,7 @@ button, input, select, textarea {
   place-items: center;
   flex-shrink: 0;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 0 0 2px rgba(232, 175, 20, 0.52), 0 4px 12px rgba(7, 20, 42, 0.32);
 }
 
 .brand-logo-wrap img {
@@ -394,7 +405,7 @@ button, input, select, textarea {
   font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #93A7B8;
+  color: #EBC860;
   white-space: nowrap;
 }
 
@@ -413,7 +424,7 @@ button, input, select, textarea {
 .nav-link {
   font-size: 13.5px;
   font-weight: 500;
-  color: #CAD6E0;
+  color: #E1EAF6;
   white-space: nowrap;
   padding: 6px 0;
   position: relative;
@@ -427,10 +438,21 @@ button, input, select, textarea {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: var(--color-accent-light);
+  background: #E8AF14;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--ease);
+}
+
+.site-header .btn-primary {
+  background: #E8AF14;
+  color: #0D2242;
+  font-weight: 700;
+}
+
+.site-header .btn-primary:hover {
+  background: #F4C337;
+  color: #0A1B36;
 }
 
 .nav-link:hover,
@@ -474,8 +496,8 @@ button, input, select, textarea {
   top: var(--header-h);
   left: 0;
   right: 0;
-  background: var(--color-primary);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0D2242;
+  border-bottom: 2px solid #E8AF14;
   box-shadow: var(--shadow-lg);
   padding: 12px var(--container-pad) 24px;
   max-height: calc(100vh - var(--header-h));

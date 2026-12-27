@@ -2450,6 +2450,51 @@ button, input, select, textarea {
   color: var(--color-text);
 }
 
+.values-block {
+  margin-bottom: 24px;
+}
+
+.values-block .objective-label {
+  margin-bottom: 12px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.value-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-electric-teal-mid);
+  border-radius: var(--radius-xs);
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.value-card-amber {
+  border-top-color: var(--color-highlight);
+}
+
+.value-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+
+.value-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
 .refs-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -3528,6 +3573,19 @@ a.contact-val:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .values-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .values-grid > .value-card {
+    grid-column: span 2;
+  }
+
+  .values-grid > .value-card:nth-child(4),
+  .values-grid > .value-card:nth-child(5) {
+    grid-column: span 3;
+  }
+
   .ecosystem-bar,
   .refs-grid,
   .spec-grid,
@@ -3698,7 +3756,8 @@ a.contact-val:hover {
   .lab-grid,
   .subpage-grid-3,
   .recognition-grid,
-  .mission-grid {
+  .mission-grid,
+  .values-grid {
     display: flex;
     flex-wrap: nowrap;
     gap: 14px;
@@ -3725,7 +3784,8 @@ a.contact-val:hover {
   .lab-grid::-webkit-scrollbar,
   .subpage-grid-3::-webkit-scrollbar,
   .recognition-grid::-webkit-scrollbar,
-  .mission-grid::-webkit-scrollbar {
+  .mission-grid::-webkit-scrollbar,
+  .values-grid::-webkit-scrollbar {
     display: none;
   }
 
@@ -3746,7 +3806,8 @@ a.contact-val:hover {
   .industries-grid > .industry-card,
   .gallery-grid:not(.gallery-grid-4) > .gallery-card,
   .lab-grid > .gallery-card,
-  .mission-grid > .mission-card {
+  .mission-grid > .mission-card,
+  .values-grid > .value-card {
     flex: 0 0 74vw;
     max-width: 296px;
     scroll-snap-align: start;

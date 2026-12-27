@@ -402,8 +402,8 @@ button, input, select, textarea {
 
 .brand-sub {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: 9.2px;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
   color: #EBC860;
   white-space: nowrap;

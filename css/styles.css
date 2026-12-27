@@ -1229,6 +1229,8 @@ button, input, select, textarea {
   background: var(--color-accent-soft);
   padding: 4px 10px;
   border-radius: var(--radius-xs);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .service-cat-title {
@@ -3482,7 +3484,10 @@ a.contact-val:hover {
 }
 
 @media (max-width: 640px) {
-  :root { --header-h: 64px; }
+  :root {
+    --header-h: 64px;
+    --section-py: 48px;
+  }
 
   .header-inner { gap: 10px; }
   .brand-logo-wrap { width: 40px; height: 40px; }
@@ -3547,31 +3552,176 @@ a.contact-val:hover {
     margin-bottom: 0;
   }
 
+  /* ========================================================================
+     Mobile Horizontal Swipe Rails (clean edge peek, snap, zero vertical bloat)
+     ======================================================================== */
   .services-grid,
   .services-grid-3,
   .services-grid-2,
+  .process-timeline,
   .industries-grid,
   .ev-grid,
   .portfolio-grid,
-  .gallery-grid,
-  .gallery-grid-4,
-  .gallery-press-grid,
-  .recognition-grid,
-  .mission-grid,
-  .app-areas-grid,
-  .form-row,
-  .footer-top,
+  .gallery-grid:not(.gallery-grid-4),
   .lab-grid,
   .subpage-grid-3,
+  .recognition-grid,
+  .mission-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--container-pad);
+    margin-inline: calc(var(--container-pad) * -1);
+    padding-inline: var(--container-pad);
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .services-grid::-webkit-scrollbar,
+  .services-grid-3::-webkit-scrollbar,
+  .services-grid-2::-webkit-scrollbar,
+  .process-timeline::-webkit-scrollbar,
+  .industries-grid::-webkit-scrollbar,
+  .ev-grid::-webkit-scrollbar,
+  .portfolio-grid::-webkit-scrollbar,
+  .gallery-grid:not(.gallery-grid-4)::-webkit-scrollbar,
+  .lab-grid::-webkit-scrollbar,
+  .subpage-grid-3::-webkit-scrollbar,
+  .recognition-grid::-webkit-scrollbar,
+  .mission-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Equal-height, peeking card widths so next card hints swipeability */
+  .services-grid > .service-card,
+  .services-grid-3 > .service-card,
+  .services-grid-2 > .service-card,
+  .ev-grid > .ev-card,
+  .subpage-grid-3 > .service-card,
+  .subpage-grid-3 > .ev-card,
+  .portfolio-grid > .project-card,
+  .recognition-grid > .rec-card {
+    flex: 0 0 82vw;
+    max-width: 332px;
+    scroll-snap-align: start;
+  }
+
+  .industries-grid > .industry-card,
+  .gallery-grid:not(.gallery-grid-4) > .gallery-card,
+  .lab-grid > .gallery-card,
+  .mission-grid > .mission-card {
+    flex: 0 0 74vw;
+    max-width: 296px;
+    scroll-snap-align: start;
+  }
+
+  /* Horizontal process timeline on mobile */
+  .process-timeline::before {
+    display: none;
+  }
+
+  .process-timeline > .process-step {
+    flex: 0 0 80vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .process-marker {
+    margin-bottom: 0;
+  }
+
+  /* Uniform Selected Work card layout inside horizontal rail */
+  .project-card-wide {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card-wide .project-media {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .project-card-wide .project-body {
+    justify-content: flex-start;
+  }
+
+  /* Subtle mobile-only swipe cue beneath section intros */
+  #services .section-header::after,
+  #process .section-header::after,
+  #industries .section-header::after,
+  #work .section-header::after,
+  #gallery .section-header::after,
+  #recognition .section-header::after,
+  #automotive .ev-top-grid > div:first-child::after {
+    content: 'Swipe horizontally \2192';
+    display: inline-flex;
+    align-items: center;
+    margin-top: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-xs);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  #automotive .ev-top-grid > div:first-child::after {
+    background: rgba(255, 255, 255, 0.08);
+    color: #EBC860;
+    margin-top: 14px;
+    margin-bottom: 4px;
+    display: table;
+  }
+
+  /* Keep full 24-photo /gallery/ archive as a crisp compact 2-column grid */
+  .gallery-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .gallery-grid-4 .gallery-meta {
+    padding: 10px 12px;
+  }
+
+  .gallery-grid-4 .gallery-title {
+    font-size: 13.5px;
+  }
+
+  /* Compact 2-column mobile footer (Brand + Contact full width; Nav + Engineering paired) */
+  .footer-top {
+    padding-block: 44px 32px;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+
+  .footer-brand-col,
+  .footer-top > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-press-grid,
+  .app-areas-grid,
+  .form-row,
   .modal-highlights,
   .testimonial-meta,
   .spec-highlights {
     grid-template-columns: 1fr;
   }
 
-  .project-card-wide,
   .gallery-card-wide { grid-column: span 1; }
-  .project-card-wide .project-media { aspect-ratio: 16 / 10; }
   .gallery-media-press { aspect-ratio: 16 / 8; }
 
   .hero-actions .btn { width: 100%; }

@@ -2058,11 +2058,21 @@ button, input, select, textarea {
   height: 44px;
   border-radius: 50%;
   background: var(--color-primary);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 4px 12px rgba(16, 29, 42, 0.14);
   color: var(--color-highlight);
-  display: grid;
-  place-items: center;
-  font-size: 19px;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.assoc-arrow svg {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 .assoc-bridge-label {
@@ -2982,11 +2992,17 @@ a.contact-val:hover {
 }
 
 .arch-arrow {
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
   color: var(--color-accent);
+}
+
+.arch-arrow svg {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 .spec-grid {

@@ -634,7 +634,8 @@ button, input, select, textarea {
 
 .hero-media-frame {
   position: relative;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 16 / 10;
+  max-height: min(50vh, 420px);
   overflow: hidden;
   background: #0A131C;
 }
@@ -757,7 +758,8 @@ button, input, select, textarea {
 
 .featured-media {
   position: relative;
-  min-height: 360px;
+  min-height: 280px;
+  max-height: min(54vh, 440px);
   background: #0D1824;
   overflow: hidden;
 }
@@ -766,6 +768,28 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.featured-media-contain {
+  background: #EFECE5;
+  min-height: 360px;
+  height: 100%;
+  max-height: none;
+}
+
+.featured-media-contain img {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  object-fit: contain;
+}
+
+.featured-media-contain .featured-badge {
+  top: auto;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
 }
 
 .featured-badge {
@@ -1121,7 +1145,7 @@ button, input, select, textarea {
 
 .industry-media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--color-primary);
 }
@@ -1130,6 +1154,7 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.45s ease;
 }
 
@@ -1189,6 +1214,7 @@ button, input, select, textarea {
   border: 1px solid var(--color-dark-border);
   background: #0D1824;
   aspect-ratio: 16 / 10;
+  max-height: min(48vh, 400px);
 }
 
 .ev-visual-frame img {
@@ -1315,6 +1341,8 @@ button, input, select, textarea {
 
 .project-card-wide {
   grid-column: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
 }
 
 .project-media {
@@ -1325,7 +1353,16 @@ button, input, select, textarea {
 }
 
 .project-card-wide .project-media {
-  aspect-ratio: 21 / 9;
+  aspect-ratio: auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 300px;
+}
+
+.project-card-wide .project-body {
+  min-width: 0;
+  justify-content: center;
 }
 
 .project-media img {
@@ -1336,18 +1373,18 @@ button, input, select, textarea {
 }
 
 .project-media-contain {
-  background: #FFFFFF;
+  background: #EFECE5;
 }
 
 .project-media-contain img {
   object-fit: contain;
-  padding: 6px;
+  padding: 10px 8px 36px;
 }
 
 .project-media-contain .project-badge {
   top: auto;
-  bottom: 12px;
-  left: 12px;
+  bottom: 10px;
+  left: 10px;
 }
 
 .project-card:hover .project-media img {
@@ -1440,6 +1477,26 @@ button, input, select, textarea {
   gap: 18px;
 }
 
+.gallery-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gallery-press-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.gallery-grid:not(:has(.gallery-card:not(.is-hidden))),
+.gallery-press-grid:not(:has(.gallery-card:not(.is-hidden))) {
+  display: none;
+}
+
+.gallery-grid:not(:has(.gallery-card:not(.is-hidden))) + .gallery-press-grid {
+  margin-top: 0;
+}
+
 .gallery-card {
   position: relative;
   background: var(--color-surface);
@@ -1454,6 +1511,10 @@ button, input, select, textarea {
   transition: border-color var(--ease), box-shadow var(--ease), transform var(--ease);
 }
 
+.gallery-card-wide {
+  grid-column: span 2;
+}
+
 .gallery-card.is-hidden {
   display: none;
 }
@@ -1465,25 +1526,43 @@ button, input, select, textarea {
 }
 
 .gallery-media {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   background: #0D1824;
   overflow: hidden;
   width: 100%;
 }
 
 .gallery-media-contain {
-  background: var(--color-surface-alt);
+  background: #FFFFFF;
+}
+
+.gallery-media-contain-warm {
+  background: #EFECE5;
+}
+
+.gallery-media-contain-dark {
+  background: var(--color-primary);
+}
+
+.gallery-media-press {
+  aspect-ratio: 16 / 6.5;
+  background: #FFFFFF;
 }
 
 .gallery-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
   transition: transform 0.4s ease;
 }
 
-.gallery-media-contain img {
+.gallery-media-contain img,
+.gallery-media-contain-warm img,
+.gallery-media-contain-dark img,
+.gallery-media-press img {
   object-fit: contain;
+  object-position: center;
   padding: 10px;
 }
 
@@ -1733,7 +1812,7 @@ button, input, select, textarea {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
   gap: 24px;
-  align-items: stretch;
+  align-items: center;
 }
 
 .testimonial-card {
@@ -1824,13 +1903,17 @@ button, input, select, textarea {
   padding: 0;
   background: #0D1824;
   cursor: pointer;
-  min-height: 280px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: min(56vh, 450px);
+  min-height: 240px;
 }
 
 .photo-card-btn img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 18%;
   transition: transform 0.45s ease;
 }
 
@@ -1878,10 +1961,10 @@ button, input, select, textarea {
 
 .rec-media {
   position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--color-background);
+  aspect-ratio: 16 / 10;
+  background: #FFFFFF;
   border-bottom: 1px solid var(--color-border);
-  padding: 10px;
+  padding: 12px;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -1939,7 +2022,7 @@ button, input, select, textarea {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: clamp(28px, 4vw, 52px);
-  align-items: stretch;
+  align-items: center;
   margin-bottom: 36px;
 }
 
@@ -2357,6 +2440,7 @@ a.contact-val:hover {
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: #0D1824;
   aspect-ratio: 16 / 10;
+  max-height: min(48vh, 400px);
 }
 
 .sub-hero-media img {
@@ -2546,6 +2630,10 @@ a.contact-val:hover {
   border-radius: var(--radius-xs);
   padding: 14px;
   cursor: pointer;
+  display: grid;
+  place-items: center;
+  max-height: min(56vh, 450px);
+  overflow: hidden;
   transition: border-color var(--ease), box-shadow var(--ease);
 }
 
@@ -2606,7 +2694,7 @@ a.contact-val:hover {
 
 .lab-video-card video {
   width: 100%;
-  max-height: 460px;
+  max-height: min(56vh, 420px);
   object-fit: cover;
   display: block;
 }
@@ -2694,7 +2782,7 @@ a.contact-val:hover {
 .modal-dialog {
   position: relative;
   width: 100%;
-  max-width: 680px;
+  max-width: 760px;
   max-height: 90vh;
   overflow-y: auto;
   background: var(--color-surface);
@@ -2758,19 +2846,27 @@ a.contact-val:hover {
   border-radius: var(--radius-xs);
   overflow: hidden;
   border: 1px solid var(--color-border);
-  background: var(--color-background);
+  background: #0D1824;
   margin-bottom: 18px;
+  display: grid;
+  place-items: center;
 }
 
 .modal-media img {
   width: 100%;
-  max-height: 380px;
-  object-fit: cover;
+  max-height: min(56vh, 460px);
+  object-fit: contain;
+  background: #0D1824;
+}
+
+.modal-media.is-contain {
+  background: #FFFFFF;
 }
 
 .modal-media.is-contain img {
   object-fit: contain;
   background: #FFFFFF;
+  padding: 8px;
 }
 
 .modal-spec-box {
@@ -2929,7 +3025,18 @@ a.contact-val:hover {
     grid-template-columns: 1fr;
   }
 
-  .featured-media { min-height: 260px; }
+  .featured-media {
+    min-height: 240px;
+    aspect-ratio: 4 / 3;
+    max-height: 360px;
+  }
+
+  .featured-media-contain {
+    aspect-ratio: auto;
+    width: 100%;
+    height: 340px;
+    max-height: 380px;
+  }
 
   .metrics-grid,
   .metrics-grid-5 {
@@ -2970,6 +3077,7 @@ a.contact-val:hover {
   .industries-grid,
   .portfolio-grid,
   .gallery-grid,
+  .gallery-grid-4,
   .recognition-grid,
   .lab-grid,
   .subpage-grid-3 {
@@ -2978,6 +3086,14 @@ a.contact-val:hover {
 
   .project-card-wide {
     grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card-wide .project-media {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    max-height: 360px;
   }
 
   .mission-grid,
@@ -3029,6 +3145,8 @@ a.contact-val:hover {
   .ev-grid,
   .portfolio-grid,
   .gallery-grid,
+  .gallery-grid-4,
+  .gallery-press-grid,
   .recognition-grid,
   .mission-grid,
   .app-areas-grid,
@@ -3042,8 +3160,10 @@ a.contact-val:hover {
     grid-template-columns: 1fr;
   }
 
-  .project-card-wide { grid-column: span 1; }
+  .project-card-wide,
+  .gallery-card-wide { grid-column: span 1; }
   .project-card-wide .project-media { aspect-ratio: 16 / 10; }
+  .gallery-media-press { aspect-ratio: 16 / 8; }
 
   .hero-actions .btn { width: 100%; }
 

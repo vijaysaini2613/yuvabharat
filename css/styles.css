@@ -409,6 +409,22 @@ button, input, select, textarea {
   border-radius: 50%;
 }
 
+/* Header logo sits directly transparent on the royal-blue bar (no white circle) */
+.site-header .brand-logo-wrap {
+  width: 50px;
+  height: 50px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.site-header .brand-logo-wrap img {
+  border-radius: 0;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55)) drop-shadow(0 3px 8px rgba(5, 14, 30, 0.45));
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -3550,6 +3566,7 @@ a.contact-val:hover {
 
   .header-inner { gap: 10px; }
   .brand-logo-wrap { width: 40px; height: 40px; }
+  .site-header .brand-logo-wrap { width: 42px; height: 42px; }
   .brand-sub { display: none; }
   .brand-name { font-size: 15px; }
 

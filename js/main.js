@@ -360,7 +360,7 @@
     sensorCloseup: {
       kicker: 'Prototyping Lab',
       title: 'Wireless Sensor Node Enclosure',
-      img: 'assets/lab/sensor-node-closeup.jpg',
+      img: 'assets/lab/sensor-node-closeup.jpg?v=2',
       alt: 'Close-up of wireless sensor node enclosure build',
       contain: true,
       desc: 'Compact field sensor enclosure housing embedded wireless telemetry electronics and external antenna hardware.',
@@ -396,7 +396,7 @@
     arduinoDebug: {
       kicker: 'Prototyping Lab',
       title: 'Embedded Debug & Bring-Up Rig',
-      img: 'assets/lab/arduino-debug-bench.jpg',
+      img: 'assets/lab/arduino-debug-bench.jpg?v=2',
       alt: 'Embedded firmware debugging bench setup',
       contain: true,
       desc: 'Rapid firmware bring-up and serial debugging station used during early hardware-software integration.',
@@ -414,7 +414,7 @@
     mcuRig: {
       kicker: 'Prototyping Lab',
       title: 'MCU Signal Validation Rig',
-      img: 'assets/lab/mcu-breadboard-rig.jpg',
+      img: 'assets/lab/mcu-breadboard-rig.jpg?v=2',
       alt: 'MCU validation rig on breadboard',
       contain: true,
       desc: 'Microcontroller peripheral validation bench checking pin timing, ADC response, and bus communication.',
@@ -423,7 +423,7 @@
     opticalRig: {
       kicker: 'Prototyping Lab',
       title: 'Optical Trigger Bench Rig',
-      img: 'assets/lab/optical-trigger-rig.jpg',
+      img: 'assets/lab/optical-trigger-rig.jpg?v=2',
       alt: 'Optical trigger test rig',
       contain: true,
       desc: 'Optical sensing and trigger timing rig built for high-repeatability bench characterization.',

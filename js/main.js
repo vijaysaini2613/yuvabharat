@@ -723,4 +723,182 @@
     }
     window.location.href = mailtoUrl;
   });
+
+  /* -------------------------------------------------------------------------
+     Hero Inline Intro Video & Auto-Sliding Carousel (6 Slides)
+     ------------------------------------------------------------------------- */
+  const heroCarousel = document.getElementById('heroCarousel');
+  const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+  const heroTabs = Array.from(document.querySelectorAll('.hero-tab'));
+  const videoBanner = document.getElementById('videoBanner');
+  const introVideo = document.getElementById('introVideo');
+  const videoToggleBtn = document.getElementById('videoToggleBtn');
+  const nextSlideBtn = document.getElementById('nextSlideBtn');
+  const videoTabFill = document.getElementById('videoTabFill');
+
+  if (heroCarousel && heroSlides.length > 0) {
+    const SLIDE_MS = 6000;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobileVideoMq = window.matchMedia('(max-width: 640px)');
+    let currentSlide = 0;
+    let slideRaf = null;
+    let slideStart = 0;
+    let videoAdvanceTimer = null;
+
+    const syncIntroVideoSource = (forceReload = false) => {
+      if (!introVideo) return;
+      const isMob = mobileVideoMq.matches;
+      const nextSrc = isMob ? introVideo.dataset.srcMobile : introVideo.dataset.srcDesktop;
+      const nextPoster = isMob ? introVideo.dataset.posterMobile : introVideo.dataset.posterDesktop;
+      if (nextPoster && introVideo.getAttribute('poster') !== nextPoster) {
+        introVideo.setAttribute('poster', nextPoster);
+      }
+      if (nextSrc && (forceReload || introVideo.getAttribute('src') !== nextSrc)) {
+        introVideo.setAttribute('src', nextSrc);
+        introVideo.load();
+        if (currentSlide === 0 && !prefersReduced) {
+          introVideo.play().catch(() => {});
+        }
+      }
+    };
+
+    const setFill = (tabIdx, pct) => {
+      const fill = heroTabs[tabIdx]?.querySelector('.hero-tab-fill');
+      if (fill) fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    };
+
+    const clearAllProgress = () => {
+      cancelAnimationFrame(slideRaf);
+      slideRaf = null;
+      clearTimeout(videoAdvanceTimer);
+      heroTabs.forEach((_, idx) => setFill(idx, 0));
+    };
+
+    const startSlideTimer = (idx) => {
+      if (prefersReduced) {
+        setFill(idx, 100);
+        return;
+      }
+      slideStart = performance.now();
+      const tick = (now) => {
+        if (currentSlide !== idx) return;
+        const pct = ((now - slideStart) / SLIDE_MS) * 100;
+        setFill(idx, pct);
+        if (pct >= 100) {
+          goToSlide((currentSlide + 1) % heroSlides.length);
+        } else {
+          slideRaf = requestAnimationFrame(tick);
+        }
+      };
+      slideRaf = requestAnimationFrame(tick);
+    };
+
+    const playHeroVideo = () => {
+      if (!introVideo) {
+        startSlideTimer(0);
+        return;
+      }
+      videoBanner?.classList.remove('is-white-bg');
+      setFill(0, 0);
+      if (prefersReduced) {
+        videoBanner?.classList.add('is-white-bg');
+        introVideo.pause();
+        if (videoToggleBtn) videoToggleBtn.textContent = 'Play';
+        setFill(0, 100);
+        return;
+      }
+      try { introVideo.currentTime = 0; } catch (_) {}
+      const p = introVideo.play();
+      if (videoToggleBtn) {
+        videoToggleBtn.textContent = 'Pause';
+        videoToggleBtn.setAttribute('aria-label', 'Pause video');
+      }
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          if (videoToggleBtn) {
+            videoToggleBtn.textContent = 'Play';
+            videoToggleBtn.setAttribute('aria-label', 'Play video');
+          }
+          startSlideTimer(0);
+        });
+      }
+    };
+
+    const goToSlide = (targetIdx) => {
+      const next = ((targetIdx % heroSlides.length) + heroSlides.length) % heroSlides.length;
+      currentSlide = next;
+      clearAllProgress();
+
+      heroSlides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === next);
+      });
+      heroTabs.forEach((tab, i) => {
+        const active = i === next;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+
+      if (next === 0) {
+        playHeroVideo();
+      } else {
+        introVideo?.pause();
+        startSlideTimer(next);
+      }
+    };
+
+    if (introVideo) {
+      syncIntroVideoSource(false);
+      if (typeof mobileVideoMq.addEventListener === 'function') {
+        mobileVideoMq.addEventListener('change', () => syncIntroVideoSource(true));
+      }
+
+      introVideo.addEventListener('timeupdate', () => {
+        if (currentSlide !== 0 || !introVideo.duration || !videoTabFill) return;
+        const pct = (introVideo.currentTime / introVideo.duration) * 100;
+        videoTabFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+        if (pct >= 90) videoBanner?.classList.add('is-white-bg');
+      });
+
+      introVideo.addEventListener('ended', () => {
+        if (currentSlide !== 0) return;
+        videoBanner?.classList.add('is-white-bg');
+        setFill(0, 100);
+        clearTimeout(videoAdvanceTimer);
+        videoAdvanceTimer = setTimeout(() => {
+          if (currentSlide === 0 && !prefersReduced) goToSlide(1);
+        }, 700);
+      });
+    }
+
+    videoToggleBtn?.addEventListener('click', () => {
+      if (!introVideo) return;
+      if (introVideo.paused) {
+        if (introVideo.ended) {
+          playHeroVideo();
+          return;
+        }
+        clearAllProgress();
+        introVideo.play().catch(() => {});
+        videoToggleBtn.textContent = 'Pause';
+        videoToggleBtn.setAttribute('aria-label', 'Pause video');
+      } else {
+        introVideo.pause();
+        clearTimeout(videoAdvanceTimer);
+        videoToggleBtn.textContent = 'Play';
+        videoToggleBtn.setAttribute('aria-label', 'Play video');
+      }
+    });
+
+    nextSlideBtn?.addEventListener('click', () => goToSlide(1));
+
+    heroTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.dataset.target);
+        if (!Number.isNaN(idx)) goToSlide(idx);
+      });
+    });
+
+    // Ensure clean top start and launch Slide 0 inline video immediately
+    goToSlide(0);
+  }
 })();

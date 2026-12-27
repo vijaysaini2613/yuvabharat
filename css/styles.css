@@ -3378,6 +3378,7 @@ button, input, select, textarea {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 18px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     align-items: stretch;
@@ -3397,6 +3398,11 @@ button, input, select, textarea {
     flex-direction: column;
   }
 
+  .press-grid .press-card.reveal {
+    opacity: 1;
+    transform: none;
+  }
+
   .press-body {
     padding: 20px;
   }
@@ -3414,6 +3420,7 @@ button, input, select, textarea {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 18px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     align-items: stretch;
@@ -3431,6 +3438,15 @@ button, input, select, textarea {
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
+  }
+
+  .work-grid .case-card.reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .work-grid .case-media {
+    width: 100%;
   }
 
   .work-grid .case-body {

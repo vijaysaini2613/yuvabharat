@@ -22,7 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=51" />
+  <link rel="stylesheet" href="css/styles.css?v=52" />
 
   <script type="application/ld+json">
   {
@@ -32,7 +32,6 @@
     "url": "https://vijaysaini2613.github.io/yuvabharat/",
     "logo": "assets/logo.jpeg?v=2",
     "email": "sales@yuvabharattechnologies.com",
-    "telephone": "+91-85100-65685",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "D23, Sector 59",
@@ -1273,16 +1272,18 @@
          SECTION 15: CONTACT / PROJECT ENQUIRY
          ========================================================= -->
     <section id="contact" class="section section-alt">
-      <div class="container contact-grid">
-        <div class="reveal">
+      <div class="container">
+        <div class="section-header reveal">
           <span class="eyebrow">Contact</span>
           <h2 class="section-title">Have a Product That Needs Engineering?</h2>
           <p class="section-lead">
             Tell us what you're building. Let's discuss how our engineering team can help take your idea from concept to
             production.
           </p>
+        </div>
 
-          <div class="contact-info-card">
+        <div class="contact-grid">
+          <div class="contact-info-card reveal">
             <div class="contact-block">
               <span class="contact-key">R&amp;D Centre</span>
               <span class="contact-val">D23, Sector 59, Noida, UP &ndash; 201301, India</span>
@@ -1303,59 +1304,52 @@
               <span class="contact-key">Direct Contact Email</span>
               <a href="mailto:vipin.duhoon@yuvabharattechnologies.com" class="contact-val">vipin.duhoon@yuvabharattechnologies.com</a>
             </div>
-            <div class="contact-block">
-              <span class="contact-key">Direct Contact Numbers</span>
-              <div class="contact-phones">
-                <a href="tel:+918510065685" class="contact-val">+91 85100 65685</a>
-                <a href="tel:+919599872485" class="contact-val">+91 95998 72485</a>
-              </div>
-            </div>
           </div>
-        </div>
 
-        <div class="form-card reveal">
-          <h3 class="form-title">Project Enquiry</h3>
-          <form id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="name">Full Name *</label>
-                <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
+          <div class="form-card reveal">
+            <h3 class="form-title">Project Enquiry</h3>
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="name">Full Name *</label>
+                  <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
+                </div>
+                <div class="form-field">
+                  <label for="email">Work Email *</label>
+                  <input type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+                </div>
               </div>
-              <div class="form-field">
-                <label for="email">Work Email *</label>
-                <input type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="company">Company</label>
+                  <input type="text" id="company" name="company" placeholder="Organization name" autocomplete="organization" />
+                </div>
+                <div class="form-field">
+                  <label for="stage">Project Stage</label>
+                  <select id="stage" name="stage">
+                    <option value="Concept / Feasibility">Concept / Feasibility</option>
+                    <option value="Prototype Working">Prototype Working</option>
+                    <option value="Pre-Production">Pre-Production</option>
+                    <option value="Production / Scaling">Production / Scaling</option>
+                  </select>
+                </div>
               </div>
-            </div>
 
-            <div class="form-row">
-              <div class="form-field">
-                <label for="company">Company</label>
-                <input type="text" id="company" name="company" placeholder="Organization name" autocomplete="organization" />
+              <div class="form-field form-field-grow">
+                <label for="message">Project Description</label>
+                <textarea id="message" name="message" rows="5"
+                  placeholder="Share your hardware, firmware, automotive, EV, or IoT requirements..."></textarea>
               </div>
-              <div class="form-field">
-                <label for="stage">Project Stage</label>
-                <select id="stage" name="stage">
-                  <option value="Concept / Feasibility">Concept / Feasibility</option>
-                  <option value="Prototype Working">Prototype Working</option>
-                  <option value="Pre-Production">Pre-Production</option>
-                  <option value="Production / Scaling">Production / Scaling</option>
-                </select>
+
+              <div class="form-footer">
+                <span class="form-helper">Opens a pre-filled email directly to our engineering team.</span>
+                <button type="submit" class="btn btn-primary">Start a Project &rarr;</button>
               </div>
-            </div>
 
-            <div class="form-field">
-              <label for="message">Project Description</label>
-              <textarea id="message" name="message" rows="5"
-                placeholder="Share your hardware, firmware, automotive, EV, or IoT requirements..."></textarea>
-            </div>
-
-            <div class="form-footer">
-              <span class="form-helper">Opens a pre-filled email directly to our engineering team.</span>
-              <button type="submit" class="btn btn-primary">Start a Project &rarr;</button>
-            </div>
-
-            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-          </form>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -1417,8 +1411,6 @@
           <ul class="footer-links">
             <li><a href="mailto:sales@yuvabharattechnologies.com">sales@yuvabharattechnologies.com</a></li>
             <li><a href="mailto:projects@yuvabharattechnologies.com">projects@yuvabharattechnologies.com</a></li>
-            <li><a href="tel:+918510065685">+91 85100 65685</a></li>
-            <li><a href="tel:+919599872485">+91 95998 72485</a></li>
             <li style="color:#8EA1B3;font-size:13px;line-height:1.45;">D23, Sector 59, Noida, UP &ndash; 201301</li>
           </ul>
         </div>

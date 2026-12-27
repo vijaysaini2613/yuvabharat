@@ -2442,8 +2442,8 @@ button, input, select, textarea {
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(28px, 4.5vw, 56px);
-  align-items: start;
+  gap: clamp(24px, 3vw, 32px);
+  align-items: stretch;
 }
 
 .contact-info-card {
@@ -2451,11 +2451,14 @@ button, input, select, textarea {
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-primary);
   border-radius: var(--radius-xs);
-  padding: 28px;
-  margin-top: 24px;
+  padding: clamp(24px, 3vw, 34px);
+  margin-top: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 18px;
+  box-shadow: var(--shadow-sm);
 }
 
 .contact-block {
@@ -2502,8 +2505,28 @@ a.contact-val:hover {
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-accent);
   border-radius: var(--radius-xs);
-  padding: clamp(24px, 3vw, 36px);
+  padding: clamp(24px, 3vw, 34px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   box-shadow: var(--shadow-sm);
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.form-field-grow {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.form-field-grow textarea {
+  flex-grow: 1;
+  min-height: 120px;
 }
 
 .form-title {

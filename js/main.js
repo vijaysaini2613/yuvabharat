@@ -209,6 +209,48 @@
         { val: 'MCD', label: 'Hospital' },
         { val: '2', label: 'Assoc. entities' }
       ]
+    },
+    watercontroller: {
+      kicker: 'Water Conservation · Smart IoT',
+      title: 'Wireless Overhead Water-Level Controller',
+      img: 'assets/case-water-controller.jpg',
+      alt: 'Wireless overhead water-level controller mounted beside stainless-steel pipe and rooftop tank',
+      desc: 'At YUVA BHARAT TECHNOLOGIES, we believe that every drop of water matters. Through continuous innovation and advanced technology, we develop smart water management solutions, including wireless overhead water-level controllers for residential, domestic, and industrial applications. Our vision and mission are to achieve over 30% reduction in water wastage through intelligent automation and innovative water conservation technologies, empowering communities and industries to use water responsibly while preserving this invaluable resource for future generations.',
+      highlights: [
+        'Wireless overhead tank level monitoring',
+        'Residential, domestic & industrial controllers',
+        'Intelligent automated pump control',
+        'Target: >30% reduction in water wastage',
+        'Indigenous Indian smart water innovation',
+        'Reliable, resource-conserving operation'
+      ],
+      tags: ['Water Conservation', 'Wireless IoT', '>30% Wastage Goal', 'Make in India'],
+      metrics: [
+        { val: '>30%', label: 'Wastage goal' },
+        { val: 'Wireless', label: 'Tank control' },
+        { val: 'Home + Ind.', label: 'Applications' }
+      ]
+    },
+    agridrone: {
+      kicker: 'Indigenous R&D · AI Agriculture',
+      title: 'Made-in-India AI-Driven Agricultural Drone',
+      img: 'assets/case-agri-drone.jpg',
+      alt: 'Made-in-India AI-powered agricultural drone spraying crops over green Indian farmland',
+      desc: 'At YUVA BHARAT TECHNOLOGIES, we are committed to advancing indigenous drone technology through innovation, research, and development. Our mission is to develop Made-in-India, AI-powered multipurpose drones that transform traditional agricultural practices into intelligent, efficient, and sustainable farming solutions.',
+      highlights: [
+        'AI-Assisted Precision Agriculture: Targeted operations',
+        'Smart Fertilizer Spraying: Controlled minimal wastage',
+        'Efficient Water Distribution: Drone-based spraying',
+        'Intelligent Crop Monitoring: Better farming decisions',
+        'Sustainable Farming: Resource-efficient practices',
+        'Indigenous Made-in-India R&D platform'
+      ],
+      tags: ['AI Drone', 'Precision Ag', 'Smart Spraying', 'Made in India'],
+      metrics: [
+        { val: 'AI', label: 'Precision ops' },
+        { val: 'Dual', label: 'Fert. + water' },
+        { val: 'India', label: 'Indigenous' }
+      ]
     }
   };
 

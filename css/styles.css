@@ -1627,6 +1627,10 @@ button, input, select, textarea {
   gap: 22px;
 }
 
+.portfolio-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .project-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);

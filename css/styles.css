@@ -3494,19 +3494,48 @@ a.contact-val:hover {
   .brand-sub { display: none; }
   .brand-name { font-size: 15px; }
 
-  .hero-carousel { padding-block: 0; }
+  .hero-carousel {
+    padding-block: 0;
+    height: calc(100svh - var(--header-h));
+    min-height: 620px;
+    max-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .hero-stage {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+  }
   .hero-slide {
+    height: 100%;
     min-height: 0;
     align-items: center;
-    padding-block: 18px 18px;
+    padding-block: 16px 16px;
+    overflow: hidden;
   }
   .hero-slide-video {
+    display: flex;
+    flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
     padding-block: 0;
   }
   .hero-video-banner {
-    height: min(44vh, 360px);
+    position: relative;
+    flex: 1 1 0;
+    height: auto;
     min-height: 0;
+    max-height: none;
+  }
+  .hero-banner-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 65%;
   }
   .hero-video-controls {
     top: 12px;
@@ -3514,7 +3543,17 @@ a.contact-val:hover {
     bottom: auto;
   }
   .hero-video-mobile-copy {
-    padding-block: 18px 18px;
+    flex-shrink: 0;
+    padding-block: 14px 16px;
+  }
+  .hero-video-mobile-copy .hero-eyebrow {
+    margin-bottom: 6px;
+  }
+  .hero-video-mobile-copy .hero-title {
+    margin-bottom: 6px;
+  }
+  .hero-video-mobile-copy .hero-desc {
+    margin-bottom: 12px;
   }
   .hero-grid {
     gap: 18px;
@@ -3570,9 +3609,10 @@ a.contact-val:hover {
   .hero-lockup-ybt { width: 76px; height: 76px; }
   .hero-lockup-sep { height: 76px; }
 
-  /* Mobile: slim continuous indicator lines only (no crowded tab text) */
+  /* Mobile: slim continuous indicator lines pinned to bottom of full hero screen */
   .hero-tabs-wrap {
-    padding-top: 10px;
+    flex-shrink: 0;
+    padding-top: 8px;
     padding-bottom: 12px;
   }
   .hero-tabs {

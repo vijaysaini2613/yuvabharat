@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-base="../">
+<html lang="en" data-base="../">
 
 <head>
   <meta charset="UTF-8" />
@@ -11,198 +11,164 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=25" />
+  <link rel="stylesheet" href="../css/styles.css?v=31" />
 </head>
 
 <body>
-  <!-- Shared Single-Row Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <div class="header-left">
-        <a href="../" class="brand" aria-label="Yuva Bharat Technologies home">
-          <img src="../assets/logo.jpeg" alt="Yuva Bharat Technologies logo" class="brand-logo" width="32" height="32" />
-          <span class="brand-wordmark">YUVA BHARAT <span class="brand-tech">TECHNOLOGIES</span></span>
-        </a>
-        <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="../" class="brand" aria-label="Yuva Bharat Technologies home">
+        <span class="brand-logo-wrap"><img src="../assets/logo.jpeg" alt="Yuva Bharat Technologies logo" width="32" height="32" /></span>
+        <span class="brand-text">
+          <span class="brand-name">YUVA BHARAT TECHNOLOGIES</span>
+          <span class="brand-sub">Engineering &amp; R&amp;D</span>
+        </span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="desktop-nav" aria-label="Primary navigation">
           <a href="../#services" class="nav-link">Services</a>
-          <a href="../automotive-ev/" class="nav-link">EV &amp; Auto</a>
+          <a href="../automotive-ev/" class="nav-link">Automotive &amp; EV</a>
           <a href="../tilt-vibration-system/" class="nav-link is-active">Tilt &amp; Vibration</a>
-          <a href="../prototyping-lab/" class="nav-link">R&amp;D Lab</a>
-        </nav>
-      </div>
-
-      <div class="header-right">
-        <nav class="secondary-nav" aria-label="Secondary navigation">
           <a href="../technology-associations/" class="nav-link">Associations</a>
           <a href="../gallery/" class="nav-link">Gallery</a>
           <a href="../#about" class="nav-link">About Us</a>
         </nav>
-        <div class="header-utils">
-          <a href="../#contact" class="header-cta-link">Let's talk</a>
-          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu"
-            aria-expanded="false" aria-controls="mobileDrawer">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
+        <a href="../#contact" class="btn btn-primary btn-sm">Let's Talk</a>
       </div>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-
     <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
       <nav class="mobile-nav" aria-label="Mobile navigation">
         <a href="../" class="mobile-link">Home</a>
-        <a href="../tilt-vibration-system/" class="mobile-link">Tilt &amp; Vibration Specs</a>
-        <a href="../prototyping-lab/" class="mobile-link">R&amp;D &amp; Prototyping Lab</a>
         <a href="../#services" class="mobile-link">Services</a>
-        <a href="../#work" class="mobile-link">Work</a>
-        <a href="../#journal" class="mobile-link">Journal &amp; Recognition</a>
+        <a href="../automotive-ev/" class="mobile-link">Automotive &amp; EV</a>
+        <a href="../tilt-vibration-system/" class="mobile-link">Tilt &amp; Vibration Datasheet</a>
+        <a href="../prototyping-lab/" class="mobile-link">R&amp;D &amp; Prototyping Lab</a>
+        <a href="../technology-associations/" class="mobile-link">Associations</a>
+        <a href="../gallery/" class="mobile-link">Gallery</a>
         <a href="../#about" class="mobile-link">About Us</a>
-        <a href="../#contact" class="btn btn-primary btn-block">Let's talk</a>
+        <a href="../#contact" class="btn btn-primary btn-block">Let's Talk</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Product Hero -->
     <section class="sub-hero">
       <div class="container sub-hero-grid">
         <div>
-          <a href="../#work" class="sub-breadcrumb">&lsaquo; Back to Selected Work</a>
-          <div class="sub-partner-pill">
-            <div class="sub-partner-pill-logo">
-              <img src="../assets/csir-cbri-logo.png" alt="CSIR-CBRI Roorkee logo" />
+          <a href="../#featured" class="sub-breadcrumb">&lsaquo; Back to Home</a>
+          <div>
+            <div class="sub-partner-pill">
+              <div class="sub-partner-pill-logo">
+                <img src="../assets/csir-cbri-logo.png" alt="CSIR-CBRI Roorkee logo" />
+              </div>
+              <span>Technology Transferred From CSIR-CBRI, Roorkee</span>
             </div>
-            <span>Technology Transferred From CSIR-CBRI, Roorkee</span>
           </div>
-          <span class="section-kicker">CSIR-CBRI Roorkee Licensed &middot; TRL 8</span>
+          <span class="eyebrow eyebrow-dark">Official Datasheet &middot; TRL 8 Qualified</span>
           <h1 class="sub-hero-title">Real-Time Tilt &amp; Vibration Monitoring System with Wireless Receiver</h1>
           <p class="sub-hero-lead">
             A field-qualified system consisting of wireless sensor (transmitter) units, a 4-channel LoRa receiver unit,
             and a Python-based Flask server for real-time monitoring of three-axis acceleration and inclination —
-            engineered for harsh environments without internet dependency.
+            engineered for harsh environments without continuous internet dependency.
           </p>
-          <div class="nv-cta-row">
-            <a href="../#contact" class="btn btn-primary">Request Deployment Quote</a>
-            <a href="#specifications" class="btn btn-outline">View Full Specs &rsaquo;</a>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="../#contact" class="btn btn-primary">Request Project Enquiry</a>
+            <a href="#specifications" class="btn btn-secondary-light">View Full Specifications</a>
           </div>
         </div>
 
         <div class="sub-hero-media">
-          <img src="../assets/real/telemetry-kit.jpg"
-            alt="IP67 Real-Time Tilt and Vibration Monitoring hardware kit including enclosures and surge protection units" />
-          <span class="photo-caption-bar">IP67 Field Kit &middot; Authorized Licensee (May 2026 &ndash; May 2031)</span>
+          <img src="../assets/real/telemetry-kit.jpg" alt="IP67 Real-Time Tilt and Vibration Monitoring hardware kit" />
+          <span class="photo-caption">IP67 Field Kit &middot; Authorized Licensee (May 2026 &ndash; May 2031)</span>
         </div>
       </div>
     </section>
 
-    <!-- Key Metrics Strip -->
-    <section class="stats-bar" aria-label="Key system highlights">
-      <div class="container stats-grid stats-grid-5">
-        <div class="stat-item">
-          <span class="stat-value">865<span class="stat-unit">&ndash;868 MHz</span></span>
-          <span class="stat-label">India ISM LoRa band</span>
+    <section class="metrics-strip" aria-label="Key system specifications">
+      <div class="container metrics-grid metrics-grid-5">
+        <div class="metric-cell">
+          <span class="metric-num">865<span class="metric-unit">&ndash;868 MHz</span></span>
+          <span class="metric-label">India ISM LoRa Band</span>
         </div>
-        <div class="stat-item">
-          <span class="stat-value">2<span class="stat-unit">&ndash;5 km</span></span>
-          <span class="stat-label">Dual-mode LoRa range</span>
+        <div class="metric-cell">
+          <span class="metric-num">2&ndash;5<span class="metric-unit">km</span></span>
+          <span class="metric-label">Dual-Mode LoRa Range</span>
         </div>
-        <div class="stat-item">
-          <span class="stat-value">0.0057<span class="stat-unit">&deg;</span></span>
-          <span class="stat-label">Tri-axial tilt res.</span>
+        <div class="metric-cell">
+          <span class="metric-num">0.0057<span class="metric-unit">&deg;</span></span>
+          <span class="metric-label">Tri-Axial Tilt Res.</span>
         </div>
-        <div class="stat-item">
-          <span class="stat-value">8</span>
-          <span class="stat-label">Sensors / receiver</span>
+        <div class="metric-cell">
+          <span class="metric-num">8</span>
+          <span class="metric-label">Sensors / Receiver</span>
         </div>
-        <div class="stat-item">
-          <span class="stat-value">TRL <span class="text-green">8</span></span>
-          <span class="stat-label">System qualified</span>
+        <div class="metric-cell">
+          <span class="metric-num">TRL <span class="metric-num-accent">8</span></span>
+          <span class="metric-label">System Qualified</span>
         </div>
       </div>
     </section>
 
-    <!-- Technology in Brief + Architecture Flow -->
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Technology in Brief</span>
-          <h2 class="section-title">Built for harsh environments without internet dependency.</h2>
-          <p class="section-lead">
-            Sensors operate in dual modes: high-frequency (up to 10 Hz) with ~2 km tested LoRa range, and low-frequency
-            extended range up to ~5 km. Designed in IP67 enclosures (&minus;20&deg;C to 50&deg;C), operating in the
-            license-free 865&ndash;868 MHz band in India. The receiver supports four channels, each accommodating up to 2
-            sensors (8 total), storing data locally before pushing JSON payloads over Wi-Fi via REST APIs for real-time
-            visualization and analysis.
-          </p>
+          <span class="eyebrow">System Architecture</span>
+          <h2 class="section-title">End-to-end LoRa wireless telemetry pipeline.</h2>
         </div>
 
-        <div class="arch-flow" aria-label="System architecture diagram">
+        <div class="arch-flow">
           <div class="arch-node">
-            <span class="arch-tag">Field Layer</span>
-            <h3>Transmitter Units</h3>
-            <p>Up to 8 wireless tri-axial tilt &amp; vibration sensors. ESP32 + DTDS LoRa, solar/battery, IP67.</p>
-            <span class="arch-spec">3.0&ndash;3.3 V &middot; 0.67 W &middot; &plusmn;2.4 g</span>
+            <span class="arch-node-tag">Field Node</span>
+            <h3>Transmitter Unit</h3>
+            <p>IP67 tri-axial tilt &amp; vibration sensor powered by 3&ndash;3.3 V solar/battery supply (0.67 W rated).</p>
           </div>
-
-          <div class="arch-link" aria-hidden="true">
-            <span class="arch-link-line"></span>
-            <span class="arch-link-label">LoRa 865&ndash;868 MHz<br />2&ndash;5 km</span>
+          <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+          <div class="arch-node arch-node-dark">
+            <span class="arch-node-tag">Wireless Link</span>
+            <h3>LoRa 865&ndash;868 MHz</h3>
+            <p>License-free India ISM band &middot; 2 km at 10 Hz sampling, ~5 km in low-frequency mode.</p>
           </div>
-
+          <div class="arch-arrow" aria-hidden="true">&rarr;</div>
           <div class="arch-node">
-            <span class="arch-tag">Gateway Layer</span>
+            <span class="arch-node-tag">Edge &amp; API</span>
             <h3>4-Channel Receiver</h3>
-            <p>Receives across 4 independent frequencies (2 sensors/ch). Buffers locally with 16 GB storage.</p>
-            <span class="arch-spec">5 V &middot; 16 GB &middot; Wi-Fi</span>
-          </div>
-
-          <div class="arch-link" aria-hidden="true">
-            <span class="arch-link-line"></span>
-            <span class="arch-link-label">HTTP / REST API<br />JSON</span>
-          </div>
-
-          <div class="arch-node arch-node-highlight">
-            <span class="arch-tag">Cloud &amp; UI</span>
-            <h3>Flask Server &amp; Dashboard</h3>
-            <p>Python-based Flask server delivering live plots, historical queries, and CSV data export.</p>
-            <span class="arch-spec">Real-Time Analytics</span>
+            <p>5 V receiver supporting up to 8 sensors, 16 GB local storage, Wi-Fi, and Python Flask REST JSON API.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Complete Official Specifications -->
-    <section id="specifications" class="section section-alt">
+    <section id="specifications" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Technical Specifications</span>
+          <span class="eyebrow">Technical Specifications</span>
           <h2 class="section-title">Official CSIR-CBRI datasheet parameters.</h2>
           <p class="section-lead">
-            Exact specifications from the Technology Transfer datasheet issued by CSIR&ndash;Central Building Research
-            Institute, Roorkee.
+            Specifications directly from the Technology Transfer datasheet issued by CSIR&ndash;Central Building
+            Research Institute, Roorkee.
           </p>
         </div>
 
         <div class="spec-grid">
           <div class="spec-card">
-            <div class="spec-card-head">
-              <h3>General System</h3>
-            </div>
+            <div class="spec-card-head"><h3>General System</h3></div>
             <dl class="spec-list">
               <div><dt>LoRa Frequency</dt><dd>865 to 868 MHz (license-free India band)</dd></div>
               <div><dt>Power Source</dt><dd>Solar or battery</dd></div>
               <div><dt>Hardware Platform</dt><dd>ESP32 &amp; DTDS LoRa Modules</dd></div>
               <div><dt>Server Stack</dt><dd>Python-based Flask Server with REST API</dd></div>
               <div><dt>End Product(s)</dt><dd>Tilt &amp; Vibration Unit, Receiver &amp; Dashboard with API</dd></div>
-              <div><dt>TRL Level</dt><dd><span class="text-green">TRL 8</span></dd></div>
+              <div><dt>TRL Level</dt><dd>TRL 8</dd></div>
             </dl>
           </div>
 
           <div class="spec-card">
-            <div class="spec-card-head">
-              <h3>Transmitter Unit</h3>
-            </div>
+            <div class="spec-card-head"><h3>Transmitter Unit</h3></div>
             <dl class="spec-list">
               <div><dt>Operating Temp. (Tested)</dt><dd>&minus;25&deg;C to +40&deg;C (IP67 enclosure: &minus;20&deg;C to 50&deg;C)</dd></div>
               <div><dt>Operating Voltage</dt><dd>3 to 3.3 V</dd></div>
@@ -216,9 +182,7 @@
           </div>
 
           <div class="spec-card">
-            <div class="spec-card-head">
-              <h3>Receiver Unit</h3>
-            </div>
+            <div class="spec-card-head"><h3>Receiver Unit</h3></div>
             <dl class="spec-list">
               <div><dt>Channels</dt><dd>4 (different frequencies, up to 8 sensors total)</dd></div>
               <div><dt>Local Storage</dt><dd>16 GB</dd></div>
@@ -229,32 +193,24 @@
           </div>
 
           <div class="spec-card">
-            <div class="spec-card-head">
-              <h3>Licensing &amp; Impact</h3>
-            </div>
+            <div class="spec-card-head"><h3>Licensing &amp; Impact</h3></div>
             <dl class="spec-list">
               <div><dt>Authorized Licensee</dt><dd>M/s Yuva Bharat Technologies, Greater Noida (UP &ndash; 201 310)</dd></div>
               <div><dt>Issuing Institute</dt><dd>CSIR&ndash;CBRI, Roorkee &ndash; 247 667 (Uttarakhand)</dd></div>
               <div><dt>Transfer Validity</dt><dd>11 May 2026 to 10 May 2031 (5 years, non-exclusive)</dd></div>
-              <div><dt>Environmental Impact</dt><dd>Energy efficient, ecofriendly, minimal infrastructure, renewable-ready, aids disaster risk reduction</dd></div>
+              <div><dt>Environmental Impact</dt><dd>Energy efficient, minimal infrastructure, renewable-ready, aids disaster risk reduction</dd></div>
             </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8 Documented Application Areas (Corporate Profile) -->
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Application Areas</span>
+          <span class="eyebrow">Application Areas</span>
           <h2 class="section-title">One monitoring system. Eight application areas.</h2>
-          <p class="section-lead">
-            Civil infrastructure, geotechnical, and industrial environments suited for continuous tilt and vibration
-            monitoring.
-          </p>
         </div>
-
         <div class="app-areas-grid">
           <div class="app-area-card">Structural Health Monitoring</div>
           <div class="app-area-card">Bridge and Flyover Monitoring</div>
@@ -268,136 +224,80 @@
       </div>
     </section>
 
-    <!-- Verified Hardware & Certificate Gallery -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Verified Proof</span>
+          <span class="eyebrow">Verified Proof</span>
           <h2 class="section-title">Certificate &amp; production field hardware.</h2>
         </div>
-
         <div class="gallery-grid">
-          <button type="button" class="gallery-item" data-open-photo="certificate">
-            <img src="../assets/real/cbri-certificate.jpg?v=2" alt="CSIR-CBRI Certificate of Technology Transferred" loading="lazy" />
-            <span class="gallery-caption">CSIR-CBRI Transfer Certificate</span>
+          <button type="button" class="gallery-card" data-open-photo="certificate">
+            <div class="gallery-media gallery-media-contain"><img src="../assets/real/cbri-certificate.jpg?v=2" alt="CSIR-CBRI Transfer Certificate" loading="lazy" /></div>
+            <div class="gallery-meta"><span class="gallery-cat">Certificate</span><span class="gallery-title">CSIR-CBRI Transfer Certificate</span></div>
           </button>
-          <button type="button" class="gallery-item" data-open-photo="surge">
-            <img src="../assets/real/surge-box.jpg" alt="IP67 Surge Protection Box BOX-SP02" loading="lazy" />
-            <span class="gallery-caption">IP67 Surge Protection Box</span>
+          <button type="button" class="gallery-card" data-open-photo="surge">
+            <div class="gallery-media"><img src="../assets/real/surge-box.jpg" alt="IP67 Surge Protection Box BOX-SP02" loading="lazy" /></div>
+            <div class="gallery-meta"><span class="gallery-cat">Protection</span><span class="gallery-title">IP67 Surge Protection Box</span></div>
           </button>
-          <button type="button" class="gallery-item" data-open-photo="rs485">
-            <img src="../assets/real/rs485-module.jpg" alt="RS485 Modbus interface adapter module" loading="lazy" />
-            <span class="gallery-caption">RS485 Interface Module</span>
+          <button type="button" class="gallery-card" data-open-photo="rs485">
+            <div class="gallery-media"><img src="../assets/real/rs485-module.jpg" alt="RS485 Modbus interface module" loading="lazy" /></div>
+            <div class="gallery-meta"><span class="gallery-cat">Interface</span><span class="gallery-title">RS485 Interface Module</span></div>
           </button>
-          <button type="button" class="gallery-item" data-open-photo="enclosure">
-            <img src="../assets/real/ip67-enclosure.jpg" alt="Weatherproof gray IP67 enclosure" loading="lazy" />
-            <span class="gallery-caption">IP67 Field Enclosure</span>
+          <button type="button" class="gallery-card" data-open-photo="enclosure">
+            <div class="gallery-media"><img src="../assets/real/ip67-enclosure.jpg" alt="IP67 Field Enclosure" loading="lazy" /></div>
+            <div class="gallery-meta"><span class="gallery-cat">Enclosure</span><span class="gallery-title">IP67 Field Enclosure</span></div>
           </button>
-          <button type="button" class="gallery-item" data-open-photo="probe">
-            <img src="../assets/real/submersible-probe.jpg" alt="Stainless-steel submersible probe" loading="lazy" />
-            <span class="gallery-caption">Industrial Sensor Probe</span>
+          <button type="button" class="gallery-card" data-open-photo="probe">
+            <div class="gallery-media"><img src="../assets/real/submersible-probe.jpg" alt="Industrial Sensor Probe" loading="lazy" /></div>
+            <div class="gallery-meta"><span class="gallery-cat">Sensing</span><span class="gallery-title">Industrial Sensor Probe</span></div>
           </button>
-          <button type="button" class="gallery-item" data-open-photo="report">
-            <img src="../assets/real/sensor-test-report.jpg" alt="Factory test report and shielded cable" loading="lazy" />
-            <span class="gallery-caption">Factory Test Report &amp; Cabling</span>
+          <button type="button" class="gallery-card" data-open-photo="report">
+            <div class="gallery-media"><img src="../assets/real/sensor-test-report.jpg" alt="Factory Test Report and Cabling" loading="lazy" /></div>
+            <div class="gallery-meta"><span class="gallery-cat">Validation</span><span class="gallery-title">Factory Test Report &amp; Cabling</span></div>
           </button>
         </div>
 
         <div class="cta-banner">
           <div>
             <h3>Planning a structural or environmental telemetry deployment?</h3>
-            <p>Talk directly to our embedded engineering team for custom sensor counts, enclosure integration, or API setup.</p>
+            <p>Talk directly to our engineering team for sensor configuration, enclosure integration, or REST API setup.</p>
           </div>
-          <a href="../#contact" class="btn btn-primary btn-lg">Start a Scoping Call &rarr;</a>
+          <a href="../#contact" class="btn btn-primary">Start a Project &rarr;</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Shared 2-Band NVIDIA Footer -->
   <footer class="site-footer">
-    <div class="footer-dark">
-      <div class="container">
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h4 class="footer-heading">Company Information</h4>
-            <ul class="footer-links">
-              <li><a href="../#about">About Us</a></li>
-              <li><a href="../#process">How We Work</a></li>
-              <li><a href="../#work">Selected Work</a></li>
-              <li><a href="../#industries">Industries</a></li>
-              <li><a href="../#testimonials">Testimonials</a></li>
-              <li><a href="../#contact">Contact</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4 class="footer-heading">Pages &amp; Showcases</h4>
-            <ul class="footer-links">
-              <li><a href="../">Home Showcase</a></li>
-              <li><a href="../tilt-vibration-system/">Tilt &amp; Vibration Datasheet</a></li>
-              <li><a href="../prototyping-lab/">R&amp;D &amp; Prototyping Lab</a></li>
-              <li><a href="../#journal">Certifications &amp; Press</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4 class="footer-heading">Capabilities</h4>
-            <ul class="footer-links">
-              <li><a href="../#services">Firmware Development</a></li>
-              <li><a href="../#services">PCB &amp; Hardware Design</a></li>
-              <li><a href="../#services">IoT &amp; Connected Devices</a></li>
-              <li><a href="../#services">Testing &amp; Validation</a></li>
-            </ul>
-          </div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="../" class="brand"><span class="brand-logo-wrap"><img src="../assets/logo.jpeg" alt="Yuva Bharat Technologies logo" width="32" height="32" /></span><span class="brand-text"><span class="brand-name">YUVA BHARAT TECHNOLOGIES</span><span class="brand-sub">Engineering &amp; R&amp;D</span></span></a>
+          <p>Research &amp; Development organization delivering embedded systems, custom electronics, automotive &amp; EV platforms, and industrial IoT.</p>
+          <a href="https://www.linkedin.com/in/yuva-bharat-technologies-76b449433/" target="_blank" rel="noopener noreferrer" class="footer-social"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21h-4V9z" /></svg>LinkedIn</a>
         </div>
+        <div><h4 class="footer-heading">Navigation</h4><ul class="footer-links"><li><a href="../">Home</a></li><li><a href="../#services">Services</a></li><li><a href="../automotive-ev/">Automotive &amp; EV</a></li><li><a href="../technology-associations/">Associations</a></li><li><a href="../gallery/">Gallery</a></li></ul></div>
+        <div><h4 class="footer-heading">Engineering</h4><ul class="footer-links"><li><a href="../tilt-vibration-system/">Tilt &amp; Vibration Datasheet</a></li><li><a href="../prototyping-lab/">R&amp;D &amp; Prototyping Lab</a></li><li><a href="../#work">Selected Work</a></li><li><a href="../#about">About Us</a></li></ul></div>
+        <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li><a href="mailto:sales@yuvabharattechnologies.com">sales@yuvabharattechnologies.com</a></li><li><a href="mailto:projects@yuvabharattechnologies.com">projects@yuvabharattechnologies.com</a></li><li><a href="tel:+918510065685">+91 85100 65685</a></li><li><a href="tel:+919599872485">+91 95998 72485</a></li></ul></div>
       </div>
     </div>
-    <div class="footer-legal">
-      <div class="container">
-        <a href="../" class="footer-legal-brand">
-          <img src="../assets/logo.jpeg" alt="Yuva Bharat Technologies logo" width="26" height="26" />
-          <span class="footer-legal-name">YUVA BHARAT TECHNOLOGIES</span>
-        </a>
-        <p class="footer-copy">Copyright &copy; 2026 Yuva Bharat Technologies &middot; Greater Noida, UP &ndash; 201 310 &middot; All rights reserved</p>
-      </div>
-    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><span>&copy; 2026 Yuva Bharat Technologies. All rights reserved.</span><span>D23, Sector 59, Noida, UP &ndash; 201301, India</span></div></div>
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div class="modal-backdrop" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel">
-      <div class="card-accent-line is-permanent"></div>
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
-      <span class="section-kicker" id="modalKicker"></span>
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
+      <span class="modal-kicker" id="modalKicker"></span>
       <h3 class="modal-title" id="modalTitle"></h3>
-      <div class="modal-media" id="modalMedia" hidden><img alt="" id="modalImg" /></div>
-      <p class="modal-desc" id="modalDesc"></p>
-      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-media" id="modalMedia" hidden><img id="modalImg" alt="" /></div>
+      <div class="modal-spec-box"><p class="modal-desc" id="modalDesc"></p><ul class="modal-highlights" id="modalHighlights" hidden></ul></div>
+      <div class="chip-list" id="modalTags"></div>
       <div class="modal-metrics" id="modalMetrics" hidden></div>
-      <div class="modal-actions">
-        <a href="../#contact" class="btn btn-primary" id="modalCta">Discuss this with an engineer &rarr;</a>
-        <button type="button" class="btn btn-outline" id="modalDismiss">Close</button>
-      </div>
+      <div class="modal-actions"><a href="../#contact" class="btn btn-primary btn-sm" id="modalCta">Start a Project &rarr;</a><button type="button" class="btn btn-secondary btn-sm" id="modalDismiss">Close</button></div>
     </div>
   </div>
-
-  <button type="button" class="floating-theme-toggle" id="themeToggle" aria-label="Toggle Light / Dark theme"
-    title="Toggle Light / Dark theme (drag to move)">
-    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" aria-hidden="true">
-      <circle cx="12" cy="12" r="4"></circle>
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-    </svg>
-    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" aria-hidden="true">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-    </svg>
-  </button>
-
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true">
-      <path d="M12 19V5M5 12l7-7 7 7"></path>
-    </svg>
-  </button>
-
-  <script src="../js/main.js?v=23"></script>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7" /></svg></button>
+  <script src="../js/main.js?v=31"></script>
 </body>
 
 </html>

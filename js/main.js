@@ -1,52 +1,106 @@
 (() => {
   'use strict';
 
+  const BASE_PATH = document.documentElement.dataset.base || '';
+  const resolveAsset = (path) => {
+    if (!path) return '';
+    if (/^(https?:|data:|mailto:|tel:|\.\.?\/)/.test(path)) return path;
+    return BASE_PATH + path;
+  };
+
+  /* -------------------------------------------------------------------------
+     Verified Service, Case Study & Hardware Photo Data
+     ------------------------------------------------------------------------- */
   const SERVICES_DATA = {
-    '01': { kicker: 'Firmware & OS', title: 'Firmware development', desc: 'Bare-metal, FreeRTOS, Zephyr, ThreadX. Drivers, HAL, bootloaders, OTA pipelines.', tags: ['C / C++', 'RTOS', 'OTA'] },
-    '02': { kicker: 'Hardware & Product', title: 'PCB & hardware design', desc: 'Schematic capture, multi-layer layout, BOM optimization, DFM, bring-up support.', tags: ['KiCad', 'Altium', 'DFM'] },
-    '03': { kicker: 'IoT & Validation', title: 'IoT & connected devices', desc: 'BLE 5, Wi-Fi, LTE-M/NB-IoT, LoRa. MQTT/CoAP, cloud dashboards, fleet management.', tags: ['BLE', 'LTE-M', 'MQTT'] },
-    '04': { kicker: 'Firmware & OS', title: 'Real-time systems (RTOS)', desc: 'Hard real-time, safety-critical, deterministic schedulers. We live in the microseconds.', tags: ['FreeRTOS', 'Zephyr', 'ThreadX'] },
-    '05': { kicker: 'Firmware & OS', title: 'Bootloaders & BSP', desc: 'Secure boot, A/B slots, fault-tolerant OTA, board support packages for Linux & RTOS.', tags: ['Secure boot', 'A/B', 'BSP'] },
-    '06': { kicker: 'Firmware & OS', title: 'Driver development', desc: 'Peripheral, sensor and display drivers for Linux, RTOS and bare-metal targets.', tags: ['Linux', 'I2C/SPI', 'MIPI'] },
-    '07': { kicker: 'Hardware & Product', title: 'Product design', desc: 'Industrial design, enclosures, mechanical integration, material & finish selection.', tags: ['CAD', 'DFM', 'Enclosures'] },
-    '08': { kicker: 'Hardware & Product', title: 'Prototyping', desc: 'Fast-turn proofs-of-concept, dev kits, field-ready demos. From sketch to solder in weeks.', tags: ['PoC', 'Fast-turn', 'Demos'] },
-    '09': { kicker: 'IoT & Validation', title: 'Testing & validation', desc: 'HIL rigs, automated regression, pre-compliance for FCC/CE, long-term reliability testing.', tags: ['HIL', 'Pre-comp', 'Reliability'] }
+    '01': {
+      kicker: 'Firmware & Embedded Software',
+      title: 'Firmware development',
+      desc: 'Bare-metal, FreeRTOS, Zephyr, ThreadX. Drivers, HAL, bootloaders, and OTA pipelines built for production reliability.',
+      tags: ['C / C++', 'RTOS', 'OTA']
+    },
+    '02': {
+      kicker: 'Hardware & Product Engineering',
+      title: 'PCB & hardware design',
+      desc: 'Schematic capture, multi-layer layout, BOM optimization, DFM review, and hands-on bring-up support.',
+      tags: ['KiCad', 'Altium', 'DFM']
+    },
+    '03': {
+      kicker: 'Connectivity & Validation',
+      title: 'IoT & connected devices',
+      desc: 'BLE 5, Wi-Fi, LTE-M/NB-IoT, and LoRa. MQTT/CoAP telemetry, cloud dashboards, and fleet management.',
+      tags: ['BLE 5', 'LTE-M', 'LoRa', 'MQTT']
+    },
+    '04': {
+      kicker: 'Firmware & Embedded Software',
+      title: 'Real-time systems (RTOS)',
+      desc: 'Hard real-time, safety-critical, deterministic schedulers engineered for predictable microsecond response.',
+      tags: ['FreeRTOS', 'Zephyr', 'ThreadX']
+    },
+    '05': {
+      kicker: 'Firmware & Embedded Software',
+      title: 'Bootloaders & BSP',
+      desc: 'Secure boot, A/B update slots, fault-tolerant OTA, and board support packages for Linux and RTOS targets.',
+      tags: ['Secure Boot', 'A/B OTA', 'BSP']
+    },
+    '06': {
+      kicker: 'Firmware & Embedded Software',
+      title: 'Driver development',
+      desc: 'Peripheral, sensor, and display drivers across Linux, RTOS, and bare-metal embedded targets.',
+      tags: ['Linux', 'I2C / SPI', 'MIPI']
+    },
+    '07': {
+      kicker: 'Hardware & Product Engineering',
+      title: 'Product design',
+      desc: 'Industrial design, weatherproof enclosures, mechanical integration, and material/finish selection.',
+      tags: ['CAD', 'DFM', 'Enclosures']
+    },
+    '08': {
+      kicker: 'Hardware & Product Engineering',
+      title: 'Prototyping',
+      desc: 'Fast-turn proofs-of-concept, development kits, and field-ready demos — from schematic to solder in weeks.',
+      tags: ['PoC', 'Fast-Turn', 'Field Demos']
+    },
+    '09': {
+      kicker: 'Connectivity & Validation',
+      title: 'Testing & validation',
+      desc: 'HIL rigs, automated regression suites, pre-compliance for FCC/CE, and long-term reliability testing.',
+      tags: ['HIL', 'Pre-Compliance', 'Reliability']
+    }
   };
 
   const CASES_DATA = {
     wearable: {
-      kicker: 'Medical · 2024',
-      title: '30-day wearable patch',
+      kicker: 'Medical Devices · 2024',
+      title: '30-Day Wearable Biosensor Patch',
       img: 'assets/case-wearable-patch.jpg',
       alt: '30-day wearable biosensor patch hardware showcase',
-      desc: 'Continuous biosensor monitoring with a month of battery and CE marking in seven months from kickoff. Full scope across Firmware, PCB, and Cloud.',
-      tags: ['Firmware', 'PCB', 'Cloud', 'CE-cleared'],
+      desc: 'Continuous biosensor monitoring with a month of battery life and CE marking achieved in seven months from kickoff across firmware, PCB, and cloud.',
+      tags: ['Firmware', 'PCB', 'Cloud', 'CE-Cleared'],
       metrics: [
         { val: '8×', label: 'Battery life' },
-        { val: '7mo', label: 'To CE-mark' },
-        { val: '99.6%', label: 'Uptime' }
+        { val: '7 mo', label: 'To CE-mark' },
+        { val: '99.6%', label: 'Field uptime' }
       ]
     },
     soil: {
       kicker: 'Agriculture · 2023',
-      title: 'Soil-sensor mesh, 12k nodes',
+      title: 'Soil-Sensor Mesh — 12,000+ Nodes',
       img: 'assets/case-soil-mesh.jpg',
       alt: 'Solar-powered soil-sensor mesh IoT node',
-      desc: 'LTE-M + BLE bridge nodes deployed across three states. Solar-powered, field-replaceable, survives monsoon.',
+      desc: 'LTE-M + BLE solar-powered bridge nodes deployed across three states — field-replaceable and engineered for monsoon durability.',
       tags: ['LTE-M', 'BLE', 'Solar', 'Field Mesh'],
       metrics: [
-        { val: '12k', label: 'Nodes shipped' },
-        { val: '5yr', label: 'Battery life' },
+        { val: '12k+', label: 'Nodes shipped' },
+        { val: '5 yr', label: 'Battery life' },
         { val: '3', label: 'States deployed' }
       ]
     },
     tilt: {
-      kicker: 'CSIR-CBRI · 2026',
+      kicker: 'CSIR-CBRI Roorkee · TRL 8',
       title: 'Real-Time Tilt & Vibration Monitoring System',
       img: 'assets/real/telemetry-kit.jpg',
-      alt: 'IP67 tilt and vibration monitoring kit with enclosures and surge protectors',
-      contain: true,
-      desc: 'Technology transferred by CSIR-Central Building Research Institute (CBRI), Roorkee to M/s Yuva Bharat Technologies, Greater Noida (authorized non-exclusive license, 11 May 2026 – 10 May 2031).',
+      alt: 'IP67 tilt and vibration monitoring hardware kit with enclosures and surge protectors',
+      desc: 'Authorized non-exclusive technology transferred from CSIR–Central Building Research Institute (CBRI), Roorkee to M/s Yuva Bharat Technologies (11 May 2026 – 10 May 2031).',
       highlights: [
         '865–868 MHz LoRa (India ISM)',
         '2 km @ 10 Hz / ~5 km low-freq',
@@ -65,25 +119,41 @@
       ]
     },
     relay: {
-      kicker: 'Industrial · Hardware',
+      kicker: 'Industrial · Custom PCB',
       title: 'ESP32 Multi-Relay Control Board',
       img: 'assets/real/esp32-relay-pcb.jpg',
       alt: 'Custom green ESP32 multi-relay control PCB',
       contain: true,
       desc: 'In-house custom PCB integrating an ESP32 wireless microcontroller, three isolated relay channels, screw-terminal field I/O, and onboard AC/DC power conversion.',
-      tags: ['ESP32', 'Custom PCB', '3× Relay', 'AC/DC PSU'],
+      tags: ['ESP32', 'Custom PCB', '3× Relays', 'AC/DC PSU'],
       metrics: [
         { val: 'ESP32', label: 'Wireless MCU' },
         { val: '3×', label: 'Relays' },
         { val: 'AC/DC', label: 'Onboard PSU' }
       ]
     },
+    cone: {
+      kicker: 'Highway Safety IoT · CSIR-CBRI',
+      title: 'Smart Traffic Cone System',
+      img: 'assets/lab/smart-traffic-cones.jpg',
+      alt: 'Smart Traffic Cone safety trio labeled Slave I cone, Slave II cone, and Master cone',
+      contain: true,
+      desc: 'LoRa-based Master/Slave wireless traffic cone coordination network documented for the Varanasi State Highway Project and showcased at CSIR-CBRI Foundation Day for fog safety and tamper alerts.',
+      tags: ['LoRa', 'Solar', 'Road Safety', 'Master/Slave'],
+      pageUrl: 'prototyping-lab/',
+      pageLabel: 'Explore R&D Lab',
+      metrics: [
+        { val: '1 km', label: 'Wireless range' },
+        { val: 'Solar', label: 'Powered' },
+        { val: 'LoRa', label: 'Link layer' }
+      ]
+    },
     waterlevel: {
-      kicker: 'CSIR-CBRI · Roorkee',
+      kicker: 'CSIR-CBRI · Hydro R&D',
       title: 'Water-Level Measurement System',
       img: 'assets/case-water-level.jpg',
       alt: 'Sub-zero stainless-steel water-level measurement sensor with IP67 junction box',
-      desc: 'Density-based water-level measurement system engineered for sub-zero cold-region environments specified down to −40°C, documented in association with CSIR-Central Building Research Institute (CBRI), Roorkee.',
+      desc: 'Density-based water-level measurement system engineered for extreme cold-region environments specified down to −40°C, documented in association with CSIR-Central Building Research Institute (CBRI), Roorkee.',
       highlights: [
         'Water-density measurement principles',
         'Specified down to −40°C operation',
@@ -100,10 +170,10 @@
       ]
     },
     energymeter: {
-      kicker: 'CSIR-CBRI · Roorkee',
+      kicker: 'CSIR-CBRI · Energy',
       title: 'High Current Energy Meter',
       img: 'assets/case-energy-meter.jpg',
-      alt: 'High-current 200A industrial energy meter hardware with copper busbars and green waveform display',
+      alt: 'High-current 200A industrial energy meter hardware with copper busbars',
       desc: 'Industrial electrical measurement and signal-conditioning hardware engineered for high-current monitoring workloads rated up to 200 Amps, documented with CSIR-Central Building Research Institute (CBRI), Roorkee.',
       highlights: [
         'High-current input up to 200 Amps',
@@ -125,7 +195,7 @@
       title: 'PTZ Camera Surveillance (Delhi MCD Hospital)',
       img: 'assets/case-ptz-camera.jpg',
       alt: 'Matte-black dome PTZ surveillance camera mounted in a contemporary hospital corridor',
-      desc: 'Pan-Tilt-Zoom (PTZ) camera surveillance system engineering work for Delhi MCD Hospital, associated with Matrix and VVDN as documented in Yuva Bharat Technologies corporate records. Referenced strictly per supplied project descriptions without implying formal corporate partnership, sole delivery, or endorsement.',
+      desc: 'Pan-Tilt-Zoom (PTZ) camera surveillance system engineering work for Delhi MCD Hospital, associated with Matrix and VVDN per Yuva Bharat Technologies corporate documentation. Referenced strictly without implying formal corporate partnership, sole delivery, or endorsement.',
       highlights: [
         'Pan-Tilt-Zoom (PTZ) camera system',
         'Delhi MCD Hospital context',
@@ -136,7 +206,7 @@
       tags: ['PTZ', 'Delhi MCD Hospital', 'Matrix', 'VVDN'],
       metrics: [
         { val: 'PTZ', label: 'Surveillance' },
-        { val: 'MCD', label: 'Hospital context' },
+        { val: 'MCD', label: 'Hospital' },
         { val: '2', label: 'Assoc. entities' }
       ]
     }
@@ -150,7 +220,7 @@
       alt: 'IP67 Surge Protection Box close-up',
       contain: true,
       desc: 'Industrial 12–30V DC surge protection unit (BOX-SP02) with sealed cable glands and RS485 A/B pass-through terminals for controller/PLC lines.',
-      tags: ['IP67', '12–30V', 'RS485 A/B', 'Surge Protection']
+      tags: ['IP67', '12–30V DC', 'RS485 A/B', 'Surge Protection']
     },
     probe: {
       kicker: 'Field Hardware',
@@ -158,35 +228,35 @@
       img: 'assets/real/submersible-probe.jpg',
       alt: 'Stainless-steel submersible sensor probe',
       contain: true,
-      desc: 'Stainless-steel submersible sensor probe engineered for harsh field environments and continuous monitoring deployments.',
-      tags: ['Stainless Steel', 'Submersible', 'Field Ready']
+      desc: 'Precision stainless-steel industrial submersible sensor probe with weatherproof cable termination for harsh field installations.',
+      tags: ['Stainless Steel', 'Submersible', 'Field Sensing']
     },
     rs485: {
       kicker: 'Field Hardware',
-      title: 'RS485 / Modbus Interface Module',
+      title: 'RS485 Modbus Interface Module',
       img: 'assets/real/rs485-module.jpg',
-      alt: 'Compact RS485 Modbus interface module',
+      alt: 'RS485 Modbus interface adapter module',
       contain: true,
-      desc: 'Compact sealed RS485 communication adapter module for industrial telemetry and PLC/sensor integration.',
-      tags: ['RS485', 'Modbus', 'Telemetry']
+      desc: 'Compact industrial RS485 serial interface adapter enabling noise-immune differential communication across long factory and field runs.',
+      tags: ['RS485', 'Modbus', 'Industrial I/O']
     },
     report: {
-      kicker: 'Quality Assurance',
+      kicker: 'Quality & Testing',
       title: 'Factory Test Report & Shielded Cabling',
       img: 'assets/real/sensor-test-report.jpg',
-      alt: 'Shielded sensor cable and printed test report',
+      alt: 'Shielded sensor cable with printed factory test report',
       contain: true,
-      desc: 'Delivered sensor cable assembly paired with printed factory test documentation and verified wiring specs.',
-      tags: ['Validation', 'Test Report', 'QA']
+      desc: 'Pre-deployment verification package combining shielded sensor cabling with documented factory calibration and test results.',
+      tags: ['QA Report', 'Calibration', 'Shielded Cable']
     },
     enclosure: {
       kicker: 'Field Hardware',
       title: 'Weatherproof IP67 Field Enclosure',
       img: 'assets/real/ip67-enclosure.jpg',
-      alt: 'Weatherproof gray IP67 enclosure',
+      alt: 'Weatherproof gray IP67 field enclosure',
       contain: true,
-      desc: 'Die-cast weatherproof IP67 junction enclosure fitted with dual sealed cable glands for outdoor installations.',
-      tags: ['IP67', 'Enclosure', 'Outdoor']
+      desc: 'Ingress-protected field housing rated IP67 for dust-tight, water-resistant industrial telemetry deployments (−20°C to 50°C enclosure spec).',
+      tags: ['IP67', 'Weatherproof', 'Field Housing']
     },
     kit: {
       kicker: 'Field Hardware',
@@ -249,719 +319,358 @@
       alt: 'Yuva Bharat Technologies leadership at CSIR-CBRI Roorkee',
       contain: true,
       desc: 'Team leadership receiving recognition memento alongside CSIR-CBRI Roorkee collaborators.',
-      tags: ['Yuva Bharat Technologies', 'CSIR-CBRI', 'Award']
+      tags: ['Leadership', 'CSIR-CBRI', 'Team']
     },
     certificate: {
-      kicker: 'Official Certification · 11 May 2026',
-      title: 'Certificate of Technology Transferred',
+      kicker: 'Official Certificate',
+      title: 'CSIR-CBRI Certificate of Technology Transferred',
       img: 'assets/real/cbri-certificate.jpg?v=2',
-      alt: 'Official CSIR-CBRI Certificate of Technology Transferred',
+      alt: 'Official CSIR-CBRI Roorkee Certificate of Technology Transferred to M/s Yuva Bharat Technologies',
       contain: true,
-      desc: 'Issued by CSIR-Central Building Research Institute, Roorkee to M/s Yuva Bharat Technologies, Greater Noida, Gautam Buddha Nagar, UP – 201 310 for "Real-Time Tilt and Vibration Monitoring System with Wireless Receiver" (valid 11-05-2026 to 10-05-2031).',
-      tags: ['CSIR-CBRI', 'Authorized Licensee', '2026–2031']
+      desc: 'Authorized non-exclusive license issued by CSIR–Central Building Research Institute, Roorkee to M/s Yuva Bharat Technologies, Greater Noida (UP – 201 310) for Real-Time Tilt and Vibration Monitoring System with Wireless Receiver (11 May 2026 – 10 May 2031).',
+      tags: ['Authorized Licensee', '5-Year Transfer', 'CSIR-CBRI']
     },
     hindustan: {
-      kicker: 'Press Feature · Hindustan',
-      title: 'Smart Traffic Cone for Road & Fog Safety',
+      kicker: 'Press Coverage · Hindustan',
+      title: 'Smart Traffic Cone Featured in Hindustan',
       img: 'assets/real/press-hindustan.jpg',
-      alt: 'Hindustan press article on Smart Traffic Cone',
+      alt: 'Hindustan newspaper article featuring Smart Traffic Cone at CSIR-CBRI Roorkee',
       contain: true,
-      desc: 'Coverage from Hindustan highlighting the solar-powered Smart Traffic Cone showcased at CSIR-CBRI Roorkee Foundation Day — featuring up to 1 km wireless inter-cone range, fog-zone alert lighting, and anti-tamper hooter alarm.',
-      tags: ['Press', 'Hindustan', 'Smart Traffic Cone', 'Solar IoT']
+      desc: 'Hindustan press coverage highlighting the solar-powered Master/Slave Smart Traffic Cone system showcased at CSIR-CBRI Roorkee Foundation Day.',
+      tags: ['Hindustan Press', 'Smart Traffic Cone', 'Foundation Day']
     },
     press: {
-      kicker: 'Press Feature · CSIR-CBRI',
-      title: 'CSIR-CBRI Roorkee Event Coverage',
+      kicker: 'Press Coverage · CSIR-CBRI',
+      title: 'CSIR-CBRI Roorkee Event & Showcase Coverage',
       img: 'assets/real/press-cbri.jpg',
-      alt: 'Press clipping covering CSIR-CBRI event',
+      alt: 'Newspaper coverage of CSIR-CBRI Roorkee event and technology showcase',
       contain: true,
-      desc: 'Newspaper coverage highlighting innovation showcases and collaborative hardware technology demonstrations at CSIR-CBRI Roorkee.',
-      tags: ['Press', 'CSIR-CBRI', 'Showcase']
+      desc: 'Media feature documenting CSIR-CBRI Roorkee technology demonstration and institutional collaboration.',
+      tags: ['Press', 'CSIR-CBRI', 'Roorkee']
     },
     coneNodes: {
-      kicker: 'R&D Prototype · Wireless Nodes',
-      title: '3-Node Sensor Mount Prototype',
-      img: 'assets/lab/cone-sensor-trio.jpg',
-      alt: 'Three wireless sensor node mounts for smart cone testing',
+      kicker: 'Prototyping Lab · Highway Safety',
+      title: 'Smart Traffic Cone Wireless Trio',
+      img: 'assets/lab/smart-traffic-cones.jpg',
+      alt: 'Smart Traffic Cone trio labeled Slave I cone, Slave II cone, and Master cone',
       contain: true,
-      desc: 'Benchtop lineup of three mounted wireless sensor units with battery packs prepared for multi-node Smart Traffic Cone field range testing.',
-      tags: ['Wireless', 'Smart Cone', 'Prototype']
+      desc: 'Solar-powered Master, Slave I, and Slave II wireless traffic cones designed for up to 1 km range, fog alert lighting, and anti-tamper hooter protection.',
+      tags: ['LoRa', 'Solar', 'Varanasi Highway']
     },
     sensorCloseup: {
-      kicker: 'Hardware Close-Up',
-      title: 'Compact Wireless Sensor Node PCB',
+      kicker: 'Prototyping Lab',
+      title: 'Wireless Sensor Node Enclosure',
       img: 'assets/lab/sensor-node-closeup.jpg',
-      alt: 'Close-up of compact wireless sensor node PCB inside enclosure',
+      alt: 'Close-up of wireless sensor node enclosure build',
       contain: true,
-      desc: 'Close-up view of the compact circular sensor PCB mounted inside its protective housing with wired field terminals.',
-      tags: ['PCB', 'Sensor Node', 'Enclosure']
+      desc: 'Compact field sensor enclosure housing embedded wireless telemetry electronics and external antenna hardware.',
+      tags: ['Wireless Node', 'Enclosure', 'Prototype']
     },
     acRelay: {
-      kicker: 'Power & Relay Testing',
-      title: 'AC Load & Transformer Test Bench',
+      kicker: 'Prototyping Lab',
+      title: 'AC Relay Load Testbed',
       img: 'assets/lab/ac-relay-load-bench.jpg',
-      alt: 'Multi-transformer AC bulb load relay test bench',
+      alt: 'AC relay load testbed bench build',
       contain: true,
-      desc: 'Three-channel AC load and step-down transformer bench validating relay switching reliability under real lamp loads.',
-      tags: ['AC Load', 'Relay', 'Bench Test']
+      desc: 'Live AC load switching testbed verifying isolation, thermal performance, and relay endurance during embedded control bring-up.',
+      tags: ['AC Load', 'Relay Test', 'Validation']
     },
     automationBench: {
-      kicker: 'Automation Testbed',
-      title: 'Switching & Wiring Verification Bench',
+      kicker: 'Prototyping Lab',
+      title: 'Automation Wiring & Harness Bench',
       img: 'assets/lab/automation-wiring-bench.jpg',
-      alt: 'Multi-load automation wiring and relay switching bench',
+      alt: 'Industrial automation wiring bench',
       contain: true,
-      desc: 'Multi-load automation testbed combining display module, relay bank, and discrete load switching harness.',
-      tags: ['Automation', 'Wiring', 'Verification']
+      desc: 'Structured control wiring and harness assembly bench used for validating multi-channel industrial controller boards.',
+      tags: ['Harness', 'Automation', 'Bring-Up']
     },
     motorDisplay: {
-      kicker: 'Control Systems',
-      title: 'DC Motor & Display Control Prototype',
+      kicker: 'Prototyping Lab',
+      title: 'Motor & Display Driver Prototype',
       img: 'assets/lab/motor-display-proto.jpg',
-      alt: 'DC motor driver and 7-segment display breadboard prototype',
+      alt: 'Motor control and LCD display driver prototype',
       contain: true,
-      desc: 'Early proof-of-concept pairing a geared DC motor driver with a 7-segment numeric display and microcontroller board.',
-      tags: ['Motor Control', 'Display', 'PoC']
+      desc: 'Bench prototype combining embedded motor driver hardware with live display interfacing and status feedback.',
+      tags: ['Motor Drive', 'Display HMI', 'Prototype']
     },
     arduinoDebug: {
-      kicker: 'Firmware Bring-Up',
-      title: 'Microcontroller USB Serial Debugging',
+      kicker: 'Prototyping Lab',
+      title: 'Embedded Debug & Bring-Up Rig',
       img: 'assets/lab/arduino-debug-bench.jpg',
-      alt: 'Microcontroller board active serial USB debugging',
+      alt: 'Embedded firmware debugging bench setup',
       contain: true,
-      desc: 'Active hardware bring-up and live serial telemetry debugging session during initial firmware validation.',
-      tags: ['Bring-Up', 'Serial Debug', 'Firmware']
+      desc: 'Rapid firmware bring-up and serial debugging station used during early hardware-software integration.',
+      tags: ['Debugging', 'Firmware', 'Bring-Up']
     },
     breadboardProto: {
-      kicker: 'PoC Circuit',
-      title: 'Multi-Sensor Breadboard Prototype',
+      kicker: 'Prototyping Lab',
+      title: 'Breadboard Sensor Prototype',
       img: 'assets/lab/breadboard-sensor-proto.jpg',
-      alt: 'Breadboard sensor array wiring prototype',
+      alt: 'Breadboard sensor verification prototype',
       contain: true,
-      desc: 'Rapid breadboard circuit verifying multi-sensor pinout mapping and signal response prior to PCB capture.',
-      tags: ['Breadboard', 'Sensors', 'PoC']
+      desc: 'Early-stage sensor characterization and signal conditioning verification on breadboard before PCB layout.',
+      tags: ['Sensor Test', 'Concept', 'PoC']
     },
     mcuRig: {
-      kicker: 'Test Rig',
-      title: 'Vertical Microcontroller Bench Rig',
+      kicker: 'Prototyping Lab',
+      title: 'MCU Signal Validation Rig',
       img: 'assets/lab/mcu-breadboard-rig.jpg',
-      alt: 'Vertical microcontroller test rig with jumper harness',
+      alt: 'MCU validation rig on breadboard',
       contain: true,
-      desc: 'Compact vertical microcontroller mounting rig wired for continuous power and LED indicator validation.',
-      tags: ['MCU', 'Test Rig', 'Validation']
+      desc: 'Microcontroller peripheral validation bench checking pin timing, ADC response, and bus communication.',
+      tags: ['MCU', 'ADC', 'Validation']
     },
     opticalRig: {
-      kicker: 'Sensor Validation',
-      title: 'Optical & Beam Trigger Test Bench',
+      kicker: 'Prototyping Lab',
+      title: 'Optical Trigger Bench Rig',
       img: 'assets/lab/optical-trigger-rig.jpg',
-      alt: 'Optical and beam trigger sensor test bench',
+      alt: 'Optical trigger test rig',
       contain: true,
-      desc: 'Controlled bench setup evaluating optical trigger detection thresholds under varying ambient lighting conditions.',
-      tags: ['Optical', 'Trigger', 'Testing']
+      desc: 'Optical sensing and trigger timing rig built for high-repeatability bench characterization.',
+      tags: ['Optical', 'Trigger Rig', 'Test']
     }
   };
 
   /* -------------------------------------------------------------------------
-     Inline Hero Auto-Carousel (Slide 0 = Full-Width Video -> Auto-Advances!)
+     Sticky Header Scroll State & Mobile Menu
      ------------------------------------------------------------------------- */
-  const heroShell = document.querySelector('.nv-hero-shell');
-  const slides = Array.from(document.querySelectorAll('.nv-slide'));
-  const tabs = Array.from(document.querySelectorAll('.nv-tab'));
-  const videoBanner = document.getElementById('videoBanner');
-  const introVideo = document.getElementById('introVideo');
-  const videoTabFill = document.getElementById('videoTabFill');
-
-  // Keep hero reel matched to viewport orientation on live resize (mobile portrait vs desktop wide)
-  const mobileVideoMq = window.matchMedia('(max-width: 640px)');
-  const syncIntroVideoSource = (forceReload = false) => {
-    if (!introVideo) return;
-    const isMob = mobileVideoMq.matches;
-    const nextSrc = isMob ? introVideo.dataset.srcMobile : introVideo.dataset.srcDesktop;
-    const nextPoster = isMob ? introVideo.dataset.posterMobile : introVideo.dataset.posterDesktop;
-    if (nextPoster && introVideo.getAttribute('poster') !== nextPoster) {
-      introVideo.setAttribute('poster', nextPoster);
-    }
-    if (nextSrc && (forceReload || introVideo.getAttribute('src') !== nextSrc)) {
-      introVideo.setAttribute('src', nextSrc);
-      introVideo.load();
-      if (slides[0]?.classList.contains('is-active')) {
-        introVideo.play().catch(() => {});
-      }
-    }
-  };
-  if (introVideo) {
-    syncIntroVideoSource(false);
-    if (typeof mobileVideoMq.addEventListener === 'function') {
-      mobileVideoMq.addEventListener('change', () => syncIntroVideoSource(true));
-    }
-  }
-  const videoToggleBtn = document.getElementById('videoToggleBtn');
-  const nextSlideBtn = document.getElementById('nextSlideBtn');
-  const replayIntroBtn = document.getElementById('replayIntroBtn');
-  const mobileReplayBtn = document.getElementById('mobileReplayBtn');
-  const footerWatchVideo = document.getElementById('footerWatchVideo');
-
-  const SLIDE_MS = 6000;
-  let currentSlide = 0;
-  let slideTimer = null;
-  let videoAdvanceTimer = null;
-
-  const stopTimers = () => {
-    clearInterval(slideTimer);
-    clearTimeout(videoAdvanceTimer);
-    slideTimer = null;
-    videoAdvanceTimer = null;
-    heroShell?.classList.add('is-paused');
-  };
-
-  const resetVideoProgress = () => {
-    if (videoTabFill) videoTabFill.style.width = '0%';
-  };
-
-  const playHeroVideo = () => {
-    if (!introVideo) return;
-    clearTimeout(videoAdvanceTimer);
-    videoBanner?.classList.remove('is-white-bg');
-    resetVideoProgress();
-    introVideo.currentTime = 0;
-    const p = introVideo.play();
-    if (videoToggleBtn) videoToggleBtn.textContent = 'Pause';
-    if (p && typeof p.catch === 'function') {
-      p.catch(() => {
-        // If autoplay is blocked, show poster & advance cleanly after SLIDE_MS
-        if (videoToggleBtn) videoToggleBtn.textContent = 'Play';
-        videoBanner?.classList.add('is-white-bg');
-        if (videoTabFill) videoTabFill.style.width = '100%';
-        videoAdvanceTimer = setTimeout(() => goToSlide(1), SLIDE_MS);
-      });
-    }
-  };
-
-  const goToSlide = (index) => {
-    if (!slides.length) return;
-    stopTimers();
-    currentSlide = (index + slides.length) % slides.length;
-
-    slides.forEach((s, i) => s.classList.toggle('is-active', i === currentSlide));
-    tabs.forEach((t, i) => {
-      const active = i === currentSlide;
-      t.classList.remove('is-active');
-      t.setAttribute('aria-selected', String(active));
-      if (active) {
-        void t.offsetWidth;
-        t.classList.add('is-active');
-      }
-    });
-
-    if (currentSlide === 0) {
-      heroShell?.classList.remove('is-paused');
-      playHeroVideo();
-    } else {
-      introVideo?.pause();
-      resetVideoProgress();
-      heroShell?.classList.remove('is-paused');
-      slideTimer = setInterval(() => {
-        goToSlide(currentSlide + 1);
-      }, SLIDE_MS);
-    }
-  };
-
-  introVideo?.addEventListener('timeupdate', () => {
-    if (currentSlide !== 0 || !introVideo.duration) return;
-    const pct = Math.min(100, (introVideo.currentTime / introVideo.duration) * 100);
-    if (videoTabFill) videoTabFill.style.width = `${pct}%`;
-    // Match the crisp white background seamlessly during the final "YUVA BHARAT TECH" end card
-    videoBanner?.classList.toggle('is-white-bg', introVideo.currentTime >= 6.2);
-  });
-
-  introVideo?.addEventListener('ended', () => {
-    if (currentSlide !== 0) return;
-    if (videoTabFill) videoTabFill.style.width = '100%';
-    videoBanner?.classList.add('is-white-bg');
-    if (videoToggleBtn) videoToggleBtn.textContent = 'Replay';
-    // Hold cleanly on "YUVA BHARAT TECH" for 1s, then auto-advance to Slide 1
-    videoAdvanceTimer = setTimeout(() => goToSlide(1), 1000);
-  });
-
-  videoToggleBtn?.addEventListener('click', () => {
-    if (!introVideo) return;
-    if (introVideo.ended) {
-      playHeroVideo();
-    } else if (introVideo.paused) {
-      introVideo.play().catch(() => {});
-      videoToggleBtn.textContent = 'Pause';
-    } else {
-      clearTimeout(videoAdvanceTimer);
-      introVideo.pause();
-      videoToggleBtn.textContent = 'Play';
-    }
-  });
-
-  nextSlideBtn?.addEventListener('click', () => goToSlide(1));
-
-  const jumpToVideo = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    goToSlide(0);
-  };
-
-  replayIntroBtn?.addEventListener('click', jumpToVideo);
-  footerWatchVideo?.addEventListener('click', jumpToVideo);
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      goToSlide(Number(tab.dataset.target));
-    });
-  });
-
-  // Continuous auto-advance (never pauses on mouse hover)
-
-  const forceScrollTop = () => {
-    try {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    } catch {
-      window.scrollTo(0, 0);
-    }
-  };
-
-  if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-  }
-  forceScrollTop();
-
-  // Start immediately on Slide 0 (Video inline on main page!) from the very beginning on every load/reload
-  const params = new URLSearchParams(window.location.search);
-  const startSlideParam = params.get('slide');
-  const navEntry = performance.getEntriesByType?.('navigation')?.[0];
-  const isReload = navEntry?.type === 'reload';
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (isReload && slides.length) {
-    if (window.location.hash) {
-      history.replaceState(null, '', window.location.pathname);
-    }
-    forceScrollTop();
-    goToSlide(0);
-  } else if (slides.length && startSlideParam !== null && !Number.isNaN(Number(startSlideParam))) {
-    goToSlide(Number(startSlideParam));
-  } else if (slides.length && prefersReduced) {
-    goToSlide(1);
-  } else if (slides.length) {
-    goToSlide(0);
-  }
-
-  window.addEventListener('load', () => {
-    forceScrollTop();
-    if (currentSlide === 0 && introVideo && introVideo.paused && !prefersReduced) {
-      playHeroVideo();
-    }
-  });
-
-  window.addEventListener('pageshow', (e) => {
-    forceScrollTop();
-    if (e.persisted) {
-      goToSlide(0);
-    }
-  });
-
-  window.addEventListener('beforeunload', () => {
-    window.scrollTo(0, 0);
-  });
-
-  /* -------------------------------------------------------------------------
-     Floating & Draggable Theme Toggle (Crisp NVIDIA White <-> Dark Mode)
-     ------------------------------------------------------------------------- */
-  const html = document.documentElement;
-  const themeToggle = document.getElementById('themeToggle');
-  const savedTheme = localStorage.getItem('ybt-theme-v2');
-  if (savedTheme === 'dark' || savedTheme === 'light') {
-    html.setAttribute('data-theme', savedTheme);
-  }
-
-  let dragActive = false;
-  let dragMoved = false;
-  let dragStartX = 0;
-  let dragStartY = 0;
-  let btnStartLeft = 0;
-  let btnStartTop = 0;
-
-  const clampPos = (left, top, el) => {
-    const pad = 12;
-    const maxL = window.innerWidth - el.offsetWidth - pad;
-    const maxT = window.innerHeight - el.offsetHeight - pad;
-    return {
-      left: Math.min(Math.max(pad, left), Math.max(pad, maxL)),
-      top: Math.min(Math.max(pad, top), Math.max(pad, maxT))
-    };
-  };
-
-  themeToggle?.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    dragActive = true;
-    dragMoved = false;
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
-    const rect = themeToggle.getBoundingClientRect();
-    btnStartLeft = rect.left;
-    btnStartTop = rect.top;
-    themeToggle.setPointerCapture?.(e.pointerId);
-  });
-
-  themeToggle?.addEventListener('pointermove', (e) => {
-    if (!dragActive) return;
-    const dx = e.clientX - dragStartX;
-    const dy = e.clientY - dragStartY;
-    if (!dragMoved && Math.hypot(dx, dy) > 5) {
-      dragMoved = true;
-      themeToggle.classList.add('is-dragging');
-    }
-    if (!dragMoved) return;
-    const pos = clampPos(btnStartLeft + dx, btnStartTop + dy, themeToggle);
-    themeToggle.style.left = `${pos.left}px`;
-    themeToggle.style.top = `${pos.top}px`;
-    themeToggle.style.right = 'auto';
-    themeToggle.style.bottom = 'auto';
-  });
-
-  const endDrag = () => {
-    if (!dragActive) return;
-    dragActive = false;
-    themeToggle?.classList.remove('is-dragging');
-  };
-
-  themeToggle?.addEventListener('pointerup', endDrag);
-  themeToggle?.addEventListener('pointercancel', endDrag);
-
-  window.addEventListener('resize', () => {
-    if (!themeToggle || themeToggle.style.left === '') return;
-    const rect = themeToggle.getBoundingClientRect();
-    const pos = clampPos(rect.left, rect.top, themeToggle);
-    themeToggle.style.left = `${pos.left}px`;
-    themeToggle.style.top = `${pos.top}px`;
-  });
-
-  themeToggle?.addEventListener('click', (e) => {
-    if (dragMoved) {
-      e.preventDefault();
-      dragMoved = false;
-      return;
-    }
-    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    html.setAttribute('data-theme', next);
-    localStorage.setItem('ybt-theme-v2', next);
-  });
-
-  /* -------------------------------------------------------------------------
-     Mobile Navigation Drawer
-     ------------------------------------------------------------------------- */
+  const siteHeader = document.getElementById('siteHeader');
+  const backToTop = document.getElementById('backToTop');
   const menuToggle = document.getElementById('menuToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
 
-  const closeDrawer = () => {
-    menuToggle?.classList.remove('is-open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    mobileDrawer?.classList.remove('is-open');
-    mobileDrawer?.setAttribute('aria-hidden', 'true');
+  const onScroll = () => {
+    const y = window.scrollY;
+    siteHeader?.classList.toggle('is-scrolled', y > 24);
+    backToTop?.classList.toggle('is-visible', y > 480);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  backToTop?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const setDrawer = (open) => {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+    menuToggle.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
   };
 
   menuToggle?.addEventListener('click', () => {
-    const isOpen = mobileDrawer.classList.toggle('is-open');
-    menuToggle.classList.toggle('is-open', isOpen);
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+    setDrawer(!mobileDrawer.classList.contains('is-open'));
   });
 
-  mobileDrawer?.querySelectorAll('a').forEach((l) => l.addEventListener('click', closeDrawer));
-  mobileReplayBtn?.addEventListener('click', () => {
-    closeDrawer();
-    jumpToVideo();
+  mobileDrawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setDrawer(false));
   });
 
   /* -------------------------------------------------------------------------
-     Service Filter Tabs
+     Hash-Free Smooth Scrolling for In-Page Anchors
      ------------------------------------------------------------------------- */
-  const filterTabs = document.querySelectorAll('.filter-tab');
-  const serviceCards = document.querySelectorAll('.service-card');
-  const servicesGrid = document.getElementById('servicesGrid');
-
-  filterTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const filter = tab.dataset.filter;
-      filterTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      serviceCards.forEach((card) => {
-        const show = filter === 'all' || card.dataset.category === filter;
-        card.classList.toggle('is-hidden', !show);
-      });
-      if (servicesGrid) {
-        servicesGrid.scrollLeft = 0;
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      if (href === '#top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        return;
+      }
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     });
   });
 
   /* -------------------------------------------------------------------------
-     Dedicated /gallery/ Page Category Filter Tabs
+     Subtle Scroll Reveal + Metric Count-Up (Respects Reduced Motion)
      ------------------------------------------------------------------------- */
-  const galleryFilterBtns = document.querySelectorAll('.gallery-filter-btn');
-  const galleryCards = document.querySelectorAll('.full-gallery-card');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealItems = document.querySelectorAll('.reveal');
 
-  galleryFilterBtns.forEach((btn) => {
+  if ('IntersectionObserver' in window && !prefersReduced) {
+    const io = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -28px 0px' }
+    );
+    revealItems.forEach((el) => io.observe(el));
+
+    // Gentle count-up for hero metrics strip
+    const countEls = document.querySelectorAll('[data-count]');
+    const countIo = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.count, 10);
+          const suffix = el.dataset.suffix || '';
+          const duration = 680;
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = `${Math.round(target * eased)}${suffix}`;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          obs.unobserve(el);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    countEls.forEach((el) => countIo.observe(el));
+  } else {
+    revealItems.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* -------------------------------------------------------------------------
+     Interactive Process Stage Highlight
+     ------------------------------------------------------------------------- */
+  const processSteps = document.querySelectorAll('.process-step');
+  processSteps.forEach((step) => {
+    step.addEventListener('mouseenter', () => {
+      processSteps.forEach((s) => s.classList.remove('is-active'));
+      step.classList.add('is-active');
+    });
+  });
+
+  /* -------------------------------------------------------------------------
+     Gallery Category Filter Tabs
+     ------------------------------------------------------------------------- */
+  document.querySelectorAll('.filter-btn[data-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cat = btn.dataset.galleryFilter;
-      galleryFilterBtns.forEach((b) => {
+      const scope = btn.closest('section') || document;
+      const cat = btn.dataset.filter;
+      scope.querySelectorAll('.filter-btn[data-filter]').forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-      galleryCards.forEach((card) => {
-        const show = cat === 'all' || card.dataset.galleryCat === cat;
-        card.classList.toggle('is-hidden', !show);
+      scope.querySelectorAll('.gallery-card[data-cat]').forEach((card) => {
+        card.classList.toggle('is-hidden', cat !== 'all' && card.dataset.cat !== cat);
       });
     });
   });
 
   /* -------------------------------------------------------------------------
-     Continuous Smooth Auto-Flow Process Track (0% -> 100% linear glide)
-     ------------------------------------------------------------------------- */
-  const processSteps = Array.from(document.querySelectorAll('.process-step'));
-  const processPills = Array.from(document.querySelectorAll('.process-pill'));
-  const processProgress = document.getElementById('processProgress');
-  const PROCESS_STEP_MS = 3200;
-  const PROCESS_TOTAL_MS = PROCESS_STEP_MS * (processSteps.length || 4);
-  let processStartTime = performance.now();
-  let lastActiveProcessIdx = -1;
-
-  const updateProcessActiveCard = (idx) => {
-    if (idx === lastActiveProcessIdx) return;
-    lastActiveProcessIdx = idx;
-    processSteps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-    processPills.forEach((p, i) => {
-      const active = i === idx;
-      p.classList.toggle('is-active', active);
-      p.setAttribute('aria-selected', String(active));
-    });
-  };
-
-  const tickProcessFlow = (now) => {
-    const elapsed = (now - processStartTime) % PROCESS_TOTAL_MS;
-    const progress = elapsed / PROCESS_TOTAL_MS; // 0.0 -> 1.0 continuously
-    if (processProgress) {
-      processProgress.style.width = `${progress * 100}%`;
-    }
-    const idx = Math.min(
-      processSteps.length - 1,
-      Math.floor(progress * processSteps.length)
-    );
-    updateProcessActiveCard(idx);
-    requestAnimationFrame(tickProcessFlow);
-  };
-
-  const jumpToProcessStep = (i) => {
-    processStartTime = performance.now() - i * PROCESS_STEP_MS;
-    updateProcessActiveCard(i);
-    if (processProgress) {
-      processProgress.style.width = `${(i / processSteps.length) * 100}%`;
-    }
-  };
-
-  if (processSteps.length) {
-    processSteps.forEach((step, i) => {
-      step.addEventListener('click', () => jumpToProcessStep(i));
-    });
-    processPills.forEach((pill, i) => {
-      pill.addEventListener('click', () => jumpToProcessStep(i));
-    });
-    updateProcessActiveCard(0);
-    requestAnimationFrame(tickProcessFlow);
-  }
-
-  /* -------------------------------------------------------------------------
-     Mobile Industries Accordion (Uniform cards: tap to reveal description)
-     ------------------------------------------------------------------------- */
-  const industryCards = Array.from(document.querySelectorAll('.industry-card'));
-  const mobileMq = window.matchMedia('(max-width: 640px)');
-
-  const syncIndustryA11y = () => {
-    const isMobile = mobileMq.matches;
-    industryCards.forEach((card) => {
-      if (isMobile) {
-        card.setAttribute('role', 'button');
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-expanded', String(card.classList.contains('is-open')));
-      } else {
-        card.removeAttribute('role');
-        card.removeAttribute('tabindex');
-        card.removeAttribute('aria-expanded');
-        card.classList.remove('is-open');
-      }
-    });
-  };
-
-  const toggleIndustryCard = (card) => {
-    if (!mobileMq.matches) return;
-    const willOpen = !card.classList.contains('is-open');
-    industryCards.forEach((c) => {
-      const open = c === card && willOpen;
-      c.classList.toggle('is-open', open);
-      c.setAttribute('aria-expanded', String(open));
-    });
-  };
-
-  industryCards.forEach((card) => {
-    card.addEventListener('click', () => toggleIndustryCard(card));
-    card.addEventListener('keydown', (e) => {
-      if (mobileMq.matches && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        toggleIndustryCard(card);
-      }
-    });
-  });
-
-  syncIndustryA11y();
-  mobileMq.addEventListener?.('change', syncIndustryA11y);
-
-  /* -------------------------------------------------------------------------
-     Selected Work Horizontal Slider Controls (Desktop/Tablet)
-     ------------------------------------------------------------------------- */
-  const workSlider = document.getElementById('workSlider');
-  const workPrevBtn = document.getElementById('workPrevBtn');
-  const workNextBtn = document.getElementById('workNextBtn');
-
-  const updateWorkArrows = () => {
-    if (!workSlider || !workPrevBtn || !workNextBtn) return;
-    const maxScroll = workSlider.scrollWidth - workSlider.clientWidth;
-    workPrevBtn.disabled = workSlider.scrollLeft <= 4;
-    workNextBtn.disabled = workSlider.scrollLeft >= maxScroll - 4;
-  };
-
-  const slideWorkBy = (dir) => {
-    if (!workSlider) return;
-    const card = workSlider.querySelector('.case-card');
-    const step = card ? card.offsetWidth + 22 : workSlider.clientWidth * 0.5;
-    workSlider.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
-
-  if (workSlider && workPrevBtn && workNextBtn) {
-    workPrevBtn.addEventListener('click', () => slideWorkBy(-1));
-    workNextBtn.addEventListener('click', () => slideWorkBy(1));
-    workSlider.addEventListener('scroll', updateWorkArrows, { passive: true });
-    window.addEventListener('resize', updateWorkArrows);
-    updateWorkArrows();
-  }
-
-  /* -------------------------------------------------------------------------
-     Detail Modal
+     Technical Inspector Modal & Lightbox
      ------------------------------------------------------------------------- */
   const modal = document.getElementById('detailModal');
-  const modalClose = document.getElementById('modalClose');
-  const modalDismiss = document.getElementById('modalDismiss');
-  const modalCta = document.getElementById('modalCta');
   const modalKicker = document.getElementById('modalKicker');
   const modalTitle = document.getElementById('modalTitle');
   const modalMedia = document.getElementById('modalMedia');
   const modalImg = document.getElementById('modalImg');
   const modalDesc = document.getElementById('modalDesc');
+  const modalHighlights = document.getElementById('modalHighlights');
   const modalTags = document.getElementById('modalTags');
   const modalMetrics = document.getElementById('modalMetrics');
-  const messageInput = document.getElementById('message');
+  const modalCta = document.getElementById('modalCta');
+  const modalClose = document.getElementById('modalClose');
+  const modalDismiss = document.getElementById('modalDismiss');
+  let lastFocused = null;
   let activeSubject = '';
 
-  const BASE_PATH = document.documentElement.dataset.base || '';
-  const resolveAsset = (p) => {
-    if (!p || /^(https?:|\/|data:)/.test(p)) return p;
-    return BASE_PATH + p;
-  };
+  const openModal = (data) => {
+    if (!modal || !data) return;
+    lastFocused = document.activeElement;
+    activeSubject = data.title || '';
 
-  const openModal = ({ kicker, title, desc, tags, img, alt, metrics, contain, pageUrl, pageLabel, highlights }) => {
-    activeSubject = title;
-    modalKicker.textContent = kicker;
-    modalTitle.textContent = title;
+    if (modalKicker) modalKicker.textContent = data.kicker || '';
+    if (modalTitle) modalTitle.textContent = data.title || '';
+    if (modalDesc) modalDesc.textContent = data.desc || '';
 
-    // Structured NVIDIA-style summary + crisp highlight bullets inside #modalDesc
-    const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const derivedBullets = highlights || (desc && desc.includes(',') && !img
-      ? desc.split(/[.,]/).map((s) => s.trim()).filter((s) => s.length > 2 && s.length < 42).slice(0, 6)
-      : []);
-
-    if (derivedBullets.length >= 2) {
-      modalDesc.innerHTML = `<span class="modal-desc-lead">${escapeHtml(desc)}</span><ul class="modal-spec-bullets">${derivedBullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`;
-    } else {
-      modalDesc.textContent = desc;
+    if (modalMedia && modalImg) {
+      if (data.img) {
+        modalImg.src = resolveAsset(data.img);
+        modalImg.alt = data.alt || data.title || '';
+        modalMedia.classList.toggle('is-contain', Boolean(data.contain));
+        modalMedia.hidden = false;
+      } else {
+        modalImg.removeAttribute('src');
+        modalMedia.hidden = true;
+      }
     }
 
-    if (img) {
-      modalImg.src = resolveAsset(img);
-      modalImg.alt = alt || title;
-      modalMedia.classList.toggle('is-contain', Boolean(contain));
-      modalMedia.hidden = false;
-    } else {
-      modalMedia.hidden = true;
-      modalMedia.classList.remove('is-contain');
-      modalImg.removeAttribute('src');
+    if (modalHighlights) {
+      if (data.highlights && data.highlights.length) {
+        modalHighlights.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join('');
+        modalHighlights.hidden = false;
+      } else {
+        modalHighlights.innerHTML = '';
+        modalHighlights.hidden = true;
+      }
     }
 
-    modalTags.innerHTML = (tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
-
-    if (metrics && metrics.length) {
-      modalMetrics.innerHTML = metrics
-        .map((m) => `<div class="metric"><span class="metric-val">${escapeHtml(m.val)}</span><span class="metric-label">${escapeHtml(m.label)}</span></div>`)
-        .join('');
-      modalMetrics.hidden = false;
-    } else {
-      modalMetrics.hidden = true;
-      modalMetrics.innerHTML = '';
+    if (modalTags) {
+      modalTags.innerHTML = (data.tags || []).map((t) => `<span class="chip">${t}</span>`).join('');
     }
 
-    // Optional dedicated page button (e.g. Full Datasheet -> tilt-vibration-system.html)
-    const oldExtra = modal.querySelector('.modal-extra-link');
-    oldExtra?.remove();
-    if (pageUrl) {
-      const a = document.createElement('a');
-      a.href = resolveAsset(pageUrl);
-      a.className = 'btn btn-outline modal-extra-link';
-      a.innerHTML = `${escapeHtml(pageLabel || 'View Full Page')} &rsaquo;`;
-      modalDismiss?.before(a);
+    if (modalMetrics) {
+      if (data.metrics && data.metrics.length) {
+        modalMetrics.innerHTML = data.metrics
+          .map((m) => `<div class="modal-metric-card"><span class="modal-metric-val">${m.val}</span><span class="modal-metric-label">${m.label}</span></div>`)
+          .join('');
+        modalMetrics.hidden = false;
+      } else {
+        modalMetrics.innerHTML = '';
+        modalMetrics.hidden = true;
+      }
+    }
+
+    if (modalCta) {
+      if (data.pageUrl) {
+        modalCta.href = resolveAsset(data.pageUrl);
+        modalCta.textContent = `${data.pageLabel || 'View full page'} \u2192`;
+      } else {
+        modalCta.href = `${BASE_PATH}#contact`;
+        modalCta.textContent = 'Start a Project \u2192';
+      }
     }
 
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    modalClose?.focus();
   };
 
   const closeModal = () => {
+    if (!modal) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   };
 
-  document.querySelectorAll('.service-trigger').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const d = SERVICES_DATA[btn.dataset.serviceId];
-      if (d) openModal(d);
-    });
+  document.querySelectorAll('[data-service-id]').forEach((btn) => {
+    btn.addEventListener('click', () => openModal(SERVICES_DATA[btn.dataset.serviceId]));
   });
-
   document.querySelectorAll('[data-open-case]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const d = CASES_DATA[btn.dataset.openCase];
-      if (d) openModal(d);
-    });
+    btn.addEventListener('click', () => openModal(CASES_DATA[btn.dataset.openCase]));
   });
-
   document.querySelectorAll('[data-open-photo]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const d = PHOTOS_DATA[btn.dataset.openPhoto];
-      if (d) openModal(d);
-    });
+    btn.addEventListener('click', () => openModal(PHOTOS_DATA[btn.dataset.openPhoto]));
   });
 
   modalCta?.addEventListener('click', () => {
-    if (activeSubject && messageInput && !messageInput.value.trim()) {
-      messageInput.value = `Interested in: ${activeSubject}\n`;
+    const msgInput = document.getElementById('message');
+    if (activeSubject && msgInput && !msgInput.value.trim()) {
+      msgInput.value = `Interested in: ${activeSubject}\n`;
     }
-    closeModal();
+    if (modalCta.getAttribute('href')?.startsWith('#')) closeModal();
   });
 
   modalClose?.addEventListener('click', closeModal);
@@ -969,134 +678,49 @@
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal?.classList.contains('is-open')) closeModal();
-  });
-
-  /* -------------------------------------------------------------------------
-     Footer Subscribe Control (Preview Mode)
-     ------------------------------------------------------------------------- */
-  const footerSubscribeBtn = document.getElementById('footerSubscribeBtn');
-  const footerSubForm = document.getElementById('footerSubForm');
-  const footerSubEmail = document.getElementById('footerSubEmail');
-  const footerSubMsg = document.getElementById('footerSubMsg');
-
-  footerSubscribeBtn?.addEventListener('click', () => {
-    footerSubscribeBtn.hidden = true;
-    footerSubForm.hidden = false;
-    footerSubMsg.textContent = '';
-    footerSubEmail?.focus();
-  });
-
-  footerSubForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const val = footerSubEmail.value.trim();
-    if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-      footerSubMsg.textContent = 'Enter a valid email address.';
-      footerSubEmail.focus();
-      return;
+    if (e.key === 'Escape') {
+      if (modal?.classList.contains('is-open')) closeModal();
+      if (mobileDrawer?.classList.contains('is-open')) setDrawer(false);
     }
-    footerSubForm.hidden = true;
-    footerSubscribeBtn.hidden = false;
-    footerSubEmail.value = '';
-    footerSubMsg.textContent = 'Subscribed (preview mode).';
   });
 
   /* -------------------------------------------------------------------------
-     Contact Form Validation
+     Honest Project Enquiry Form (Client-Side Validation + Real Mailto Draft)
+     Note: Static GitHub Pages has no server backend, so we never fake success.
      ------------------------------------------------------------------------- */
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
 
   contactForm?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
+    const name = contactForm.querySelector('#name')?.value.trim() || '';
+    const email = contactForm.querySelector('#email')?.value.trim() || '';
+    const company = contactForm.querySelector('#company')?.value.trim() || '';
+    const stage = contactForm.querySelector('#stage')?.value || '';
+    const message = contactForm.querySelector('#message')?.value.trim() || '';
 
-    if (!name) {
-      formStatus.className = 'form-status is-error';
-      formStatus.textContent = 'Please enter your name.';
-      document.getElementById('name').focus();
+    if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (formStatus) {
+        formStatus.className = 'form-status is-error';
+        formStatus.textContent = 'Please provide your full name and a valid work email address.';
+      }
       return;
     }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      formStatus.className = 'form-status is-error';
-      formStatus.textContent = 'Please enter a valid work email address.';
-      document.getElementById('email').focus();
-      return;
-    }
-    formStatus.className = 'form-status is-success';
-    formStatus.textContent = `Thanks, ${name}. Inquiry captured (preview mode — connect your form endpoint before launch).`;
-    contactForm.reset();
-  });
 
-  /* -------------------------------------------------------------------------
-     Clean URLs: Smooth scroll to #sections without putting #hash in the URL
-     ------------------------------------------------------------------------- */
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest?.('a[href^="#"]');
-    if (!link) return;
-    const href = link.getAttribute('href');
-    if (!href || href === '#') return;
-    const target = href === '#top' ? document.body : document.querySelector(href);
-    if (!target) return;
-
-    e.preventDefault();
-    if (href === '#top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    if (window.location.hash) {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-  });
-
-  /* -------------------------------------------------------------------------
-     Scroll Spy & Back to Top
-     ------------------------------------------------------------------------- */
-  const backToTop = document.getElementById('backToTop');
-  const navLinks = document.querySelectorAll('.primary-nav .nav-link, .secondary-nav .nav-link');
-  const trackedSections = [...navLinks]
-    .map((l) => l.getAttribute('href'))
-    .filter((href) => href && href.startsWith('#') && href.length > 1)
-    .map((href) => document.querySelector(href))
-    .filter(Boolean);
-
-  const onScroll = () => {
-    const y = window.scrollY;
-    backToTop?.classList.toggle('is-visible', y > 480);
-    if (!trackedSections.length) return;
-    let activeId = '';
-    for (const sec of trackedSections) {
-      if (y + 140 >= sec.offsetTop) activeId = `#${sec.id}`;
-    }
-    navLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === activeId));
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  /* -------------------------------------------------------------------------
-     Scroll Reveal
-     ------------------------------------------------------------------------- */
-  const revealItems = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    const subject = encodeURIComponent(`Project Enquiry — ${company || name} (${stage})`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nCompany: ${company || '—'}\nProject Stage: ${stage}\n\nProject Details:\n${message || '—'}`
     );
-    revealItems.forEach((el) => io.observe(el));
-  } else {
-    revealItems.forEach((el) => el.classList.add('is-visible'));
-  }
+    const mailtoUrl = `mailto:projects@yuvabharattechnologies.com?subject=${subject}&body=${body}`;
+
+    if (formStatus) {
+      formStatus.className = 'form-status is-info';
+      formStatus.innerHTML =
+        `Because this site is hosted statically on GitHub Pages, no message has been sent automatically. ` +
+        `<a href="${mailtoUrl}" class="link-inline" style="margin-left:4px;">Open pre-filled email to projects@yuvabharattechnologies.com &rarr;</a>`;
+    }
+    window.location.href = mailtoUrl;
+  });
 })();

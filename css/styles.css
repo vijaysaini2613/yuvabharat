@@ -3614,6 +3614,142 @@ a.contact-val:hover {
   transform: translateY(-2px);
 }
 
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: var(--radius-xs);
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid var(--color-electric-teal);
+  transition: top 0.16s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: none;
+}
+
+.metric-context {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+
+/* Sticky Datasheet Table of Contents */
+.spec-toc {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.spec-toc-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 11px;
+  white-space: nowrap;
+}
+
+.spec-toc-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.spec-toc a {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  transition: color var(--ease);
+}
+
+.spec-toc a:hover {
+  color: var(--color-accent);
+}
+
+.spec-toc a.spec-toc-cta {
+  margin-left: auto;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* Contact Form Validation, Honeypot & Privacy Helpers */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.req-mark {
+  color: #DC2626;
+}
+
+.opt-label {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-muted);
+}
+
+.field-error {
+  display: block;
+  min-height: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #B91C1C;
+  margin-top: 2px;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.form-field input.is-invalid,
+.form-field textarea.is-invalid,
+.form-field select.is-invalid {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+
+.form-field input.is-invalid:focus,
+.form-field textarea.is-invalid:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+@media (max-width: 1180px) {
+  .brand-name { font-size: 16.5px; }
+  .brand-sub { font-size: 8.8px; letter-spacing: 0.08em; }
+  .site-header .brand-logo-wrap { width: 42px; height: 42px; }
+  .desktop-nav { gap: 12px; }
+  .nav-link { font-size: 12.5px; }
+  .nav-wrap { gap: 12px; }
+  .nav-wrap .btn-sm { padding: 0 12px; font-size: 12.5px; }
+}
+
+@media (min-width: 641px) {
+  .hero-video-controls { display: none; }
+}
+
 /* Contact Copy Email Buttons */
 .contact-val-row {
   display: flex;

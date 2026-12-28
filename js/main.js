@@ -970,42 +970,118 @@
   });
 
   /* -------------------------------------------------------------------------
-     Honest Project Enquiry Form (Client-Side Validation + Real Mailto Draft)
+     Honest Project Enquiry Form (Inline Validation, Honeypot + Real Mailto Draft)
      Note: Static GitHub Pages has no server backend, so we never fake success.
      ------------------------------------------------------------------------- */
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
+  const contactSubmitBtn = document.getElementById('contactSubmitBtn');
 
-  contactForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = contactForm.querySelector('#name')?.value.trim() || '';
-    const email = contactForm.querySelector('#email')?.value.trim() || '';
-    const company = contactForm.querySelector('#company')?.value.trim() || '';
-    const stage = contactForm.querySelector('#stage')?.value || '';
-    const message = contactForm.querySelector('#message')?.value.trim() || '';
+  const setFieldError = (input, errId, msg) => {
+    const errEl = document.getElementById(errId);
+    if (errEl) errEl.textContent = msg || '';
+    if (input) {
+      input.classList.toggle('is-invalid', Boolean(msg));
+      if (msg) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+  };
 
-    if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      if (formStatus) {
-        formStatus.className = 'form-status is-error';
-        formStatus.textContent = 'Please provide your full name and a valid work email address.';
+  if (contactForm) {
+    ['name', 'email', 'message'].forEach((id) => {
+      const el = contactForm.querySelector(`#${id}`);
+      el?.addEventListener('input', () => setFieldError(el, `${id}Error`, ''));
+    });
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Honeypot spam trap: silently abort if populated by bots
+      const hp = contactForm.querySelector('input[name="_gotcha"]')?.value.trim();
+      if (hp) return;
+
+      const nameEl = contactForm.querySelector('#name');
+      const emailEl = contactForm.querySelector('#email');
+      const messageEl = contactForm.querySelector('#message');
+
+      const name = nameEl?.value.trim() || '';
+      const email = emailEl?.value.trim() || '';
+      const company = contactForm.querySelector('#company')?.value.trim() || '';
+      const visitorPhone = contactForm.querySelector('#visitorPhone')?.value.trim() || '';
+      const category = contactForm.querySelector('#category')?.value || 'Engineering Enquiry';
+      const stage = contactForm.querySelector('#stage')?.value || '';
+      const message = messageEl?.value.trim() || '';
+      const docRef = contactForm.querySelector('#docRef')?.value.trim() || '';
+
+      let hasError = false;
+      if (!name || name.length < 2) {
+        setFieldError(nameEl, 'nameError', 'Please enter your full name.');
+        hasError = true;
+      } else {
+        setFieldError(nameEl, 'nameError', '');
       }
-      return;
-    }
 
-    const subject = encodeURIComponent(`Project Enquiry — ${company || name} (${stage})`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nCompany: ${company || '—'}\nProject Stage: ${stage}\n\nProject Details:\n${message || '—'}`
-    );
-    const mailtoUrl = `mailto:projects@yuvabharattechnologies.com?subject=${subject}&body=${body}`;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError(emailEl, 'emailError', 'Please enter a valid work email address.');
+        hasError = true;
+      } else {
+        setFieldError(emailEl, 'emailError', '');
+      }
 
-    if (formStatus) {
-      formStatus.className = 'form-status is-info';
-      formStatus.innerHTML =
-        `Because this site is hosted statically on GitHub Pages, no message has been sent automatically. ` +
-        `<a href="${mailtoUrl}" class="link-inline" style="margin-left:4px;">Open pre-filled email to projects@yuvabharattechnologies.com &rarr;</a>`;
-    }
-    window.location.href = mailtoUrl;
-  });
+      if (!message || message.length < 10) {
+        setFieldError(messageEl, 'messageError', 'Please briefly describe your project (at least 10 characters).');
+        hasError = true;
+      } else {
+        setFieldError(messageEl, 'messageError', '');
+      }
+
+      if (hasError) {
+        if (formStatus) {
+          formStatus.className = 'form-status is-error';
+          formStatus.textContent = 'Please fix the highlighted fields above to prepare your enquiry.';
+        }
+        contactForm.querySelector('.is-invalid')?.focus();
+        return;
+      }
+
+      const origLabel = contactSubmitBtn?.textContent || 'Discuss Your Project →';
+      if (contactSubmitBtn) {
+        contactSubmitBtn.disabled = true;
+        contactSubmitBtn.textContent = 'Preparing email draft…';
+      }
+
+      const subject = encodeURIComponent(`[${category}] Enquiry — ${company || name} (${stage})`);
+      const lines = [
+        `Name: ${name}`,
+        `Work Email: ${email}`,
+        `Company: ${company || '—'}`,
+        `Callback Phone: ${visitorPhone || '—'}`,
+        `Project Category: ${category}`,
+        `Project Stage: ${stage}`,
+        `Document / Spec Reference: ${docRef || '—'}`,
+        '',
+        'Project Description:',
+        message,
+        '',
+        '(Attach any supporting PDFs, schematics, or RFQs directly before sending.)'
+      ];
+      const body = encodeURIComponent(lines.join('\n'));
+      const mailtoUrl = `mailto:projects@yuvabharattechnologies.com?subject=${subject}&body=${body}`;
+
+      setTimeout(() => {
+        if (contactSubmitBtn) {
+          contactSubmitBtn.disabled = false;
+          contactSubmitBtn.textContent = origLabel;
+        }
+        if (formStatus) {
+          formStatus.className = 'form-status is-info';
+          formStatus.innerHTML =
+            `Draft ready! Because this site runs on static GitHub Pages, no message is auto-sent. ` +
+            `<a href="${mailtoUrl}" class="link-inline" style="margin-left:4px;">Open pre-filled email to projects@yuvabharattechnologies.com &rarr;</a>`;
+        }
+        window.location.href = mailtoUrl;
+      }, 220);
+    });
+  }
 
   /* -------------------------------------------------------------------------
      Hero Inline Intro Video & Auto-Sliding Carousel (6 Slides)

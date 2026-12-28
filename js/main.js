@@ -611,8 +611,9 @@
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-      scope.querySelectorAll('.gallery-card[data-cat]').forEach((card) => {
-        card.classList.toggle('is-hidden', cat !== 'all' && card.dataset.cat !== cat);
+      scope.querySelectorAll('.gallery-card[data-cat], .project-card[data-cat]').forEach((card) => {
+        const cats = (card.dataset.cat || '').split(/\s+/).filter(Boolean);
+        card.classList.toggle('is-hidden', cat !== 'all' && !cats.includes(cat));
       });
     });
   });
@@ -766,11 +767,11 @@
         modalCta.href = resolveAsset(data.pageUrl);
         modalCta.textContent = `${data.pageLabel || 'View full page'} \u2192`;
       } else if (galleryCtx) {
-        modalCta.href = `${BASE_PATH}#contact`;
+        modalCta.href = `${BASE_PATH}contact/`;
         modalCta.textContent = 'Enquire \u2192';
       } else {
-        modalCta.href = `${BASE_PATH}#contact`;
-        modalCta.textContent = 'Start a Project \u2192';
+        modalCta.href = `${BASE_PATH}contact/`;
+        modalCta.textContent = 'Discuss Your Project \u2192';
       }
     }
 

@@ -556,7 +556,7 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -28px 0px' }
+      { threshold: 0.03, rootMargin: '0px 0px 48px 0px' }
     );
     revealItems.forEach((el) => io.observe(el));
 
@@ -618,7 +618,7 @@
   });
 
   /* -------------------------------------------------------------------------
-     Technical Inspector Modal & Lightbox
+     Technical Inspector Modal & Lightbox (with Gallery Prev/Next, Counter, Swipe)
      ------------------------------------------------------------------------- */
   const modal = document.getElementById('detailModal');
   const modalKicker = document.getElementById('modalKicker');
@@ -632,12 +632,85 @@
   const modalCta = document.getElementById('modalCta');
   const modalClose = document.getElementById('modalClose');
   const modalDismiss = document.getElementById('modalDismiss');
+  const modalActions = modal?.querySelector('.modal-actions');
+
+  let modalCounter = null;
+  let modalPrevBtn = null;
+  let modalNextBtn = null;
+  let modalFullLink = null;
+  let modalSwipeHint = null;
+  let activePhotoList = [];
+  let activePhotoIndex = -1;
   let lastFocused = null;
   let activeSubject = '';
 
-  const openModal = (data) => {
+  if (modal && modalKicker) {
+    const headerMeta = document.createElement('div');
+    headerMeta.className = 'modal-header-meta';
+    modalKicker.parentNode.insertBefore(headerMeta, modalKicker);
+    headerMeta.appendChild(modalKicker);
+    modalCounter = document.createElement('span');
+    modalCounter.className = 'modal-counter';
+    modalCounter.hidden = true;
+    headerMeta.appendChild(modalCounter);
+  }
+
+  if (modalMedia) {
+    modalPrevBtn = document.createElement('button');
+    modalPrevBtn.type = 'button';
+    modalPrevBtn.className = 'modal-nav-btn modal-nav-prev';
+    modalPrevBtn.setAttribute('aria-label', 'Previous photo');
+    modalPrevBtn.hidden = true;
+    modalPrevBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+
+    modalNextBtn = document.createElement('button');
+    modalNextBtn.type = 'button';
+    modalNextBtn.className = 'modal-nav-btn modal-nav-next';
+    modalNextBtn.setAttribute('aria-label', 'Next photo');
+    modalNextBtn.hidden = true;
+    modalNextBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+
+    modalMedia.appendChild(modalPrevBtn);
+    modalMedia.appendChild(modalNextBtn);
+
+    modalSwipeHint = document.createElement('p');
+    modalSwipeHint.className = 'modal-swipe-hint';
+    modalSwipeHint.textContent = 'Swipe left or right to browse photos';
+    modalMedia.insertAdjacentElement('afterend', modalSwipeHint);
+  }
+
+  if (modalActions) {
+    modalFullLink = document.createElement('a');
+    modalFullLink.className = 'btn btn-secondary btn-sm modal-open-full';
+    modalFullLink.target = '_blank';
+    modalFullLink.rel = 'noopener noreferrer';
+    modalFullLink.textContent = 'Open Full Image \u2197';
+    modalFullLink.hidden = true;
+    modalActions.insertBefore(modalFullLink, modalActions.firstChild);
+  }
+
+  const updateModalNavUI = () => {
+    const hasGallery = activePhotoList.length > 1 && activePhotoIndex >= 0;
+    if (modalPrevBtn) modalPrevBtn.hidden = !hasGallery;
+    if (modalNextBtn) modalNextBtn.hidden = !hasGallery;
+    if (modalCounter) {
+      modalCounter.hidden = !hasGallery;
+      if (hasGallery) modalCounter.textContent = `${activePhotoIndex + 1} / ${activePhotoList.length}`;
+    }
+    if (modalSwipeHint) modalSwipeHint.classList.toggle('is-shown', hasGallery);
+  };
+
+  const openModal = (data, galleryCtx = null) => {
     if (!modal || !data) return;
-    lastFocused = document.activeElement;
+    if (!galleryCtx) {
+      lastFocused = document.activeElement;
+      activePhotoList = [];
+      activePhotoIndex = -1;
+    } else {
+      if (!modal.classList.contains('is-open')) lastFocused = document.activeElement;
+      activePhotoList = galleryCtx.list;
+      activePhotoIndex = galleryCtx.index;
+    }
     activeSubject = data.title || '';
 
     if (modalKicker) modalKicker.textContent = data.kicker || '';
@@ -646,13 +719,19 @@
 
     if (modalMedia && modalImg) {
       if (data.img) {
-        modalImg.src = resolveAsset(data.img);
+        const imgUrl = resolveAsset(data.img);
+        modalImg.src = imgUrl;
         modalImg.alt = data.alt || data.title || '';
         modalMedia.classList.toggle('is-contain', Boolean(data.contain));
         modalMedia.hidden = false;
+        if (modalFullLink) {
+          modalFullLink.href = imgUrl;
+          modalFullLink.hidden = false;
+        }
       } else {
         modalImg.removeAttribute('src');
         modalMedia.hidden = true;
+        if (modalFullLink) modalFullLink.hidden = true;
       }
     }
 
@@ -686,16 +765,31 @@
       if (data.pageUrl) {
         modalCta.href = resolveAsset(data.pageUrl);
         modalCta.textContent = `${data.pageLabel || 'View full page'} \u2192`;
+      } else if (galleryCtx) {
+        modalCta.href = `${BASE_PATH}#contact`;
+        modalCta.textContent = 'Enquire \u2192';
       } else {
         modalCta.href = `${BASE_PATH}#contact`;
         modalCta.textContent = 'Start a Project \u2192';
       }
     }
 
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    modalClose?.focus();
+    updateModalNavUI();
+
+    if (!modal.classList.contains('is-open')) {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      modalClose?.focus();
+    }
+  };
+
+  const stepPhotoModal = (delta) => {
+    if (activePhotoList.length <= 1 || activePhotoIndex < 0) return;
+    const nextIdx = (activePhotoIndex + delta + activePhotoList.length) % activePhotoList.length;
+    const nextBtn = activePhotoList[nextIdx];
+    const data = PHOTOS_DATA[nextBtn?.dataset.openPhoto];
+    if (data) openModal(data, { list: activePhotoList, index: nextIdx });
   };
 
   const closeModal = () => {
@@ -703,8 +797,37 @@
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    activePhotoList = [];
+    activePhotoIndex = -1;
+    updateModalNavUI();
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   };
+
+  modalPrevBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepPhotoModal(-1);
+  });
+  modalNextBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepPhotoModal(1);
+  });
+
+  // Touch swipe navigation inside the lightbox image
+  let modalTouchX = 0;
+  let modalTouchY = 0;
+  modalMedia?.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    modalTouchX = e.touches[0].clientX;
+    modalTouchY = e.touches[0].clientY;
+  }, { passive: true });
+  modalMedia?.addEventListener('touchend', (e) => {
+    if (activePhotoList.length <= 1 || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - modalTouchX;
+    const dy = e.changedTouches[0].clientY - modalTouchY;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      stepPhotoModal(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
 
   document.querySelectorAll('[data-service-id]').forEach((btn) => {
     btn.addEventListener('click', () => openModal(SERVICES_DATA[btn.dataset.serviceId]));
@@ -713,7 +836,21 @@
     btn.addEventListener('click', () => openModal(CASES_DATA[btn.dataset.openCase]));
   });
   document.querySelectorAll('[data-open-photo]').forEach((btn) => {
-    btn.addEventListener('click', () => openModal(PHOTOS_DATA[btn.dataset.openPhoto]));
+    btn.addEventListener('click', () => {
+      const scope = btn.closest('section') || document;
+      const visibleList = Array.from(scope.querySelectorAll('[data-open-photo]')).filter((el) => {
+        if (el.classList.contains('is-hidden')) return false;
+        return Boolean(PHOTOS_DATA[el.dataset.openPhoto]);
+      });
+      const idx = visibleList.indexOf(btn);
+      const data = PHOTOS_DATA[btn.dataset.openPhoto];
+      if (!data) return;
+      if (visibleList.length > 1 && idx >= 0) {
+        openModal(data, { list: visibleList, index: idx });
+      } else {
+        openModal(data);
+      }
+    });
   });
 
   modalCta?.addEventListener('click', () => {
@@ -731,10 +868,105 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (modal?.classList.contains('is-open')) closeModal();
-      if (mobileDrawer?.classList.contains('is-open')) setDrawer(false);
+    if (modal?.classList.contains('is-open')) {
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight' && activePhotoList.length > 1) stepPhotoModal(1);
+      else if (e.key === 'ArrowLeft' && activePhotoList.length > 1) stepPhotoModal(-1);
+      return;
     }
+    if (e.key === 'Escape' && mobileDrawer?.classList.contains('is-open')) {
+      setDrawer(false);
+    }
+  });
+
+  /* -------------------------------------------------------------------------
+     One-Click Copy Email Buttons in Contact Info Card
+     ------------------------------------------------------------------------- */
+  document.querySelectorAll('.contact-info-card a[href^="mailto:"]').forEach((link) => {
+    const email = (link.getAttribute('href') || '').replace(/^mailto:/i, '').split('?')[0].trim();
+    if (!email) return;
+    const row = document.createElement('div');
+    row.className = 'contact-val-row';
+    link.parentNode.insertBefore(row, link);
+    row.appendChild(link);
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'copy-email-btn';
+    copyBtn.textContent = 'Copy';
+    copyBtn.setAttribute('aria-label', `Copy email address ${email}`);
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+      copyBtn.textContent = 'Copied!';
+      copyBtn.classList.add('is-copied');
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy';
+        copyBtn.classList.remove('is-copied');
+      }, 1800);
+    });
+    row.appendChild(copyBtn);
+  });
+
+  /* -------------------------------------------------------------------------
+     Mobile Horizontal Swipe Rail Progress Dots (Progressive Enhancement)
+     ------------------------------------------------------------------------- */
+  const railSelectors = [
+    '.services-grid',
+    '.services-grid-3',
+    '.services-grid-2',
+    '.process-timeline',
+    '.industries-grid',
+    '.ev-grid',
+    '.portfolio-grid',
+    '.recognition-grid',
+    '.mission-grid',
+    '.values-grid'
+  ];
+
+  document.querySelectorAll(railSelectors.join(',')).forEach((rail) => {
+    const items = Array.from(rail.children).filter((el) => el.nodeType === 1 && !el.classList.contains('is-hidden'));
+    if (items.length < 2) return;
+
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'rail-dots';
+    dotsWrap.setAttribute('aria-hidden', 'true');
+
+    const dots = items.map((item, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = `rail-dot${idx === 0 ? ' is-active' : ''}`;
+      dot.tabIndex = -1;
+      dot.addEventListener('click', () => {
+        rail.scrollTo({ left: item.offsetLeft - rail.offsetLeft, behavior: 'smooth' });
+      });
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    rail.insertAdjacentElement('afterend', dotsWrap);
+
+    let scrollRaf = null;
+    rail.addEventListener('scroll', () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = null;
+        const maxScroll = Math.max(1, rail.scrollWidth - rail.clientWidth);
+        const ratio = Math.min(1, Math.max(0, rail.scrollLeft / maxScroll));
+        const activeIdx = Math.round(ratio * (dots.length - 1));
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+      });
+    }, { passive: true });
   });
 
   /* -------------------------------------------------------------------------
@@ -794,7 +1026,56 @@
     let currentSlide = 0;
     let slideRaf = null;
     let slideStart = 0;
+    let slideElapsed = 0;
+    let isPaused = false;
     let videoAdvanceTimer = null;
+
+    // Persistent Prev / Pause-Play / Next controls inside .hero-tabs-wrap
+    let globalPrevBtn = null;
+    let globalPauseBtn = null;
+    let globalNextBtn = null;
+    const heroTabsWrap = heroCarousel.querySelector('.hero-tabs-wrap');
+    if (heroTabsWrap) {
+      const ctrlBar = document.createElement('div');
+      ctrlBar.className = 'hero-slide-controls';
+      ctrlBar.setAttribute('aria-label', 'Carousel playback controls');
+
+      globalPrevBtn = document.createElement('button');
+      globalPrevBtn.type = 'button';
+      globalPrevBtn.className = 'hero-ctrl-btn';
+      globalPrevBtn.setAttribute('aria-label', 'Previous slide');
+      globalPrevBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+
+      globalPauseBtn = document.createElement('button');
+      globalPauseBtn.type = 'button';
+      globalPauseBtn.className = 'hero-ctrl-btn';
+      globalPauseBtn.setAttribute('aria-label', 'Pause slideshow');
+      globalPauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span class="hero-ctrl-label" style="margin-left:5px;">Pause</span>';
+
+      globalNextBtn = document.createElement('button');
+      globalNextBtn.type = 'button';
+      globalNextBtn.className = 'hero-ctrl-btn';
+      globalNextBtn.setAttribute('aria-label', 'Next slide');
+      globalNextBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+
+      ctrlBar.appendChild(globalPrevBtn);
+      ctrlBar.appendChild(globalPauseBtn);
+      ctrlBar.appendChild(globalNextBtn);
+      heroTabsWrap.appendChild(ctrlBar);
+    }
+
+    const syncPauseButtons = (paused) => {
+      if (globalPauseBtn) {
+        globalPauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+        globalPauseBtn.innerHTML = paused
+          ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="hero-ctrl-label" style="margin-left:5px;">Play</span>'
+          : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span class="hero-ctrl-label" style="margin-left:5px;">Pause</span>';
+      }
+      if (videoToggleBtn) {
+        videoToggleBtn.textContent = paused ? 'Play' : 'Pause';
+        videoToggleBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+      }
+    };
 
     const syncIntroVideoSource = (forceReload = false) => {
       if (!introVideo) return;
@@ -825,15 +1106,19 @@
       heroTabs.forEach((_, idx) => setFill(idx, 0));
     };
 
-    const startSlideTimer = (idx) => {
+    const startSlideTimer = (idx, initialElapsed = 0) => {
       if (prefersReduced) {
         setFill(idx, 100);
         return;
       }
-      slideStart = performance.now();
+      slideElapsed = Math.max(0, Math.min(SLIDE_MS, initialElapsed));
+      setFill(idx, (slideElapsed / SLIDE_MS) * 100);
+      if (isPaused) return;
+      slideStart = performance.now() - slideElapsed;
       const tick = (now) => {
-        if (currentSlide !== idx) return;
-        const pct = ((now - slideStart) / SLIDE_MS) * 100;
+        if (currentSlide !== idx || isPaused) return;
+        slideElapsed = now - slideStart;
+        const pct = (slideElapsed / SLIDE_MS) * 100;
         setFill(idx, pct);
         if (pct >= 100) {
           goToSlide((currentSlide + 1) % heroSlides.length);
@@ -842,6 +1127,37 @@
         }
       };
       slideRaf = requestAnimationFrame(tick);
+    };
+
+    const togglePause = () => {
+      if (currentSlide === 0 && introVideo) {
+        if (introVideo.paused) {
+          isPaused = false;
+          if (introVideo.ended) {
+            playHeroVideo();
+            return;
+          }
+          clearTimeout(videoAdvanceTimer);
+          introVideo.play().catch(() => {});
+          syncPauseButtons(false);
+        } else {
+          isPaused = true;
+          introVideo.pause();
+          clearTimeout(videoAdvanceTimer);
+          syncPauseButtons(true);
+        }
+        return;
+      }
+
+      isPaused = !isPaused;
+      if (isPaused) {
+        cancelAnimationFrame(slideRaf);
+        slideRaf = null;
+        syncPauseButtons(true);
+      } else {
+        syncPauseButtons(false);
+        startSlideTimer(currentSlide, slideElapsed >= SLIDE_MS ? 0 : slideElapsed);
+      }
     };
 
     const playHeroVideo = () => {
@@ -890,10 +1206,14 @@
       });
 
       if (next === 0) {
+        isPaused = false;
+        syncPauseButtons(false);
         playHeroVideo();
       } else {
         introVideo?.pause();
-        startSlideTimer(next);
+        slideElapsed = 0;
+        syncPauseButtons(isPaused);
+        startSlideTimer(next, 0);
       }
     };
 
@@ -916,29 +1236,15 @@
         setFill(0, 100);
         clearTimeout(videoAdvanceTimer);
         videoAdvanceTimer = setTimeout(() => {
-          if (currentSlide === 0 && !prefersReduced) goToSlide(1);
+          if (currentSlide === 0 && !prefersReduced && !isPaused) goToSlide(1);
         }, 700);
       });
     }
 
-    videoToggleBtn?.addEventListener('click', () => {
-      if (!introVideo) return;
-      if (introVideo.paused) {
-        if (introVideo.ended) {
-          playHeroVideo();
-          return;
-        }
-        clearAllProgress();
-        introVideo.play().catch(() => {});
-        videoToggleBtn.textContent = 'Pause';
-        videoToggleBtn.setAttribute('aria-label', 'Pause video');
-      } else {
-        introVideo.pause();
-        clearTimeout(videoAdvanceTimer);
-        videoToggleBtn.textContent = 'Play';
-        videoToggleBtn.setAttribute('aria-label', 'Play video');
-      }
-    });
+    videoToggleBtn?.addEventListener('click', togglePause);
+    globalPauseBtn?.addEventListener('click', togglePause);
+    globalPrevBtn?.addEventListener('click', () => goToSlide(currentSlide - 1));
+    globalNextBtn?.addEventListener('click', () => goToSlide(currentSlide + 1));
 
     nextSlideBtn?.addEventListener('click', () => goToSlide(1));
 

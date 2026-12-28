@@ -13,7 +13,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=59" />
+  <link rel="stylesheet" href="../css/styles.css?v=60" />
 </head>
 
 <body>
@@ -29,7 +29,7 @@
         <nav class="desktop-nav" aria-label="Primary navigation">
           <a href="../#services" class="nav-link">Services</a>
           <a href="../automotive-ev/" class="nav-link">Automotive &amp; EV</a>
-          <a href="../tilt-vibration-system/" class="nav-link">Tilt &amp; Vibration</a>
+          <a href="../#work" class="nav-link">Work</a>
           <a href="../technology-associations/" class="nav-link">Associations</a>
           <a href="../gallery/" class="nav-link is-active">Gallery</a>
           <a href="../#about" class="nav-link">About Us</a>
@@ -72,14 +72,11 @@
     <section class="section section-alt">
       <div class="container">
         <div class="filter-bar" role="group" aria-label="Filter gallery by category">
-          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Photos
-            (25)</button>
-          <button type="button" class="filter-btn" data-filter="recognition" aria-pressed="false">CSIR-CBRI &amp;
-            Recognition</button>
-          <button type="button" class="filter-btn" data-filter="field" aria-pressed="false">Field Hardware</button>
-          <button type="button" class="filter-btn" data-filter="lab" aria-pressed="false">Prototyping Lab</button>
-          <button type="button" class="filter-btn" data-filter="press" aria-pressed="false">Press &amp;
-            Features</button>
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Photos (25)</button>
+          <button type="button" class="filter-btn" data-filter="recognition" aria-pressed="false">CSIR-CBRI &amp; Recognition (4)</button>
+          <button type="button" class="filter-btn" data-filter="field" aria-pressed="false">Field Hardware (9)</button>
+          <button type="button" class="filter-btn" data-filter="lab" aria-pressed="false">Prototyping Lab (10)</button>
+          <button type="button" class="filter-btn" data-filter="press" aria-pressed="false">Press &amp; Features (2)</button>
         </div>
 
         <div class="gallery-grid gallery-grid-4">
@@ -226,19 +223,25 @@
           </button>
         </div>
 
-        <div class="gallery-press-grid">
-          <button type="button" class="gallery-card" data-cat="press" data-open-photo="hindustan">
-            <div class="gallery-media gallery-media-press"><img src="../assets/real/press-hindustan.jpg"
-                alt="Hindustan newspaper coverage of Smart Traffic Cone" loading="lazy" /></div>
-            <div class="gallery-meta"><span class="gallery-cat">Press</span><span class="gallery-title">Hindustan Press
-                Feature</span></div>
-          </button>
-          <button type="button" class="gallery-card" data-cat="press" data-open-photo="press">
-            <div class="gallery-media gallery-media-press"><img src="../assets/real/press-cbri.jpg"
-                alt="CSIR-CBRI Foundation Day press clipping" loading="lazy" /></div>
-            <div class="gallery-meta"><span class="gallery-cat">Press</span><span class="gallery-title">CSIR-CBRI
-                Foundation Day Coverage</span></div>
-          </button>
+        <div class="gallery-press-section">
+          <div class="gallery-press-head">
+            <span class="eyebrow">Media &amp; Publications</span>
+            <h2 class="gallery-press-title">Press &amp; Feature Coverage</h2>
+          </div>
+          <div class="gallery-press-grid">
+            <button type="button" class="gallery-card" data-cat="press" data-open-photo="hindustan">
+              <div class="gallery-media gallery-media-press"><img src="../assets/real/press-hindustan.jpg"
+                  alt="Hindustan newspaper coverage of Smart Traffic Cone" loading="lazy" /></div>
+              <div class="gallery-meta"><span class="gallery-cat">Press</span><span class="gallery-title">Hindustan Press
+                  Feature</span></div>
+            </button>
+            <button type="button" class="gallery-card" data-cat="press" data-open-photo="press">
+              <div class="gallery-media gallery-media-press"><img src="../assets/real/press-cbri.jpg"
+                  alt="CSIR-CBRI Foundation Day press clipping" loading="lazy" /></div>
+              <div class="gallery-meta"><span class="gallery-cat">Press</span><span class="gallery-title">CSIR-CBRI
+                  Foundation Day Coverage</span></div>
+            </button>
+          </div>
         </div>
 
         <div class="cta-banner">
@@ -329,7 +332,7 @@
       height="18" fill="none" stroke="currentColor" stroke-width="2.2">
       <path d="M12 19V5M5 12l7-7 7 7" />
     </svg></button>
-  <script src="../js/main.js?v=35"></script>
+  <script src="../js/main.js?v=36"></script>
 </body>
 
 </html>

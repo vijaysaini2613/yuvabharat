@@ -363,6 +363,15 @@
       desc: 'Team leadership receiving recognition memento alongside CSIR-CBRI Roorkee collaborators.',
       tags: ['Leadership', 'CSIR-CBRI', 'Team']
     },
+    ybtTeam: {
+      kicker: 'Team · Yuva Bharat Technologies',
+      title: 'Innovation for New India',
+      img: 'assets/real/ybt-team-showcase.jpg',
+      alt: 'Yuva Bharat Technologies team members presenting Innovation for New India banner',
+      contain: true,
+      desc: 'Yuva Bharat Technologies team members presenting the company banner — Innovation for New India.',
+      tags: ['Yuva Bharat Technologies', 'Team', 'Made in India']
+    },
     certificate: {
       kicker: 'Official Certificate',
       title: 'CSIR-CBRI Certificate of Technology Transferred',

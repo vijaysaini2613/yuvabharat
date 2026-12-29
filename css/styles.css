@@ -3836,6 +3836,14 @@ a.contact-val:hover {
   .nav-wrap .btn-sm { padding: 0 10px; font-size: 12px; }
 }
 
+@media (max-width: 1080px) {
+  .brand-name { font-size: 14px; }
+  .brand-sub { display: none; }
+  .desktop-nav { gap: 9px; }
+  .nav-link { font-size: 11.5px; }
+  .nav-wrap { gap: 9px; }
+}
+
 @media (min-width: 641px) {
   .hero-video-controls { display: none; }
 }

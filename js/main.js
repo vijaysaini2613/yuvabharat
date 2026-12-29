@@ -1085,6 +1085,122 @@
   }
 
   /* -------------------------------------------------------------------------
+     Dedicated Careers Application Form (Track Pre-Select + Inline Validation)
+     ------------------------------------------------------------------------- */
+  const careerForm = document.getElementById('careerForm');
+  const careerStatus = document.getElementById('careerStatus');
+  const careerSubmitBtn = document.getElementById('careerSubmitBtn');
+
+  if (careerForm) {
+    // Allow track cards to pre-select role & jump straight to the form
+    document.querySelectorAll('[data-apply-role]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const roleSelect = careerForm.querySelector('#careerRole');
+        if (roleSelect && btn.dataset.applyRole) {
+          roleSelect.value = btn.dataset.applyRole;
+        }
+        const applySection = document.getElementById('apply');
+        applySection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => careerForm.querySelector('#careerName')?.focus({ preventScroll: true }), 350);
+      });
+    });
+
+    ['careerName', 'careerEmail', 'careerNote'].forEach((id) => {
+      const el = careerForm.querySelector(`#${id}`);
+      el?.addEventListener('input', () => setFieldError(el, `${id}Error`, ''));
+    });
+
+    careerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const hp = careerForm.querySelector('input[name="_gotcha"]')?.value.trim();
+      if (hp) return;
+
+      const nameEl = careerForm.querySelector('#careerName');
+      const emailEl = careerForm.querySelector('#careerEmail');
+      const noteEl = careerForm.querySelector('#careerNote');
+
+      const name = nameEl?.value.trim() || '';
+      const email = emailEl?.value.trim() || '';
+      const phone = careerForm.querySelector('#careerPhone')?.value.trim() || '';
+      const role = careerForm.querySelector('#careerRole')?.value || 'General Application';
+      const exp = careerForm.querySelector('#careerExp')?.value || '';
+      const city = careerForm.querySelector('#careerCity')?.value.trim() || '';
+      const portfolio = careerForm.querySelector('#careerPortfolio')?.value.trim() || '';
+      const resumeRef = careerForm.querySelector('#careerResume')?.value.trim() || '';
+      const note = noteEl?.value.trim() || '';
+
+      let hasError = false;
+      if (!name || name.length < 2) {
+        setFieldError(nameEl, 'careerNameError', 'Please enter your full name.');
+        hasError = true;
+      } else {
+        setFieldError(nameEl, 'careerNameError', '');
+      }
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError(emailEl, 'careerEmailError', 'Please enter a valid email address.');
+        hasError = true;
+      } else {
+        setFieldError(emailEl, 'careerEmailError', '');
+      }
+
+      if (!note || note.length < 15) {
+        setFieldError(noteEl, 'careerNoteError', 'Please share a brief introduction or relevant experience (at least 15 characters).');
+        hasError = true;
+      } else {
+        setFieldError(noteEl, 'careerNoteError', '');
+      }
+
+      if (hasError) {
+        if (careerStatus) {
+          careerStatus.className = 'form-status is-error';
+          careerStatus.textContent = 'Please fix the highlighted fields above to prepare your application.';
+        }
+        careerForm.querySelector('.is-invalid')?.focus();
+        return;
+      }
+
+      const origLabel = careerSubmitBtn?.textContent || 'Submit Application →';
+      if (careerSubmitBtn) {
+        careerSubmitBtn.disabled = true;
+        careerSubmitBtn.textContent = 'Preparing application draft…';
+      }
+
+      const subject = encodeURIComponent(`[Career Application] ${role} — ${name} (${exp})`);
+      const lines = [
+        `Applicant Name: ${name}`,
+        `Email: ${email}`,
+        `Phone: ${phone || '—'}`,
+        `Role / Track: ${role}`,
+        `Experience Level: ${exp}`,
+        `Location: ${city || '—'}`,
+        `Portfolio / LinkedIn / GitHub: ${portfolio || '—'}`,
+        `Resume Link / Reference: ${resumeRef || '—'}`,
+        '',
+        'Introduction & Relevant Work:',
+        note,
+        '',
+        '(Attach your Resume/CV PDF directly to this email before sending.)'
+      ];
+      const mailtoUrl = `mailto:projects@yuvabharattechnologies.com?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
+
+      setTimeout(() => {
+        if (careerSubmitBtn) {
+          careerSubmitBtn.disabled = false;
+          careerSubmitBtn.textContent = origLabel;
+        }
+        if (careerStatus) {
+          careerStatus.className = 'form-status is-info';
+          careerStatus.innerHTML =
+            `Application draft ready! Because this site runs on static GitHub Pages, no application is auto-sent. ` +
+            `<a href="${mailtoUrl}" class="link-inline" style="margin-left:4px;">Open pre-filled email &amp; attach your CV &rarr;</a>`;
+        }
+        window.location.href = mailtoUrl;
+      }, 220);
+    });
+  }
+
+  /* -------------------------------------------------------------------------
      Hero Inline Intro Video & Auto-Sliding Carousel (6 Slides)
      ------------------------------------------------------------------------- */
   const heroCarousel = document.getElementById('heroCarousel');

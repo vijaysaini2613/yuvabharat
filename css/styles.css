@@ -43,7 +43,7 @@
   --container-max: 1280px;
   --container-pad: clamp(18px, 3vw, 32px);
   --header-h: 72px;
-  --section-py: clamp(64px, 7.2vw, 104px);
+  --section-py: clamp(36px, 4.2vw, 56px);
   --radius-xs: 3px;
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -165,7 +165,7 @@ button, input, select, textarea {
 
 .section-header {
   max-width: 720px;
-  margin-bottom: clamp(32px, 4.2vw, 52px);
+  margin-bottom: clamp(20px, 2.4vw, 30px);
 }
 
 .section-header-split {
@@ -173,7 +173,7 @@ button, input, select, textarea {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: clamp(32px, 4.2vw, 52px);
+  margin-bottom: clamp(20px, 2.4vw, 30px);
 }
 
 .section-header-split .section-header {
@@ -181,9 +181,9 @@ button, input, select, textarea {
 }
 
 .section-title {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  font-size: clamp(1.625rem, 2.9vw, 2.625rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.024em;
@@ -871,7 +871,7 @@ button, input, select, textarea {
   position: relative;
   background: var(--color-primary);
   color: var(--color-on-dark);
-  padding-block: clamp(56px, 6.8vw, 96px) clamp(56px, 6.4vw, 88px);
+  padding-block: clamp(34px, 4vw, 54px) clamp(34px, 3.8vw, 50px);
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -906,7 +906,7 @@ button, input, select, textarea {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
-  gap: clamp(32px, 5vw, 68px);
+  gap: clamp(22px, 3.2vw, 44px);
 }
 
 .hero-eyebrow {
@@ -919,7 +919,7 @@ button, input, select, textarea {
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--color-electric-teal);
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .hero-eyebrow-dot {
@@ -931,17 +931,17 @@ button, input, select, textarea {
 }
 
 .hero-title {
-  margin: 0 0 20px;
+  margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.5vw, 4.1rem);
+  font-size: clamp(2.125rem, 4.3vw, 3.975rem);
   font-weight: 700;
-  line-height: 1.07;
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: #FFFFFF;
 }
 
 .hero-desc {
-  margin: 0 0 30px;
+  margin: 0 0 20px;
   max-width: 56ch;
   font-size: clamp(15.5px, 1.25vw, 18px);
   line-height: 1.62;
@@ -1055,8 +1055,8 @@ button, input, select, textarea {
   grid-area: 1 / 1;
   display: flex;
   align-items: center;
-  min-height: clamp(390px, 56vh, 500px);
-  padding-block: clamp(26px, 3vw, 40px);
+  min-height: clamp(340px, 46vh, 430px);
+  padding-block: clamp(18px, 2.2vw, 28px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1071,24 +1071,24 @@ button, input, select, textarea {
 }
 
 .hero-carousel .hero-title {
-  font-size: clamp(2.05rem, 3.6vw, 3.35rem);
-  margin-bottom: 16px;
+  font-size: clamp(1.925rem, 3.4vw, 3.225rem);
+  margin-bottom: 12px;
 }
 
 .hero-carousel .hero-desc {
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .hero-carousel .hero-actions {
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .hero-carousel .hero-signature {
-  padding-top: 16px;
+  padding-top: 12px;
 }
 
 .hero-slide-title {
-  font-size: clamp(1.95rem, 3.4vw, 3.1rem);
+  font-size: clamp(1.825rem, 3.2vw, 2.975rem);
 }
 
 .hero-slide-video {
@@ -1101,7 +1101,7 @@ button, input, select, textarea {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: clamp(390px, 56vh, 500px);
+  min-height: clamp(340px, 46vh, 430px);
   background: #0A131C;
   overflow: hidden;
   transition: background-color 0.35s ease;
@@ -1376,11 +1376,11 @@ button, input, select, textarea {
 }
 
 .metric-cell {
-  padding: 30px 26px;
+  padding: 18px 20px;
   border-right: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .metric-cell:first-child {
@@ -1394,7 +1394,7 @@ button, input, select, textarea {
 
 .metric-num {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-size: clamp(1.875rem, 2.8vw, 2.625rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -1490,7 +1490,7 @@ button, input, select, textarea {
 }
 
 .featured-body {
-  padding: clamp(26px, 3.6vw, 44px);
+  padding: clamp(20px, 2.4vw, 28px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1527,9 +1527,9 @@ button, input, select, textarea {
 }
 
 .featured-title {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  font-size: clamp(1.325rem, 2vw, 1.825rem);
   font-weight: 700;
   line-height: 1.22;
   letter-spacing: -0.02em;
@@ -1584,7 +1584,7 @@ button, input, select, textarea {
    Services & Capabilities (3 Categorized Groups · 9 Services)
    ============================================================================ */
 .service-category-block + .service-category-block {
-  margin-top: 44px;
+  margin-top: 28px;
 }
 
 .service-cat-head {
@@ -1885,9 +1885,9 @@ button, input, select, textarea {
 .ev-top-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(28px, 4vw, 48px);
+  gap: clamp(20px, 2.8vw, 34px);
   align-items: center;
-  margin-bottom: 40px;
+  margin-bottom: 24px;
 }
 
 .ev-visual-frame {
@@ -2176,8 +2176,8 @@ button, input, select, textarea {
 }
 
 .gallery-press-section {
-  margin-top: 40px;
-  padding-top: 30px;
+  margin-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--color-border);
 }
 
@@ -2188,8 +2188,8 @@ button, input, select, textarea {
 }
 
 .gallery-archive-head {
-  margin-top: 44px;
-  padding-top: 32px;
+  margin-top: 28px;
+  padding-top: 22px;
   border-top: 1px solid var(--color-border);
   margin-bottom: 18px;
 }
@@ -2217,7 +2217,7 @@ button, input, select, textarea {
 .gallery-press-title {
   margin: 4px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.225rem, 2vw, 1.625rem);
   font-weight: 700;
   color: var(--color-primary);
 }
@@ -2378,11 +2378,11 @@ button, input, select, textarea {
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-accent);
   border-radius: var(--radius-xs);
-  padding: clamp(24px, 3vw, 38px);
+  padding: clamp(18px, 2.2vw, 26px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr);
   align-items: center;
-  gap: 28px;
+  gap: 22px;
   margin-bottom: 26px;
   box-shadow: var(--shadow-xs);
 }
@@ -2483,7 +2483,7 @@ button, input, select, textarea {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
-  padding: clamp(24px, 3vw, 34px);
+  padding: clamp(18px, 2.2vw, 26px);
 }
 
 .assoc-card-title {
@@ -2577,17 +2577,17 @@ button, input, select, textarea {
   border: 1px solid var(--color-border);
   border-left: 4px solid var(--color-accent);
   border-radius: var(--radius-xs);
-  padding: clamp(26px, 3.6vw, 44px);
+  padding: clamp(20px, 2.4vw, 28px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+  gap: 20px;
 }
 
 .testimonial-quote {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  font-size: clamp(1.075rem, 1.75vw, 1.425rem);
   font-weight: 600;
   line-height: 1.48;
   letter-spacing: -0.015em;
@@ -2951,7 +2951,7 @@ button, input, select, textarea {
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-primary);
   border-radius: var(--radius-xs);
-  padding: clamp(24px, 3vw, 34px);
+  padding: clamp(18px, 2.2vw, 26px);
   margin-top: 0;
   height: 100%;
   display: flex;
@@ -3005,7 +3005,7 @@ a.contact-val:hover {
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-accent);
   border-radius: var(--radius-xs);
-  padding: clamp(24px, 3vw, 34px);
+  padding: clamp(18px, 2.2vw, 26px);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -3126,10 +3126,10 @@ a.contact-val:hover {
 }
 
 .footer-top {
-  padding-block: 64px 48px;
+  padding-block: 40px 28px;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
-  gap: 36px;
+  gap: 28px;
 }
 
 .vision-slogan {
@@ -3240,7 +3240,7 @@ a.contact-val:hover {
   overflow: hidden;
   background: var(--color-primary);
   color: var(--color-on-dark);
-  padding-block: clamp(48px, 6vw, 80px);
+  padding-block: clamp(28px, 3.4vw, 44px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -3282,7 +3282,7 @@ a.contact-val:hover {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
-  color: #99F6E4;
+  color: #C4B5FD;
   transition: color var(--ease);
 }
 
@@ -3294,13 +3294,13 @@ a.contact-val:hover {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
-  gap: clamp(28px, 4vw, 52px);
+  gap: clamp(20px, 2.8vw, 36px);
 }
 
 .sub-hero-title {
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-size: clamp(1.775rem, 3.4vw, 2.975rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.026em;
@@ -3308,7 +3308,7 @@ a.contact-val:hover {
 }
 
 .sub-hero-lead {
-  margin: 0 0 26px;
+  margin: 0 0 18px;
   max-width: 60ch;
   font-size: clamp(15.5px, 1.2vw, 17.5px);
   line-height: 1.62;
@@ -3545,8 +3545,8 @@ a.contact-val:hover {
 }
 
 .cta-banner {
-  margin-top: 44px;
-  padding: clamp(26px, 3vw, 38px);
+  margin-top: 28px;
+  padding: clamp(18px, 2.2vw, 26px);
   background: var(--color-primary);
   color: #FFFFFF;
   border-radius: var(--radius-sm);
@@ -3554,13 +3554,13 @@ a.contact-val:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 
 .cta-banner h3 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-size: clamp(1.075rem, 1.8vw, 1.425rem);
   color: #FFFFFF;
 }
 
@@ -4465,16 +4465,16 @@ a.contact-val:hover {
     margin-bottom: 10px;
   }
   .hero-title {
-    font-size: clamp(1.62rem, 6.6vw, 2.05rem);
+    font-size: clamp(1.495rem, 6.2vw, 1.925rem);
     line-height: 1.1;
     margin-bottom: 10px;
   }
   .hero-carousel .hero-title {
-    font-size: clamp(1.62rem, 6.6vw, 2.05rem);
+    font-size: clamp(1.495rem, 6.2vw, 1.925rem);
     margin-bottom: 10px;
   }
   .hero-slide-title {
-    font-size: clamp(1.58rem, 6.4vw, 1.98rem);
+    font-size: clamp(1.455rem, 6vw, 1.855rem);
   }
   .hero-carousel .hero-desc,
   .hero-desc {

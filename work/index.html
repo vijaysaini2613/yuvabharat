@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=77" />
+  <link rel="stylesheet" href="../css/styles.css?v=78" />
 </head>
 
 <body>
@@ -33,7 +33,13 @@
           <div class="nav-dropdown">
             <span class="nav-link dropdown-trigger is-active" tabindex="0" aria-haspopup="true">Solutions</span>
             <ul class="dropdown-menu" aria-label="Engineering solutions by domain">
-              <li class="dropdown-item"><a href="../automotive-ev/" class="dropdown-link">Automotive &amp; EV</a></li>
+              <li class="dropdown-item dropdown-item-has-sub">
+                <span class="dropdown-link dropdown-subtrigger" tabindex="0" aria-haspopup="true">Automotive &amp; EV</span>
+                <ul class="dropdown-submenu" aria-label="Automotive &amp; EV sections">
+                  <li class="dropdown-item"><a href="../automotive-ev/" class="dropdown-link">Technology Solutions</a></li>
+                  <li class="dropdown-item"><a href="../automotive-ev/success-stories/" class="dropdown-link">Success Stories</a></li>
+                </ul>
+              </li>
               <li class="dropdown-item"><a href="../tilt-vibration-system/" class="dropdown-link">Structural &amp; Wireless Telemetry</a></li>
               <li class="dropdown-item"><a href="../solutions/industrial-iot/" class="dropdown-link">Industrial IoT &amp; Automation</a></li>
               <li class="dropdown-item"><a href="../solutions/agriculture-ai-drones/" class="dropdown-link">Agriculture &amp; AI Drones</a></li>
@@ -68,7 +74,13 @@
           <span>Solutions</span><span class="mobile-acc-icon" aria-hidden="true">+</span>
         </button>
         <div class="mobile-acc-panel" id="mobileSolutionsPanel">
-          <a href="../automotive-ev/" class="mobile-sublink">Automotive &amp; EV</a>
+          <button type="button" class="mobile-acc-toggle mobile-sub-acc-toggle" aria-expanded="false" aria-controls="mobileAutoPanel">
+            <span>Automotive &amp; EV</span><span class="mobile-acc-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="mobile-sub-acc-panel" id="mobileAutoPanel">
+            <a href="../automotive-ev/" class="mobile-sublink">Technology Solutions</a>
+            <a href="../automotive-ev/success-stories/" class="mobile-sublink">Success Stories</a>
+          </div>
           <a href="../tilt-vibration-system/" class="mobile-sublink">Structural &amp; Wireless Telemetry</a>
           <a href="../solutions/industrial-iot/" class="mobile-sublink">Industrial IoT &amp; Automation</a>
           <a href="../solutions/agriculture-ai-drones/" class="mobile-sublink">Agriculture &amp; AI Drones</a>

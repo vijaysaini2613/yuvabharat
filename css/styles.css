@@ -645,6 +645,92 @@ button, input, select, textarea {
   color: #0F766E;
 }
 
+/* Level-3 Cascading Flyout (Embitel-Style Flush White Panel) */
+.dropdown-item-has-sub {
+  position: relative;
+}
+
+.dropdown-subtrigger {
+  cursor: default;
+}
+
+.dropdown-item-has-sub:hover > .dropdown-subtrigger,
+.dropdown-item-has-sub:focus-within > .dropdown-subtrigger {
+  background: #F3F7F9;
+  color: #0F766E;
+  padding-left: 20px;
+}
+
+.dropdown-submenu {
+  position: absolute;
+  top: -1px;
+  left: 100%;
+  min-width: 230px;
+  background: #FFFFFF;
+  border: 1px solid #DFE6EB;
+  border-top: 2px solid #E8AF14;
+  border-radius: 2px;
+  box-shadow: 0 18px 42px rgba(10, 22, 34, 0.22);
+  padding: 0;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(6px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  z-index: 130;
+}
+
+.dropdown-item-has-sub:hover > .dropdown-submenu,
+.dropdown-item-has-sub:focus-within > .dropdown-submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Mobile Nested Sub-Accordion inside Solutions */
+.mobile-sub-acc-toggle {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 9px 4px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: #C7D4E2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mobile-sub-acc-toggle.is-active {
+  color: #F4C430;
+}
+
+.mobile-sub-acc-toggle .mobile-acc-icon {
+  font-size: 16px;
+}
+
+.mobile-sub-acc-toggle[aria-expanded="true"] .mobile-acc-icon {
+  transform: rotate(45deg);
+}
+
+.mobile-sub-acc-panel {
+  display: none;
+  padding: 2px 0 6px 14px;
+}
+
+.mobile-sub-acc-panel.is-open {
+  display: block;
+}
+
+.mobile-sub-acc-panel .mobile-sublink {
+  padding: 7px 4px;
+  font-size: 13.5px;
+  color: #A9BDD6;
+}
+
 /* Mobile Drawer Solutions Accordion */
 .mobile-acc-toggle {
   width: 100%;

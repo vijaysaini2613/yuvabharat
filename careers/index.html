@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=80" />
+  <link rel="stylesheet" href="../css/styles.css?v=82" />
 </head>
 
 <body>
@@ -106,26 +106,11 @@
   </header>
 
   <main id="mainContent">
-    <section class="sub-hero">
-      <div class="container">
-        <span class="eyebrow eyebrow-dark">Join Our R&amp;D Team</span>
-        <h1 class="sub-hero-title">Build Real Hardware. Ship Made-in-India Technology.</h1>
-        <p class="sub-hero-lead">
-          We welcome curious engineers, makers, and researchers who want hands-on ownership across embedded firmware,
-          custom PCBs, automotive &amp; EV electronics, IoT telemetry, and field-ready systems in Noida &amp; Greater Noida.
-        </p>
-        <div class="hero-actions" style="margin-bottom:0;">
-          <a href="#apply" class="btn btn-primary">Open Application Form &darr;</a>
-          <a href="../prototyping-lab/" class="btn btn-secondary-light">Explore R&amp;D Lab</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="section" style="padding-top: clamp(22px, 2.8vw, 34px);">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Why Yuva Bharat Technologies</span>
-          <h2 class="section-title">A pure R&amp;D environment built on engineering values.</h2>
+          <h1 class="section-title">A pure R&amp;D environment built on engineering values.</h1>
         </div>
         <div class="values-grid values-grid-4">
           <div class="value-card">
@@ -212,40 +197,16 @@
 
     <section id="apply" class="section">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Application Form</span>
-          <h2 class="section-title">Submit Your <span class="hl-teal">Application.</span></h2>
-          <p class="section-lead">
-            Fill in your details below to prepare a structured application email directly to our engineering team.
-            You can attach your Resume/CV PDF directly before sending.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-info-card">
-            <div class="contact-block">
-              <span class="contact-key">Work Locations</span>
-              <span class="contact-val">D23, Sector 59, Noida, UP &ndash; 201301, India</span>
-            </div>
-            <div class="contact-block">
-              <span class="contact-key">Licensed Office</span>
-              <span class="contact-val">Greater Noida, Gautam Buddha Nagar, UP &ndash; 201 310, India</span>
-            </div>
-            <div class="contact-block">
-              <span class="contact-key">Application Email</span>
-              <a href="mailto:projects@yuvabharattechnologies.com" class="contact-val">projects@yuvabharattechnologies.com</a>
-            </div>
-            <div class="contact-block">
-              <span class="contact-key">General &amp; Sales Email</span>
-              <a href="mailto:sales@yuvabharattechnologies.com" class="contact-val">sales@yuvabharattechnologies.com</a>
-            </div>
-            <div class="contact-block">
-              <span class="contact-key">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/yuva-bharat-technologies-76b449433/" target="_blank" rel="noopener noreferrer" class="contact-val" style="color:var(--color-accent);">Yuva Bharat Technologies &rarr;</a>
-            </div>
+        <div class="career-apply-wrap">
+          <div class="career-apply-header">
+            <span class="eyebrow">Application Form</span>
+            <h2 class="section-title">Submit Your <span class="hl-teal">Application.</span></h2>
+            <p class="section-lead">
+              Fill in your details below to prepare a pre-filled application email. You can attach your Resume/CV PDF directly before sending.
+            </p>
           </div>
 
-          <div class="form-card">
+          <div class="form-card career-form-card">
             <h3 class="form-title">Candidate Application</h3>
             <form id="careerForm" novalidate>
               <!-- Honeypot spam trap -->
@@ -308,25 +269,42 @@
                   <input type="url" id="careerPortfolio" name="portfolio" placeholder="https://..." />
                 </div>
                 <div class="form-field">
-                  <label for="careerResume">Resume / CV Link <span class="opt-label">(or attach PDF in email)</span></label>
-                  <input type="text" id="careerResume" name="resume" placeholder="Google Drive / PDF link (optional)" />
+                  <label for="careerResume">Resume / CV Link <span class="opt-label">(optional)</span></label>
+                  <input type="text" id="careerResume" name="resume" placeholder="Google Drive / PDF link" />
                 </div>
               </div>
 
               <div class="form-field form-field-grow">
                 <label for="careerNote">Introduction &amp; Relevant Projects <span class="req-mark" aria-hidden="true">*</span></label>
                 <textarea id="careerNote" name="note" rows="4" required aria-describedby="careerNoteError"
-                  placeholder="Tell us about hardware/firmware projects you have built, tools/MCUs you use, and why you want to join Yuva Bharat Technologies..."></textarea>
+                  placeholder="Share hardware/firmware projects you've built, tools/MCUs you use, and why you want to join..."></textarea>
                 <span class="field-error" id="careerNoteError" role="alert"></span>
               </div>
 
               <div class="form-footer">
-                <span class="form-helper">Privacy: used only to review your application. Prepares a pre-filled email draft where you can attach your CV PDF.</span>
+                <span class="form-helper">Used only to review your application. Opens a pre-filled email draft where you can attach your CV PDF.</span>
                 <button type="submit" class="btn btn-primary" id="careerSubmitBtn">Submit Application &rarr;</button>
               </div>
 
               <div class="form-status" id="careerStatus" role="status" aria-live="polite"></div>
             </form>
+          </div>
+
+          <div class="contact-info-card career-contact-strip">
+            <div class="contact-block">
+              <span class="contact-key">Work Locations</span>
+              <span class="contact-val">D23, Sector 59, Noida, UP&nbsp;&ndash;&nbsp;201301</span>
+              <span class="contact-sub">Licensed Office: Greater Noida, UP&nbsp;&ndash;&nbsp;201&nbsp;310</span>
+            </div>
+            <div class="contact-block">
+              <span class="contact-key">Direct Emails</span>
+              <a href="mailto:projects@yuvabharattechnologies.com" class="contact-val">projects@yuvabharattechnologies.com</a>
+              <a href="mailto:sales@yuvabharattechnologies.com" class="contact-val">sales@yuvabharattechnologies.com</a>
+            </div>
+            <div class="contact-block">
+              <span class="contact-key">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/yuva-bharat-technologies-76b449433/" target="_blank" rel="noopener noreferrer" class="contact-val" style="color:var(--color-accent);">Yuva Bharat Technologies &rarr;</a>
+            </div>
           </div>
         </div>
       </div>

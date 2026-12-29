@@ -5199,3 +5199,122 @@ body {
   background: rgba(124, 58, 237, 0.24);
   color: #FFFFFF;
 }
+
+/* Simple Single-Column Career Application Layout */
+.career-apply-wrap {
+  max-width: 940px;
+  margin-inline: auto;
+}
+
+.career-apply-header {
+  max-width: 940px;
+  margin: 0 auto 20px;
+}
+
+.career-form-card {
+  height: auto;
+  border-radius: var(--radius-sm);
+  border-top: 3px solid #7C3AED;
+  padding: clamp(20px, 2.8vw, 32px);
+}
+
+.career-form-card .form-title {
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.career-form-card .form-field {
+  margin-bottom: 14px;
+}
+
+.career-form-card .form-field-grow textarea {
+  min-height: 112px;
+}
+
+.career-form-card .form-footer {
+  flex-wrap: nowrap;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.career-form-card .form-helper {
+  font-size: 12.5px;
+  line-height: 1.45;
+  max-width: 52ch;
+}
+
+.career-contact-strip {
+  height: auto;
+  margin-top: 18px;
+  border-radius: var(--radius-sm);
+  border-top: 1px solid rgba(147, 197, 253, 0.20);
+  padding: clamp(16px, 2.2vw, 22px) clamp(18px, 2.4vw, 26px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.5fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 18px 24px;
+}
+
+.career-contact-strip .contact-block {
+  border-bottom: none;
+  padding-bottom: 0;
+  gap: 6px;
+}
+
+.career-contact-strip .contact-val {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.career-contact-strip .contact-sub {
+  font-size: 12.5px;
+  color: #9AB4D6;
+  line-height: 1.45;
+}
+
+.career-contact-strip .contact-email-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .career-contact-strip {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .career-contact-strip .contact-val {
+    white-space: normal;
+  }
+
+  .career-contact-strip .contact-email-row {
+    flex-wrap: wrap;
+  }
+
+  .career-contact-strip .contact-block {
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+  }
+
+  .career-contact-strip .contact-block:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .career-form-card .form-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .career-form-card .form-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

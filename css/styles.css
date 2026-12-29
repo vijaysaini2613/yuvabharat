@@ -577,6 +577,11 @@ button, input, select, textarea {
   z-index: 120;
 }
 
+.nav-dropdown:last-child .dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
 /* Invisible hover bridge so cursor smoothly enters panel without closing */
 .dropdown-menu::before {
   content: '';

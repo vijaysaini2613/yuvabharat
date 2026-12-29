@@ -257,16 +257,16 @@ button, input, select, textarea {
 }
 
 .btn-primary {
-  background: #2DD4BF;
-  border-color: #2DD4BF;
-  color: #091B33;
+  background: #7C3AED;
+  border-color: #7C3AED;
+  color: #FFFFFF;
   font-weight: 700;
 }
 
 .btn-primary:hover {
-  background: #5EEAD4;
-  border-color: #5EEAD4;
-  color: #091B33;
+  background: #8B5CF6;
+  border-color: #8B5CF6;
+  color: #FFFFFF;
 }
 
 .site-header .btn-primary {
@@ -4820,9 +4820,13 @@ a.contact-val:hover {
   --color-muted: #9AB4D6;
   --color-border: rgba(147, 197, 253, 0.16);
   --color-border-strong: rgba(147, 197, 253, 0.28);
-  --color-accent: #2DD4BF;
-  --color-accent-hover: #5EEAD4;
-  --color-accent-soft: rgba(45, 212, 191, 0.14);
+  --color-accent: #B39DFF;
+  --color-accent-hover: #C4B5FD;
+  --color-accent-light: #A78BFA;
+  --color-electric-teal: #B39DFF;
+  --color-electric-teal-mid: #8B5CF6;
+  --color-electric-teal-ink: #6D28D9;
+  --color-accent-soft: rgba(179, 157, 255, 0.14);
 }
 
 html,
@@ -4883,7 +4887,7 @@ body {
 }
 
 .hl-teal {
-  color: #2DD4BF;
+  color: #B39DFF;
 }
 
 .hl-amber,
@@ -4895,19 +4899,36 @@ body {
 .metric-num-accent,
 .metric-unit,
 .eyebrow,
+.eyebrow-dark,
 .service-cat,
 .gallery-cat,
 .objective-label,
 .assoc-entity-sub,
 .link-inline,
+.link-inline-light,
 .spec-toc a:hover,
 .spec-toc a.spec-toc-cta,
 .next-step-num {
-  color: #2DD4BF;
+  color: #B39DFF;
 }
 
-.link-inline:hover {
+.link-inline:hover,
+.link-inline-light:hover {
   color: #F4C430;
+}
+
+/* White dropdown hover/active text matched to royal violet */
+.dropdown-link:hover,
+.dropdown-link:focus-visible,
+.dropdown-item-all .dropdown-link:hover,
+.dropdown-item-has-sub:hover > .dropdown-subtrigger,
+.dropdown-item-has-sub:focus-within > .dropdown-subtrigger {
+  color: #6D28D9;
+}
+
+.dropdown-link.is-active {
+  color: #6D28D9;
+  background: #F5F3FF;
 }
 
 /* Crisp royal-blue cards & subtle borders */
@@ -4951,7 +4972,7 @@ body {
 .industry-card:hover,
 .rec-card:hover,
 .filter-btn:hover {
-  border-color: #2DD4BF;
+  border-color: #B39DFF;
   background: #193B6C;
 }
 
@@ -4979,16 +5000,16 @@ body {
 }
 
 .btn-primary {
-  background: #2DD4BF;
-  border-color: #2DD4BF;
-  color: #091B33;
+  background: #7C3AED;
+  border-color: #7C3AED;
+  color: #FFFFFF;
   font-weight: 700;
 }
 
 .btn-primary:hover {
-  background: #5EEAD4;
-  border-color: #5EEAD4;
-  color: #091B33;
+  background: #8B5CF6;
+  border-color: #8B5CF6;
+  color: #FFFFFF;
 }
 
 .site-header .btn-primary {
@@ -5036,8 +5057,8 @@ body {
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  border-color: #2DD4BF;
-  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+  border-color: #B39DFF;
+  box-shadow: 0 0 0 3px rgba(179, 157, 255, 0.20);
 }
 
 .form-field input.is-invalid,
@@ -5076,7 +5097,7 @@ body {
 
 .modal-spec-box {
   background: #0F274B;
-  border-left-color: #2DD4BF;
+  border-left-color: #B39DFF;
 }
 
 .modal-metric-card {
@@ -5093,15 +5114,15 @@ body {
 }
 
 .copy-email-btn.is-copied {
-  background: #2DD4BF;
-  border-color: #2DD4BF;
-  color: #0D2242;
+  background: #7C3AED;
+  border-color: #7C3AED;
+  color: #FFFFFF;
 }
 
 .process-marker {
   background: #0D2242;
-  border-color: #2DD4BF;
-  color: #2DD4BF;
+  border-color: #B39DFF;
+  color: #B39DFF;
 }
 
 .process-step.is-active .process-marker {
@@ -5133,9 +5154,9 @@ body {
 }
 
 .service-cat-tag {
-  background: rgba(45, 212, 191, 0.14);
-  border-color: rgba(45, 212, 191, 0.30);
-  color: #5EEAD4;
+  background: rgba(179, 157, 255, 0.14);
+  border-color: rgba(179, 157, 255, 0.30);
+  color: #C4B5FD;
 }
 
 .rail-dot {
@@ -5160,4 +5181,21 @@ body {
 .site-footer {
   background: #08162C;
   border-top: 1px solid rgba(147, 197, 253, 0.14);
+}
+
+.hero::after,
+.sub-hero::after {
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.22) 0%, transparent 68%);
+}
+
+.form-status.is-info {
+  background: rgba(179, 157, 255, 0.14);
+  border: 1px solid rgba(179, 157, 255, 0.34);
+  color: #F4F7FC;
+}
+
+.footer-social:hover {
+  border-color: #B39DFF;
+  background: rgba(124, 58, 237, 0.24);
+  color: #FFFFFF;
 }

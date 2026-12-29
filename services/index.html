@@ -44,7 +44,13 @@
             </ul>
           </div>
           <a href="../innovation/" class="nav-link">Innovation &amp; Vision</a>
-          <a href="../gallery/" class="nav-link">News &amp; Stories</a>
+          <div class="nav-dropdown">
+            <a href="../news-stories/" class="nav-link dropdown-trigger">Blog<svg class="dropdown-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <ul class="dropdown-menu" aria-label="Blog, gallery and news">
+              <li class="dropdown-item"><a href="../gallery/" class="dropdown-link">Gallery</a></li>
+              <li class="dropdown-item"><a href="../news-stories/" class="dropdown-link">News &amp; Stories</a></li>
+            </ul>
+          </div>
           <a href="../technology-associations/" class="nav-link">Partners</a>
           <a href="../about/" class="nav-link">Company</a>
           <a href="../careers/" class="nav-link">Careers</a>
@@ -72,7 +78,13 @@
           <a href="../work/" class="mobile-sublink">View All Solutions &rarr;</a>
         </div>
         <a href="../innovation/" class="mobile-link">Innovation &amp; Vision</a>
-        <a href="../gallery/" class="mobile-link">News &amp; Stories</a>
+        <button type="button" class="mobile-acc-toggle" aria-expanded="false" aria-controls="mobileBlogPanel">
+          <span>Blog</span><span class="mobile-acc-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="mobile-acc-panel" id="mobileBlogPanel">
+          <a href="../gallery/" class="mobile-sublink">Gallery</a>
+          <a href="../news-stories/" class="mobile-sublink">News &amp; Stories</a>
+        </div>
         <a href="../technology-associations/" class="mobile-link">Partners</a>
         <a href="../about/" class="mobile-link">Company</a>
         <a href="../careers/" class="mobile-link">Careers</a>

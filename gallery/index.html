@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>News &amp; Stories — Yuva Bharat Technologies</title>
+  <title>Hardware &amp; Recognition Gallery — Yuva Bharat Technologies</title>
   <meta name="description"
     content="Verified photographs of deployed IP67 field hardware, custom PCBs, prototyping bench builds, CSIR-CBRI Roorkee recognition, and press coverage from Yuva Bharat Technologies." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="News & Stories — Yuva Bharat Technologies" />
+  <meta property="og:title" content="Hardware & Recognition Gallery — Yuva Bharat Technologies" />
   <meta property="og:description"
     content="Verified photographs of deployed IP67 field hardware, custom PCBs, prototyping lab builds, CSIR-CBRI recognition, and press coverage." />
   <meta property="og:url" content="https://vijaysaini2613.github.io/yuvabharat/gallery/" />
@@ -48,7 +48,13 @@
             </ul>
           </div>
           <a href="../innovation/" class="nav-link">Innovation &amp; Vision</a>
-          <a href="../gallery/" class="nav-link is-active">News &amp; Stories</a>
+          <div class="nav-dropdown">
+            <a href="../news-stories/" class="nav-link dropdown-trigger is-active">Blog<svg class="dropdown-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <ul class="dropdown-menu" aria-label="Blog, gallery and news">
+              <li class="dropdown-item"><a href="../gallery/" class="dropdown-link is-active">Gallery</a></li>
+              <li class="dropdown-item"><a href="../news-stories/" class="dropdown-link">News &amp; Stories</a></li>
+            </ul>
+          </div>
           <a href="../technology-associations/" class="nav-link">Partners</a>
           <a href="../about/" class="nav-link">Company</a>
           <a href="../careers/" class="nav-link">Careers</a>
@@ -76,7 +82,13 @@
           <a href="../work/" class="mobile-sublink">View All Solutions &rarr;</a>
         </div>
         <a href="../innovation/" class="mobile-link">Innovation &amp; Vision</a>
-        <a href="../gallery/" class="mobile-link is-active">News &amp; Stories</a>
+        <button type="button" class="mobile-acc-toggle is-active" aria-expanded="false" aria-controls="mobileBlogPanel">
+          <span>Blog</span><span class="mobile-acc-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="mobile-acc-panel" id="mobileBlogPanel">
+          <a href="../gallery/" class="mobile-sublink is-active">Gallery</a>
+          <a href="../news-stories/" class="mobile-sublink">News &amp; Stories</a>
+        </div>
         <a href="../technology-associations/" class="mobile-link">Partners</a>
         <a href="../about/" class="mobile-link">Company</a>
         <a href="../careers/" class="mobile-link">Careers</a>
@@ -89,7 +101,7 @@
     <section class="sub-hero">
       <div class="container">
         <span class="eyebrow eyebrow-dark">Field Proof &amp; Lab Archive</span>
-        <h1 class="sub-hero-title">News, Stories &amp; Field Archive.</h1>
+        <h1 class="sub-hero-title">Hardware, R&amp;D &amp; Recognition Gallery.</h1>
         <p class="sub-hero-lead">
           Verified photographs of deployed IP67 field hardware, custom PCBs, prototyping bench builds, CSIR-CBRI
           Roorkee recognition moments, and press coverage - select any item to inspect full details.

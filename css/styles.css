@@ -256,6 +256,35 @@ button, input, select, textarea {
   transform: translateY(-1px);
 }
 
+.btn-primary {
+  background: #2DD4BF;
+  border-color: #2DD4BF;
+  color: #091B33;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: #5EEAD4;
+  border-color: #5EEAD4;
+  color: #091B33;
+}
+
+.site-header .btn-primary {
+  background: #E8AF14;
+  border-color: #E8AF14;
+  color: #0D2242;
+}
+
+.site-header .btn-primary:hover {
+  background: #F4C430;
+  border-color: #F4C430;
+  color: #0D2242;
+}
+
+.assoc-bridge-label {
+  color: #C8D7EC;
+}
+
 .btn-secondary {
   background: transparent;
   border-color: var(--color-border-strong);
@@ -4686,4 +4715,358 @@ a.contact-val:hover {
 
   .modal-dialog { padding: 22px 18px; }
   .modal-metrics { grid-template-columns: 1fr; }
+}
+
+/* ============================================================================
+   Royal Blue Theme Trial (Header-Matched Palette Replacing White Surfaces)
+   ============================================================================ */
+:root {
+  --color-background: #0F274B;
+  --color-surface: #15335E;
+  --color-surface-alt: #0D2242;
+  --color-text: #F4F7FC;
+  --color-text-secondary: #C8D7EC;
+  --color-muted: #9AB4D6;
+  --color-border: rgba(147, 197, 253, 0.16);
+  --color-border-strong: rgba(147, 197, 253, 0.28);
+  --color-accent: #2DD4BF;
+  --color-accent-hover: #5EEAD4;
+  --color-accent-soft: rgba(45, 212, 191, 0.14);
+}
+
+html,
+body {
+  background: #0D2242;
+  color: #F4F7FC;
+}
+
+.section {
+  background: #0D2242;
+}
+
+.section-alt {
+  background: #102B52;
+}
+
+.section-navy {
+  background: linear-gradient(160deg, #091A34 0%, #0E2548 100%);
+}
+
+.metrics-strip {
+  background: #122E57;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.18);
+}
+
+/* Ensure headings, links & highlights stay crisp and high-contrast on royal blue */
+.section-title,
+.featured-title,
+.service-title,
+.process-title,
+.industry-title,
+.project-title,
+.gallery-title,
+.gallery-press-title,
+.value-title,
+.assoc-card-title,
+.assoc-entity-name,
+.rec-title,
+.rec-card-title,
+.vision-bar p,
+.mission-card,
+.metric-num,
+.pm-val,
+.spec-card-head h3,
+.modal-title,
+.modal-metric-val,
+.form-title,
+.contact-val,
+.fact-val,
+.next-step-title,
+.testimonial-author,
+.testimonial-quote,
+.objective-box p,
+.cta-banner h3,
+.arch-node h3,
+.service-cat-title {
+  color: #F4F7FC;
+}
+
+.hl-teal {
+  color: #2DD4BF;
+}
+
+.hl-amber,
+.pm-val.hl-amber {
+  color: #F4C430;
+}
+
+.pm-val.hl-teal,
+.metric-num-accent,
+.metric-unit,
+.eyebrow,
+.service-cat,
+.gallery-cat,
+.objective-label,
+.assoc-entity-sub,
+.link-inline,
+.spec-toc a:hover,
+.spec-toc a.spec-toc-cta,
+.next-step-num {
+  color: #2DD4BF;
+}
+
+.link-inline:hover {
+  color: #F4C430;
+}
+
+/* Crisp royal-blue cards & subtle borders */
+.featured-spec,
+.featured-media,
+.service-card,
+.process-card,
+.industry-card,
+.project-card,
+.gallery-card,
+.assoc-banner,
+.assoc-card,
+.testimonial-card,
+.rec-card,
+.vision-bar,
+.mission-card,
+.value-card,
+.ref-card,
+.contact-info-card,
+.form-card,
+.next-step-card,
+.spec-card,
+.app-area-card,
+.arch-node:not(.arch-node-dark),
+.modal-dialog,
+.modal-spec-box,
+.modal-metric-card,
+.filter-btn,
+.ref-chip,
+.chip:not(.chip-dark),
+.copy-email-btn,
+.process-marker {
+  background: #15335E;
+  border-color: rgba(147, 197, 253, 0.20);
+  color: #E2ECF8;
+}
+
+.service-card:hover,
+.project-card:hover,
+.gallery-card:hover,
+.industry-card:hover,
+.rec-card:hover,
+.filter-btn:hover {
+  border-color: #2DD4BF;
+  background: #193B6C;
+}
+
+.chip:not(.chip-dark) {
+  background: rgba(13, 34, 66, 0.72);
+  color: #CFE0F5;
+  border-color: rgba(147, 197, 253, 0.22);
+}
+
+.ref-chip {
+  background: #0D2242;
+  color: #F4F7FC;
+  border-color: rgba(147, 197, 253, 0.24);
+}
+
+.filter-btn {
+  background: #122D54;
+  color: #CFE0F5;
+}
+
+.filter-btn.is-active {
+  background: #E8AF14;
+  border-color: #E8AF14;
+  color: #0D2242;
+}
+
+.btn-primary {
+  background: #2DD4BF;
+  border-color: #2DD4BF;
+  color: #091B33;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: #5EEAD4;
+  border-color: #5EEAD4;
+  color: #091B33;
+}
+
+.site-header .btn-primary {
+  background: #E8AF14;
+  border-color: #E8AF14;
+  color: #0D2242;
+}
+
+.site-header .btn-primary:hover {
+  background: #F4C430;
+  border-color: #F4C430;
+  color: #0D2242;
+}
+
+.assoc-bridge-label {
+  color: #C8D7EC;
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: rgba(147, 197, 253, 0.38);
+  color: #F4F7FC;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: #F4C430;
+  color: #F4C430;
+}
+
+/* Form controls on royal blue */
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background: #0B1E3B;
+  border-color: rgba(147, 197, 253, 0.26);
+  color: #F4F7FC;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #7FA0C9;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #2DD4BF;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+
+.form-field input.is-invalid,
+.form-field textarea.is-invalid,
+.form-field select.is-invalid {
+  background: rgba(127, 29, 29, 0.35);
+  border-color: #F87171;
+}
+
+.field-error {
+  color: #FCA5A5;
+}
+
+/* Sticky datasheet TOC on royal blue */
+.spec-toc {
+  background: rgba(13, 34, 66, 0.96);
+  border-bottom-color: rgba(147, 197, 253, 0.18);
+}
+
+.spec-toc a {
+  color: #C8D7EC;
+}
+
+/* Modals, close button, copy email, cta banner */
+.modal-close {
+  background: #0D2242;
+  border-color: rgba(147, 197, 253, 0.26);
+  color: #F4F7FC;
+}
+
+.modal-counter {
+  background: #0D2242;
+  border-color: rgba(147, 197, 253, 0.24);
+  color: #C8D7EC;
+}
+
+.modal-spec-box {
+  background: #0F274B;
+  border-left-color: #2DD4BF;
+}
+
+.modal-metric-card {
+  background: #0F274B;
+}
+
+.modal-highlights li {
+  color: #E2ECF8;
+}
+
+.copy-email-btn {
+  background: #0D2242;
+  color: #C8D7EC;
+}
+
+.copy-email-btn.is-copied {
+  background: #2DD4BF;
+  border-color: #2DD4BF;
+  color: #0D2242;
+}
+
+.process-marker {
+  background: #0D2242;
+  border-color: #2DD4BF;
+  color: #2DD4BF;
+}
+
+.process-step.is-active .process-marker {
+  background: #E8AF14;
+  border-color: #E8AF14;
+  color: #0D2242;
+}
+
+.cta-banner {
+  background: linear-gradient(110deg, #163A6E 0%, #0D2242 100%);
+  border: 1px solid rgba(147, 197, 253, 0.22);
+}
+
+/* Preserve white backing ONLY for paper documents & official logos */
+.assoc-logo-box,
+.gallery-media-contain,
+.gallery-media-press,
+.modal-media.is-contain {
+  background: #FFFFFF;
+}
+
+.hero-lockup-cbri,
+.sub-partner-pill-logo {
+  background: #FFFFFF;
+}
+
+.service-cat-header {
+  border-bottom-color: rgba(147, 197, 253, 0.18);
+}
+
+.service-cat-tag {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.30);
+  color: #5EEAD4;
+}
+
+.rail-dot {
+  background: rgba(147, 197, 253, 0.30);
+}
+
+.rail-dot.is-active {
+  background: #F4C430;
+}
+
+.back-to-top {
+  background: #163A6E;
+  border-color: rgba(147, 197, 253, 0.30);
+  color: #FFFFFF;
+}
+
+.back-to-top:hover {
+  background: #E8AF14;
+  color: #0D2242;
+}
+
+.site-footer {
+  background: #08162C;
+  border-top: 1px solid rgba(147, 197, 253, 0.14);
 }

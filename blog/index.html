@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=87" />
+  <link rel="stylesheet" href="../css/styles.css?v=89" />
 </head>
 
 <body>
@@ -108,66 +108,67 @@
   </header>
 
   <main id="mainContent">
-    <section class="section" style="padding-top: clamp(24px, 3vw, 36px);">
+    <section class="section" style="padding-top: clamp(20px, 2.4vw, 30px);">
       <div class="container">
         <div class="blog-wrap">
-          <div class="section-header" style="margin-bottom: clamp(20px, 2.5vw, 28px);">
-            <span class="eyebrow">Blog &middot; Engineering Articles</span>
-            <h1 class="section-title">Product Insights &amp; <span class="hl-teal">Engineering Stories.</span></h1>
-            <p class="section-lead">
+          <div class="blog-page-head">
+            <h1 class="section-title" style="margin-bottom: 6px;">Product Insights &amp; <span class="hl-teal">Engineering Stories.</span></h1>
+            <p class="section-lead" style="max-width: none;">
               Practical perspectives on embedded electronics, smart automation, resource conservation, and connected systems built by Yuva Bharat Technologies.
             </p>
           </div>
 
           <article class="blog-article-card">
-            <div class="blog-article-media">
-              <img
-                src="../assets/blog-smart-water-controller.jpg"
-                alt="Smart Wireless Water Level Controller — Control, monitor anytime and anywhere with live status, remote pump control, instant alerts, and usage history"
-                width="1024"
-                height="545"
-                decoding="async"
-              />
+            <div class="blog-article-top">
+              <div class="blog-article-media">
+                <img
+                  src="../assets/blog-smart-water-controller.jpg"
+                  alt="Smart Wireless Water Level Controller — Control, monitor anytime and anywhere with live status, remote pump control, instant alerts, and usage history"
+                  width="1024"
+                  height="545"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="blog-article-body">
+                <div class="blog-article-meta">
+                  <span class="service-cat-tag">Smart Water Management</span>
+                  <span class="blog-meta-dot" aria-hidden="true">&middot;</span>
+                  <span class="blog-meta-text">Wireless Automation &amp; Conservation</span>
+                </div>
+
+                <h2 class="blog-article-title">Smart Wireless Water Level Controllers: Preventing Overflow &amp; Saving Energy</h2>
+
+                <div class="blog-article-copy">
+                  <p>Water and electricity are precious resources, and conserving them is essential for a sustainable future.</p>
+                  <p>Overflowing overhead tanks and unnecessary motor operation lead to significant water and electricity wastage.</p>
+                  <p>Smart Wireless Water Level Controllers automate motor ON/OFF operations, preventing tank overflow and reducing energy consumption.</p>
+                  <p>With convenient mobile control through free Wi-Fi and no monthly subscription, managing water becomes smarter and easier.</p>
+                </div>
+
+                <div class="blog-article-actions">
+                  <a href="../solutions/smart-water/" class="btn btn-primary btn-sm">Explore Smart Water Solutions &rarr;</a>
+                  <a href="../contact/" class="btn btn-secondary btn-sm">Get Expert Advice</a>
+                </div>
+              </div>
             </div>
 
-            <div class="blog-article-body">
-              <div class="blog-article-meta">
-                <span class="service-cat-tag">Smart Water Management</span>
-                <span class="blog-meta-dot" aria-hidden="true">&middot;</span>
-                <span class="blog-meta-text">Wireless Automation &amp; Conservation</span>
+            <div class="blog-highlights" aria-label="Key capabilities">
+              <div class="blog-highlight-item">
+                <span class="blog-highlight-label">Live Status</span>
+                <span class="blog-highlight-desc">Real-time overhead tank water-level updates.</span>
               </div>
-
-              <h2 class="blog-article-title">Smart Wireless Water Level Controllers: Preventing Overflow &amp; Saving Energy</h2>
-
-              <div class="blog-article-copy">
-                <p>Water and electricity are precious resources, and conserving them is essential for a sustainable future.</p>
-                <p>Overflowing overhead tanks and unnecessary motor operation lead to significant water and electricity wastage.</p>
-                <p>Smart Wireless Water Level Controllers automate motor ON/OFF operations, preventing tank overflow and reducing energy consumption.</p>
-                <p>With convenient mobile control through free Wi-Fi and no monthly subscription, managing water becomes smarter and easier.</p>
+              <div class="blog-highlight-item">
+                <span class="blog-highlight-label">Remote Control</span>
+                <span class="blog-highlight-desc">Turn the pump ON or OFF via free Wi-Fi mobile control.</span>
               </div>
-
-              <div class="blog-highlights" aria-label="Key capabilities">
-                <div class="blog-highlight-item">
-                  <span class="blog-highlight-label">Live Status</span>
-                  <span class="blog-highlight-desc">Real-time overhead tank water-level updates.</span>
-                </div>
-                <div class="blog-highlight-item">
-                  <span class="blog-highlight-label">Remote Control</span>
-                  <span class="blog-highlight-desc">Turn the pump ON or OFF via free Wi-Fi mobile control.</span>
-                </div>
-                <div class="blog-highlight-item">
-                  <span class="blog-highlight-label">Instant Alerts</span>
-                  <span class="blog-highlight-desc">Smart notifications to prevent overflow and dry-run waste.</span>
-                </div>
-                <div class="blog-highlight-item">
-                  <span class="blog-highlight-label">No Subscription</span>
-                  <span class="blog-highlight-desc">Automated operation with zero monthly fees.</span>
-                </div>
+              <div class="blog-highlight-item">
+                <span class="blog-highlight-label">Instant Alerts</span>
+                <span class="blog-highlight-desc">Smart notifications to prevent overflow and dry-run waste.</span>
               </div>
-
-              <div class="blog-article-actions">
-                <a href="../solutions/smart-water/" class="btn btn-primary btn-sm">Explore Smart Water Solutions &rarr;</a>
-                <a href="../contact/" class="btn btn-secondary btn-sm">Get Expert Advice</a>
+              <div class="blog-highlight-item">
+                <span class="blog-highlight-label">No Subscription</span>
+                <span class="blog-highlight-desc">Automated operation with zero monthly fees.</span>
               </div>
             </div>
           </article>

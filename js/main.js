@@ -783,7 +783,7 @@
         modalCta.textContent = 'Enquire \u2192';
       } else {
         modalCta.href = `${BASE_PATH}contact/`;
-        modalCta.textContent = 'Discuss Your Project \u2192';
+        modalCta.textContent = 'Get Expert Advice \u2192';
       }
     }
 
@@ -1056,7 +1056,7 @@
         return;
       }
 
-      const origLabel = contactSubmitBtn?.textContent || 'Discuss Your Project →';
+      const origLabel = contactSubmitBtn?.textContent || 'Get Expert Advice →';
       if (contactSubmitBtn) {
         contactSubmitBtn.disabled = true;
         contactSubmitBtn.textContent = 'Preparing email draft…';

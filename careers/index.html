@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=82" />
+  <link rel="stylesheet" href="../css/styles.css?v=84" />
 </head>
 
 <body>
@@ -202,12 +202,11 @@
             <span class="eyebrow">Application Form</span>
             <h2 class="section-title">Submit Your <span class="hl-teal">Application.</span></h2>
             <p class="section-lead">
-              Fill in your details below to prepare a pre-filled application email. You can attach your Resume/CV PDF directly before sending.
+              Share your details below to open a pre-filled application email. Attach your Resume/CV PDF before sending.
             </p>
           </div>
 
           <div class="form-card career-form-card">
-            <h3 class="form-title">Candidate Application</h3>
             <form id="careerForm" novalidate>
               <!-- Honeypot spam trap -->
               <div class="hp-field" aria-hidden="true">
@@ -217,12 +216,12 @@
 
               <div class="form-row">
                 <div class="form-field">
-                  <label for="careerName">Full Name <span class="req-mark" aria-hidden="true">*</span></label>
+                  <label for="careerName">Full name <span class="req-mark" aria-hidden="true">*</span></label>
                   <input type="text" id="careerName" name="name" placeholder="Your full name" required autocomplete="name" aria-describedby="careerNameError" />
                   <span class="field-error" id="careerNameError" role="alert"></span>
                 </div>
                 <div class="form-field">
-                  <label for="careerEmail">Email Address <span class="req-mark" aria-hidden="true">*</span></label>
+                  <label for="careerEmail">Email address <span class="req-mark" aria-hidden="true">*</span></label>
                   <input type="email" id="careerEmail" name="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="careerEmailError" />
                   <span class="field-error" id="careerEmailError" role="alert"></span>
                 </div>
@@ -231,17 +230,10 @@
               <div class="form-row">
                 <div class="form-field">
                   <label for="careerPhone">Phone <span class="opt-label">(optional)</span></label>
-                  <input type="tel" id="careerPhone" name="phone" placeholder="Your contact number" autocomplete="tel" />
+                  <input type="tel" id="careerPhone" name="phone" placeholder="+91 ..." autocomplete="tel" />
                 </div>
                 <div class="form-field">
-                  <label for="careerCity">Current City</label>
-                  <input type="text" id="careerCity" name="city" placeholder="e.g., Noida, Greater Noida, Delhi" autocomplete="address-level2" />
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-field">
-                  <label for="careerRole">Role / Track of Interest</label>
+                  <label for="careerRole">Role / track</label>
                   <select id="careerRole" name="role">
                     <option value="Embedded Firmware & RTOS Engineer">Embedded Firmware &amp; RTOS Engineer</option>
                     <option value="PCB & Hardware Design Engineer">PCB &amp; Hardware Design Engineer</option>
@@ -252,8 +244,11 @@
                     <option value="General Engineering Application">General Engineering Application</option>
                   </select>
                 </div>
+              </div>
+
+              <div class="form-row">
                 <div class="form-field">
-                  <label for="careerExp">Experience Level</label>
+                  <label for="careerExp">Experience level</label>
                   <select id="careerExp" name="experience">
                     <option value="Student / Fresher">Student / Fresher</option>
                     <option value="0–2 Years">0&ndash;2 Years</option>
@@ -261,50 +256,26 @@
                     <option value="5+ Years">5+ Years</option>
                   </select>
                 </div>
-              </div>
-
-              <div class="form-row">
                 <div class="form-field">
-                  <label for="careerPortfolio">LinkedIn / GitHub / Portfolio <span class="opt-label">(optional)</span></label>
-                  <input type="url" id="careerPortfolio" name="portfolio" placeholder="https://..." />
-                </div>
-                <div class="form-field">
-                  <label for="careerResume">Resume / CV Link <span class="opt-label">(optional)</span></label>
-                  <input type="text" id="careerResume" name="resume" placeholder="Google Drive / PDF link" />
+                  <label for="careerResume">Resume / portfolio link <span class="opt-label">(optional)</span></label>
+                  <input type="url" id="careerResume" name="resume" placeholder="Drive, LinkedIn, or GitHub URL" />
                 </div>
               </div>
 
-              <div class="form-field form-field-grow">
-                <label for="careerNote">Introduction &amp; Relevant Projects <span class="req-mark" aria-hidden="true">*</span></label>
-                <textarea id="careerNote" name="note" rows="4" required aria-describedby="careerNoteError"
-                  placeholder="Share hardware/firmware projects you've built, tools/MCUs you use, and why you want to join..."></textarea>
+              <div class="form-field">
+                <label for="careerNote">Brief introduction <span class="req-mark" aria-hidden="true">*</span></label>
+                <textarea id="careerNote" name="note" rows="3" required aria-describedby="careerNoteError"
+                  placeholder="Tell us briefly about your experience, projects, or MCUs/tools you use..."></textarea>
                 <span class="field-error" id="careerNoteError" role="alert"></span>
               </div>
 
               <div class="form-footer">
-                <span class="form-helper">Used only to review your application. Opens a pre-filled email draft where you can attach your CV PDF.</span>
+                <span class="form-helper">Used only to review your application.</span>
                 <button type="submit" class="btn btn-primary" id="careerSubmitBtn">Submit Application &rarr;</button>
               </div>
 
               <div class="form-status" id="careerStatus" role="status" aria-live="polite"></div>
             </form>
-          </div>
-
-          <div class="contact-info-card career-contact-strip">
-            <div class="contact-block">
-              <span class="contact-key">Work Locations</span>
-              <span class="contact-val">D23, Sector 59, Noida, UP&nbsp;&ndash;&nbsp;201301</span>
-              <span class="contact-sub">Licensed Office: Greater Noida, UP&nbsp;&ndash;&nbsp;201&nbsp;310</span>
-            </div>
-            <div class="contact-block">
-              <span class="contact-key">Direct Emails</span>
-              <a href="mailto:projects@yuvabharattechnologies.com" class="contact-val">projects@yuvabharattechnologies.com</a>
-              <a href="mailto:sales@yuvabharattechnologies.com" class="contact-val">sales@yuvabharattechnologies.com</a>
-            </div>
-            <div class="contact-block">
-              <span class="contact-key">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/yuva-bharat-technologies-76b449433/" target="_blank" rel="noopener noreferrer" class="contact-val" style="color:var(--color-accent);">Yuva Bharat Technologies &rarr;</a>
-            </div>
           </div>
         </div>
       </div>
@@ -329,7 +300,7 @@
   </footer>
 
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7" /></svg></button>
-  <script src="../js/main.js?v=41"></script>
+  <script src="../js/main.js?v=42"></script>
 </body>
 
 </html>

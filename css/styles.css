@@ -566,6 +566,11 @@ button, input, select, textarea {
   justify-content: space-between;
 }
 
+.mobile-link.is-active {
+  color: #F4C430;
+  font-weight: 700;
+}
+
 .mobile-link::after {
   content: '\203A';
   color: var(--color-highlight);

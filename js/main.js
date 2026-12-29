@@ -518,6 +518,18 @@
     link.addEventListener('click', () => setDrawer(false));
   });
 
+  // Mobile Drawer Solutions Accordion
+  document.querySelectorAll('.mobile-acc-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : btn.nextElementSibling;
+      if (!panel) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      panel.classList.toggle('is-open', !expanded);
+    });
+  });
+
   /* -------------------------------------------------------------------------
      Hash-Free Smooth Scrolling for In-Page Anchors
      ------------------------------------------------------------------------- */

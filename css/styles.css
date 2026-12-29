@@ -3796,13 +3796,13 @@ a.contact-val:hover {
 }
 
 @media (max-width: 1180px) {
-  .brand-name { font-size: 16.5px; }
-  .brand-sub { font-size: 8.8px; letter-spacing: 0.08em; }
-  .site-header .brand-logo-wrap { width: 42px; height: 42px; }
-  .desktop-nav { gap: 12px; }
-  .nav-link { font-size: 12.5px; }
-  .nav-wrap { gap: 12px; }
-  .nav-wrap .btn-sm { padding: 0 12px; font-size: 12.5px; }
+  .brand-name { font-size: 15px; }
+  .brand-sub { font-size: 8.2px; letter-spacing: 0.06em; }
+  .site-header .brand-logo-wrap { width: 40px; height: 40px; }
+  .desktop-nav { gap: 10px; }
+  .nav-link { font-size: 12px; }
+  .nav-wrap { gap: 10px; }
+  .nav-wrap .btn-sm { padding: 0 10px; font-size: 12px; }
 }
 
 @media (min-width: 641px) {

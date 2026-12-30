@@ -749,27 +749,46 @@
     }
 
     if (modalHighlights) {
+      modalHighlights.replaceChildren();
       if (data.highlights && data.highlights.length) {
-        modalHighlights.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join('');
+        data.highlights.forEach((h) => {
+          const li = document.createElement('li');
+          li.textContent = h;
+          modalHighlights.appendChild(li);
+        });
         modalHighlights.hidden = false;
       } else {
-        modalHighlights.innerHTML = '';
         modalHighlights.hidden = true;
       }
     }
 
     if (modalTags) {
-      modalTags.innerHTML = (data.tags || []).map((t) => `<span class="chip">${t}</span>`).join('');
+      modalTags.replaceChildren();
+      (data.tags || []).forEach((t) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = t;
+        modalTags.appendChild(chip);
+      });
     }
 
     if (modalMetrics) {
+      modalMetrics.replaceChildren();
       if (data.metrics && data.metrics.length) {
-        modalMetrics.innerHTML = data.metrics
-          .map((m) => `<div class="modal-metric-card"><span class="modal-metric-val">${m.val}</span><span class="modal-metric-label">${m.label}</span></div>`)
-          .join('');
+        data.metrics.forEach((m) => {
+          const card = document.createElement('div');
+          card.className = 'modal-metric-card';
+          const val = document.createElement('span');
+          val.className = 'modal-metric-val';
+          val.textContent = m.val;
+          const label = document.createElement('span');
+          label.className = 'modal-metric-label';
+          label.textContent = m.label;
+          card.append(val, label);
+          modalMetrics.appendChild(card);
+        });
         modalMetrics.hidden = false;
       } else {
-        modalMetrics.innerHTML = '';
         modalMetrics.hidden = true;
       }
     }
@@ -1087,9 +1106,15 @@
         }
         if (formStatus) {
           formStatus.className = 'form-status is-info';
-          formStatus.innerHTML =
-            `Draft ready! Because this site runs on static GitHub Pages, no message is auto-sent. ` +
-            `<a href="${mailtoUrl}" class="link-inline" style="margin-left:4px;">Open pre-filled email to projects@yuvabharattechnologies.com &rarr;</a>`;
+          const draftLink = document.createElement('a');
+          draftLink.href = mailtoUrl;
+          draftLink.className = 'link-inline';
+          draftLink.style.marginLeft = '4px';
+          draftLink.textContent = 'Open pre-filled email to projects@yuvabharattechnologies.com \u2192';
+          formStatus.replaceChildren(
+            document.createTextNode('Draft ready! Because this site runs on static GitHub Pages, no message is auto-sent. '),
+            draftLink
+          );
         }
         window.location.href = mailtoUrl;
       }, 220);
@@ -1203,9 +1228,15 @@
         }
         if (careerStatus) {
           careerStatus.className = 'form-status is-info';
-          careerStatus.innerHTML =
-            `Application draft ready! Because this site runs on static GitHub Pages, no application is auto-sent. ` +
-            `<a href="${mailtoUrl}" class="link-inline" style="margin-left:4px;">Open pre-filled email &amp; attach your CV &rarr;</a>`;
+          const draftLink = document.createElement('a');
+          draftLink.href = mailtoUrl;
+          draftLink.className = 'link-inline';
+          draftLink.style.marginLeft = '4px';
+          draftLink.textContent = 'Open pre-filled email & attach your CV \u2192';
+          careerStatus.replaceChildren(
+            document.createTextNode('Application draft ready! Because this site runs on static GitHub Pages, no application is auto-sent. '),
+            draftLink
+          );
         }
         window.location.href = mailtoUrl;
       }, 220);

@@ -3255,8 +3255,8 @@ a.contact-val:hover {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000 35%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000 35%, transparent 100%);
@@ -4864,11 +4864,56 @@ body {
 }
 
 .section {
-  background: #0D2242;
+  background-color: #0D2242;
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.042) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 .section-alt {
-  background: #102B52;
+  background-color: #102B52;
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.038) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Match .sub-hero technical grid + violet glow on opening sections without a separate .sub-hero */
+.section-hero-grid {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section-hero-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 65% 40%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 65% 40%, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+
+.section-hero-grid::after {
+  content: '';
+  position: absolute;
+  top: -180px;
+  right: -120px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.22) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.section-hero-grid > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section-navy {

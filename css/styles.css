@@ -5868,7 +5868,48 @@ body {
     gap: 24px;
   }
 
+  .contact-left-col,
+  .contact-brand-showcase {
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-left-head .eyebrow {
+    justify-content: center;
+  }
+
+  .contact-left-head .section-lead {
+    margin-inline: auto;
+  }
+
   .contact-brand-logo {
     width: 120px;
+  }
+}
+
+/* Mobile Tight-Screen Polish (<= 640px & <= 400px) */
+@media (max-width: 640px) {
+  .footer-bottom {
+    padding-bottom: 64px;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-logo-wrap img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand-name {
+    font-size: 13px;
+    letter-spacing: 0.01em;
   }
 }

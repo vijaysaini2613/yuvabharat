@@ -5744,3 +5744,30 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Footer Branded LinkedIn & Contact Icons */
+.footer-social .linkedin-brand-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.footer-links .footer-contact-item > a,
+.footer-links .footer-contact-item.footer-address-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-links .footer-contact-item.footer-address-item {
+  color: #93A7B8;
+  font-size: 13px;
+  line-height: 1.45;
+  padding-top: 2px;
+}
+
+.footer-contact-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #B39DFF;
+}

@@ -3553,6 +3553,26 @@ a.contact-val:hover {
   display: block;
 }
 
+.cert-frame-btn.cert-frame-static,
+.gallery-card.gallery-card-static {
+  cursor: default;
+}
+
+.cert-frame-btn.cert-frame-static:hover {
+  border-color: var(--color-border);
+  box-shadow: 0 22px 54px rgba(4, 12, 26, 0.34);
+}
+
+.gallery-card.gallery-card-static:hover {
+  transform: none;
+  border-color: rgba(147, 197, 253, 0.20);
+  background: #15335E;
+}
+
+.gallery-card.gallery-card-static:hover img {
+  transform: none;
+}
+
 .cert-frame-btn:hover {
   border-color: var(--color-accent);
   box-shadow: var(--shadow-sm);

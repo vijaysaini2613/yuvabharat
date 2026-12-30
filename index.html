@@ -136,6 +136,7 @@
     <!-- 1. HERO: Intro Video & Primary Positioning Slide -->
     <section class="hero hero-carousel" id="heroCarousel" aria-label="Featured showcase">
       <div class="hero-stage" id="heroStage">
+        <!-- Slide 0: Inline Brand Intro Video (Autoplays on load -> ends on YUVA BHARAT TECHNOLOGIES) -->
         <article class="hero-slide hero-slide-video is-active" data-slide="0"
           aria-label="Yuva Bharat Technologies intro video">
           <div class="hero-video-banner" id="videoBanner">
@@ -176,7 +177,8 @@
           </div>
         </article>
 
-        <article class="hero-slide" data-slide="1" aria-label="From Embedded Engineering to Production-Ready Products">
+        <!-- Slide 1: Flagship Engineering Hero -->
+        <article class="hero-slide" data-slide="1" aria-label="Engineering Intelligence Into Real-World Products">
           <div class="container hero-grid">
             <div>
               <span class="hero-eyebrow">
@@ -185,15 +187,16 @@
               </span>
               <h1 class="hero-title">From Embedded Engineering to <span class="hl-teal">Production-Ready Products.</span></h1>
               <p class="hero-desc">
-                We design and develop embedded systems, custom electronics, automotive solutions, and industrial IoT products &mdash; from concept and prototyping to validation and deployment.
+                We design and develop embedded systems, custom electronics, automotive solutions and industrial IoT products &mdash; from concept and prototyping to validation and deployment.
               </p>
               <div class="hero-actions">
                 <a href="contact/" class="btn btn-primary">Get Expert Advice</a>
-                <a href="#work" class="btn btn-secondary-light">Explore Our Work</a>
+                <a href="#work" class="btn btn-secondary-light">Explore Our Engineering Work</a>
               </div>
               <div class="hero-signature">
+                <span class="hero-sig-strong">CSIR-CBRI Technology-Transfer Licensee</span>
                 <span class="hero-sig-slogan">&ldquo;Values that drive your success&rdquo;</span>
-                <span>Since Oct 2009 &middot; Noida &amp; Greater Noida, India</span>
+                <span>Since Oct 2009 &middot; Greater Noida &amp; Noida, India</span>
               </div>
             </div>
 
@@ -209,10 +212,137 @@
             </figure>
           </div>
         </article>
+
+        <!-- Slide 2: CSIR-CBRI R&D Partnership Lockup -->
+        <article class="hero-slide" data-slide="2" aria-label="CSIR-CBRI Roorkee R&D Partnership">
+          <div class="container hero-grid">
+            <div>
+              <span class="hero-eyebrow">
+                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                R&amp;D Partnership &nbsp;|&nbsp; Technology Transfer
+              </span>
+              <h2 class="hero-title hero-slide-title">CSIR-CBRI Roorkee Telemetry Hardware, <span class="hl-teal">Zero Downtime.</span></h2>
+              <p class="hero-desc">
+                Authorized licensee for CSIR-CBRI&rsquo;s Real-Time Tilt &amp; Vibration Monitoring System with Wireless Receiver &mdash; LoRa 865&ndash;868 MHz telemetry hardware and RTOS firmware.
+              </p>
+              <div class="hero-actions" style="margin-bottom:0;">
+                <a href="tilt-vibration-system/" class="btn btn-primary">View Technical Datasheet</a>
+                <a href="contact/" class="btn btn-secondary-light">Start a Project</a>
+              </div>
+            </div>
+
+            <div class="hero-partner-lockup">
+              <div class="hero-lockup-entity">
+                <span class="hero-lockup-cbri">
+                  <img src="assets/csir-cbri-logo.png" alt="Official CSIR-CBRI Roorkee logo" />
+                </span>
+                <span class="hero-lockup-caption">CSIR-CBRI, Roorkee</span>
+              </div>
+              <span class="hero-lockup-sep" aria-hidden="true"></span>
+              <div class="hero-lockup-entity">
+                <span class="hero-lockup-ybt">
+                  <img src="assets/logo.png?v=1" alt="Yuva Bharat Technologies round logo" />
+                </span>
+                <span class="hero-lockup-caption hero-lockup-caption-light">Yuva Bharat Technologies</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 3: Medical Case Study -->
+        <article class="hero-slide" data-slide="3" aria-label="30-Day Wearable Biosensor Patch">
+          <div class="container hero-grid">
+            <div>
+              <span class="hero-eyebrow">
+                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                Medical Devices &nbsp;|&nbsp; Case Study
+              </span>
+              <h2 class="hero-title hero-slide-title">30-Day Wearable Biosensor Patch, <span class="hl-teal">CE-Cleared</span> in 7 Months.</h2>
+              <p class="hero-desc">
+                Continuous biosensor monitoring engineered for 8&times; battery life and 99.6% field uptime across Firmware, custom PCB, and Cloud telemetry.
+              </p>
+              <div class="hero-actions" style="margin-bottom:0;">
+                <button type="button" class="btn btn-primary" data-open-case="wearable">Read Case Study</button>
+                <a href="#work" class="btn btn-secondary-light">All Work</a>
+              </div>
+            </div>
+
+            <figure class="hero-media-card" style="margin:0;">
+              <div class="hero-media-frame">
+                <img src="assets/case-wearable-patch.jpg" alt="30-day wearable biosensor patch hardware showcase" />
+              </div>
+              <figcaption class="hero-media-caption">
+                <span class="hero-cap-label">8&times; Battery Life &middot; 99.6% Field Uptime</span>
+                <span class="hero-cap-badge">Medical &middot; 2024</span>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Slide 4: Agriculture Case Study -->
+        <article class="hero-slide" data-slide="4" aria-label="Soil-Sensor Mesh 12,000+ Nodes">
+          <div class="container hero-grid">
+            <div>
+              <span class="hero-eyebrow">
+                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                Agriculture IoT &nbsp;|&nbsp; Case Study
+              </span>
+              <h2 class="hero-title hero-slide-title">Soil-Sensor Mesh Scaled to <span class="hl-amber">12,000+</span> Field Nodes.</h2>
+              <p class="hero-desc">
+                LTE-M + BLE solar-powered bridge nodes deployed across three states &mdash; engineered for 5-year battery life and monsoon durability.
+              </p>
+              <div class="hero-actions" style="margin-bottom:0;">
+                <button type="button" class="btn btn-primary" data-open-case="soil">Explore Deployment</button>
+                <a href="innovation/" class="btn btn-secondary-light">View Industries</a>
+              </div>
+            </div>
+
+            <figure class="hero-media-card" style="margin:0;">
+              <div class="hero-media-frame">
+                <img src="assets/case-soil-mesh.jpg" alt="Soil-sensor mesh solar IoT node deployed in agricultural field" />
+              </div>
+              <figcaption class="hero-media-caption">
+                <span class="hero-cap-label">12k+ Deployed Nodes &middot; 3 States</span>
+                <span class="hero-cap-badge">Agriculture &middot; 2023</span>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Slide 5: Full-Stack Hardware & Prototyping -->
+        <article class="hero-slide" data-slide="5" aria-label="End-to-End Embedded Capabilities">
+          <div class="container hero-grid">
+            <div>
+              <span class="hero-eyebrow">
+                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                Full-Stack Capabilities &nbsp;|&nbsp; Prototyping Lab
+              </span>
+              <h2 class="hero-title hero-slide-title">End-to-End Embedded Across <span class="hl-teal">18 MCU Families.</span></h2>
+              <p class="hero-desc">
+                From FreeRTOS, Zephyr, and secure bootloaders to multi-layer KiCad/Altium PCBs, IP67 field enclosures, and FCC/CE pre-compliance rigs.
+              </p>
+              <div class="hero-actions" style="margin-bottom:0;">
+                <a href="prototyping-lab/" class="btn btn-primary">Explore R&amp;D Lab</a>
+                <a href="services/" class="btn btn-secondary-light">All 9 Services</a>
+              </div>
+            </div>
+
+            <figure class="hero-media-card" style="margin:0;">
+              <div class="hero-media-frame">
+                <img src="assets/real/telemetry-kit.jpg" alt="IP67 Real-Time Tilt and Vibration Monitoring hardware kit with enclosures and surge boxes" />
+              </div>
+              <figcaption class="hero-media-caption">
+                <span class="hero-cap-label">Field-Ready Hardware &middot; IP67 &middot; TRL 8</span>
+                <span class="hero-cap-badge">Built to Ship</span>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
       </div>
 
+      <!-- 6-Tab Smooth Progress Strip -->
       <div class="container hero-tabs-wrap">
-        <div class="hero-tabs" role="tablist" aria-label="Featured slides">
+        <div class="hero-tabs" role="tablist" aria-label="Featured highlights">
           <button type="button" class="hero-tab is-active" data-target="0" role="tab" aria-selected="true">
             <span class="hero-tab-track"><span class="hero-tab-fill" id="videoTabFill"></span></span>
             <span class="hero-tab-kicker">Intro Reel</span>
@@ -222,7 +352,31 @@
           <button type="button" class="hero-tab" data-target="1" role="tab" aria-selected="false">
             <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
             <span class="hero-tab-kicker">Embedded Systems</span>
-            <span class="hero-tab-title">From concept to production-ready products.</span>
+            <span class="hero-tab-title">Engineering intelligence into products.</span>
+          </button>
+
+          <button type="button" class="hero-tab" data-target="2" role="tab" aria-selected="false">
+            <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
+            <span class="hero-tab-kicker">R&amp;D Partnership</span>
+            <span class="hero-tab-title">CSIR-CBRI telemetry, zero downtime.</span>
+          </button>
+
+          <button type="button" class="hero-tab" data-target="3" role="tab" aria-selected="false">
+            <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
+            <span class="hero-tab-kicker">Medical</span>
+            <span class="hero-tab-title">30-day wearable patch, CE in 7 mo.</span>
+          </button>
+
+          <button type="button" class="hero-tab" data-target="4" role="tab" aria-selected="false">
+            <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
+            <span class="hero-tab-kicker">Agriculture</span>
+            <span class="hero-tab-title">Soil-sensor mesh, 12,000+ nodes.</span>
+          </button>
+
+          <button type="button" class="hero-tab" data-target="5" role="tab" aria-selected="false">
+            <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
+            <span class="hero-tab-kicker">Full-Stack</span>
+            <span class="hero-tab-title">Firmware, PCB, RTOS &amp; IP67 rigs.</span>
           </button>
         </div>
       </div>

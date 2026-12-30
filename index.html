@@ -22,7 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=93" />
+  <link rel="stylesheet" href="css/styles.css?v=95" />
 
   <script type="application/ld+json">
   {
@@ -45,9 +45,6 @@
 </head>
 
 <body>
-  <!-- =========================================================
-       SECTION 1: NAVIGATION HEADER
-       ========================================================= -->
   <a href="#top" class="skip-link">Skip to main content</a>
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -136,12 +133,9 @@
   </header>
 
   <main id="top">
-    <!-- =========================================================
-         SECTION 2: INLINE INTRO VIDEO & AUTO-SLIDING HERO CAROUSEL
-         ========================================================= -->
+    <!-- 1. HERO: Intro Video & Primary Positioning Slide -->
     <section class="hero hero-carousel" id="heroCarousel" aria-label="Featured showcase">
       <div class="hero-stage" id="heroStage">
-        <!-- Slide 0: Inline Brand Intro Video (Autoplays on load -> ends on YUVA BHARAT TECHNOLOGIES) -->
         <article class="hero-slide hero-slide-video is-active" data-slide="0"
           aria-label="Yuva Bharat Technologies intro video">
           <div class="hero-video-banner" id="videoBanner">
@@ -182,8 +176,7 @@
           </div>
         </article>
 
-        <!-- Slide 1: Flagship Engineering Hero -->
-        <article class="hero-slide" data-slide="1" aria-label="Engineering Intelligence Into Real-World Products">
+        <article class="hero-slide" data-slide="1" aria-label="From Embedded Engineering to Production-Ready Products">
           <div class="container hero-grid">
             <div>
               <span class="hero-eyebrow">
@@ -192,16 +185,15 @@
               </span>
               <h1 class="hero-title">From Embedded Engineering to <span class="hl-teal">Production-Ready Products.</span></h1>
               <p class="hero-desc">
-                We design and develop embedded systems, custom electronics, automotive solutions and industrial IoT products &mdash; from concept and prototyping to validation and deployment.
+                We design and develop embedded systems, custom electronics, automotive solutions, and industrial IoT products &mdash; from concept and prototyping to validation and deployment.
               </p>
               <div class="hero-actions">
                 <a href="contact/" class="btn btn-primary">Get Expert Advice</a>
-                <a href="#work" class="btn btn-secondary-light">Explore Our Engineering Work</a>
+                <a href="#work" class="btn btn-secondary-light">Explore Our Work</a>
               </div>
               <div class="hero-signature">
-                <span class="hero-sig-strong">CSIR-CBRI Technology-Transfer Licensee</span>
                 <span class="hero-sig-slogan">&ldquo;Values that drive your success&rdquo;</span>
-                <span>Since Oct 2009 &middot; Greater Noida &amp; Noida, India</span>
+                <span>Since Oct 2009 &middot; Noida &amp; Greater Noida, India</span>
               </div>
             </div>
 
@@ -217,137 +209,10 @@
             </figure>
           </div>
         </article>
-
-        <!-- Slide 2: CSIR-CBRI R&D Partnership Lockup -->
-        <article class="hero-slide" data-slide="2" aria-label="CSIR-CBRI Roorkee R&D Partnership">
-          <div class="container hero-grid">
-            <div>
-              <span class="hero-eyebrow">
-                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-                R&amp;D Partnership &nbsp;|&nbsp; Technology Transfer
-              </span>
-              <h2 class="hero-title hero-slide-title">CSIR-CBRI Roorkee Telemetry Hardware, <span class="hl-teal">Zero Downtime.</span></h2>
-              <p class="hero-desc">
-                Authorized licensee for CSIR-CBRI&rsquo;s Real-Time Tilt &amp; Vibration Monitoring System with Wireless Receiver &mdash; LoRa 865&ndash;868 MHz telemetry hardware and RTOS firmware.
-              </p>
-              <div class="hero-actions" style="margin-bottom:0;">
-                <a href="tilt-vibration-system/" class="btn btn-primary">View Technical Datasheet</a>
-                <a href="contact/" class="btn btn-secondary-light">Start a Project</a>
-              </div>
-            </div>
-
-            <div class="hero-partner-lockup">
-              <div class="hero-lockup-entity">
-                <span class="hero-lockup-cbri">
-                  <img src="assets/csir-cbri-logo.png" alt="Official CSIR-CBRI Roorkee logo" />
-                </span>
-                <span class="hero-lockup-caption">CSIR-CBRI, Roorkee</span>
-              </div>
-              <span class="hero-lockup-sep" aria-hidden="true"></span>
-              <div class="hero-lockup-entity">
-                <span class="hero-lockup-ybt">
-                  <img src="assets/logo.png?v=1" alt="Yuva Bharat Technologies round logo" />
-                </span>
-                <span class="hero-lockup-caption hero-lockup-caption-light">Yuva Bharat Technologies</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slide 3: Medical Case Study -->
-        <article class="hero-slide" data-slide="3" aria-label="30-Day Wearable Biosensor Patch">
-          <div class="container hero-grid">
-            <div>
-              <span class="hero-eyebrow">
-                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-                Medical Devices &nbsp;|&nbsp; Case Study
-              </span>
-              <h2 class="hero-title hero-slide-title">30-Day Wearable Biosensor Patch, <span class="hl-teal">CE-Cleared</span> in 7 Months.</h2>
-              <p class="hero-desc">
-                Continuous biosensor monitoring engineered for 8&times; battery life and 99.6% field uptime across Firmware, custom PCB, and Cloud telemetry.
-              </p>
-              <div class="hero-actions" style="margin-bottom:0;">
-                <button type="button" class="btn btn-primary" data-open-case="wearable">Read Case Study</button>
-                <a href="#work" class="btn btn-secondary-light">All Work</a>
-              </div>
-            </div>
-
-            <figure class="hero-media-card" style="margin:0;">
-              <div class="hero-media-frame">
-                <img src="assets/case-wearable-patch.jpg" alt="30-day wearable biosensor patch hardware showcase" />
-              </div>
-              <figcaption class="hero-media-caption">
-                <span class="hero-cap-label">8&times; Battery Life &middot; 99.6% Field Uptime</span>
-                <span class="hero-cap-badge">Medical &middot; 2024</span>
-              </figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <!-- Slide 4: Agriculture Case Study -->
-        <article class="hero-slide" data-slide="4" aria-label="Soil-Sensor Mesh 12,000+ Nodes">
-          <div class="container hero-grid">
-            <div>
-              <span class="hero-eyebrow">
-                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-                Agriculture IoT &nbsp;|&nbsp; Case Study
-              </span>
-              <h2 class="hero-title hero-slide-title">Soil-Sensor Mesh Scaled to <span class="hl-amber">12,000+</span> Field Nodes.</h2>
-              <p class="hero-desc">
-                LTE-M + BLE solar-powered bridge nodes deployed across three states &mdash; engineered for 5-year battery life and monsoon durability.
-              </p>
-              <div class="hero-actions" style="margin-bottom:0;">
-                <button type="button" class="btn btn-primary" data-open-case="soil">Explore Deployment</button>
-                <a href="#industries" class="btn btn-secondary-light">View Industries</a>
-              </div>
-            </div>
-
-            <figure class="hero-media-card" style="margin:0;">
-              <div class="hero-media-frame">
-                <img src="assets/case-soil-mesh.jpg" alt="Soil-sensor mesh solar IoT node deployed in agricultural field" />
-              </div>
-              <figcaption class="hero-media-caption">
-                <span class="hero-cap-label">12k+ Deployed Nodes &middot; 3 States</span>
-                <span class="hero-cap-badge">Agriculture &middot; 2023</span>
-              </figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <!-- Slide 5: Full-Stack Hardware & Prototyping -->
-        <article class="hero-slide" data-slide="5" aria-label="End-to-End Embedded Capabilities">
-          <div class="container hero-grid">
-            <div>
-              <span class="hero-eyebrow">
-                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-                Full-Stack Capabilities &nbsp;|&nbsp; Prototyping Lab
-              </span>
-              <h2 class="hero-title hero-slide-title">End-to-End Embedded Across <span class="hl-teal">18 MCU Families.</span></h2>
-              <p class="hero-desc">
-                From FreeRTOS, Zephyr, and secure bootloaders to multi-layer KiCad/Altium PCBs, IP67 field enclosures, and FCC/CE pre-compliance rigs.
-              </p>
-              <div class="hero-actions" style="margin-bottom:0;">
-                <a href="prototyping-lab/" class="btn btn-primary">Explore R&amp;D Lab</a>
-                <a href="#services" class="btn btn-secondary-light">All 9 Services</a>
-              </div>
-            </div>
-
-            <figure class="hero-media-card" style="margin:0;">
-              <div class="hero-media-frame">
-                <img src="assets/real/telemetry-kit.jpg" alt="IP67 Real-Time Tilt and Vibration Monitoring hardware kit with enclosures and surge boxes" />
-              </div>
-              <figcaption class="hero-media-caption">
-                <span class="hero-cap-label">Field-Ready Hardware &middot; IP67 &middot; TRL 8</span>
-                <span class="hero-cap-badge">Built to Ship</span>
-              </figcaption>
-            </figure>
-          </div>
-        </article>
       </div>
 
-      <!-- 6-Tab Smooth Progress Strip -->
       <div class="container hero-tabs-wrap">
-        <div class="hero-tabs" role="tablist" aria-label="Featured highlights">
+        <div class="hero-tabs" role="tablist" aria-label="Featured slides">
           <button type="button" class="hero-tab is-active" data-target="0" role="tab" aria-selected="true">
             <span class="hero-tab-track"><span class="hero-tab-fill" id="videoTabFill"></span></span>
             <span class="hero-tab-kicker">Intro Reel</span>
@@ -357,39 +222,13 @@
           <button type="button" class="hero-tab" data-target="1" role="tab" aria-selected="false">
             <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
             <span class="hero-tab-kicker">Embedded Systems</span>
-            <span class="hero-tab-title">Engineering intelligence into products.</span>
-          </button>
-
-          <button type="button" class="hero-tab" data-target="2" role="tab" aria-selected="false">
-            <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
-            <span class="hero-tab-kicker">R&amp;D Partnership</span>
-            <span class="hero-tab-title">CSIR-CBRI telemetry, zero downtime.</span>
-          </button>
-
-          <button type="button" class="hero-tab" data-target="3" role="tab" aria-selected="false">
-            <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
-            <span class="hero-tab-kicker">Medical</span>
-            <span class="hero-tab-title">30-day wearable patch, CE in 7 mo.</span>
-          </button>
-
-          <button type="button" class="hero-tab" data-target="4" role="tab" aria-selected="false">
-            <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
-            <span class="hero-tab-kicker">Agriculture</span>
-            <span class="hero-tab-title">Soil-sensor mesh, 12,000+ nodes.</span>
-          </button>
-
-          <button type="button" class="hero-tab" data-target="5" role="tab" aria-selected="false">
-            <span class="hero-tab-track"><span class="hero-tab-fill"></span></span>
-            <span class="hero-tab-kicker">Full-Stack</span>
-            <span class="hero-tab-title">Firmware, PCB, RTOS &amp; IP67 rigs.</span>
+            <span class="hero-tab-title">From concept to production-ready products.</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 3: TRUST & ENGINEERING METRICS
-         ========================================================= -->
+    <!-- 2. KEY METRICS STRIP -->
     <section class="metrics-strip" aria-label="Company engineering metrics">
       <div class="container metrics-grid">
         <div class="metric-cell">
@@ -415,426 +254,83 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 4: FEATURED ENGINEERING PROJECT (CSIR-CBRI)
-         ========================================================= -->
-    <section id="featured" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Featured Engineering Project</span>
-          <h2 class="section-title">Real-Time <span class="hl-teal">Structural Health</span> &amp; Wireless Telemetry.</h2>
-          <p class="section-lead">
-            Authorized technology transfer from CSIR&ndash;Central Building Research Institute (CBRI), Roorkee,
-            engineered for harsh field environments without continuous internet dependency.
-          </p>
-        </div>
-
-        <div class="featured-grid reveal">
-          <div class="featured-media">
-            <img src="assets/real/telemetry-kit.jpg"
-              alt="IP67 Real-Time Tilt and Vibration Monitoring hardware kit with field enclosures and surge protectors" />
-            <span class="featured-badge">CSIR-CBRI Licensed &middot; TRL 8</span>
-          </div>
-
-          <div class="featured-body">
-            <div class="featured-partner-row">
-              <span class="partner-mini-logo">
-                <img src="assets/csir-cbri-logo.png" alt="Official CSIR-CBRI Roorkee logo" />
-              </span>
-              <span class="partner-mini-text">Technology Transferred From<br />CSIR-CBRI, Roorkee (2026&ndash;2031)</span>
-            </div>
-
-            <h3 class="featured-title">Real-Time Tilt &amp; Vibration Monitoring System with Wireless Receiver</h3>
-            <p class="featured-desc">
-              Field-qualified wireless sensor transmitters paired with a 4-channel LoRa receiver and Python Flask REST
-              API dashboard for continuous tri-axial inclination and vibration monitoring across civil and industrial
-              infrastructure.
-            </p>
-
-            <div class="spec-highlights">
-              <div class="spec-hl-item">
-                <span class="spec-hl-key">Wireless Link</span>
-                <span class="spec-hl-val">LoRa 865&ndash;868 MHz (2&ndash;5 km)</span>
-              </div>
-              <div class="spec-hl-item">
-                <span class="spec-hl-key">Receiver Capacity</span>
-                <span class="spec-hl-val">4 Channels &middot; Up to 8 Sensors</span>
-              </div>
-              <div class="spec-hl-item">
-                <span class="spec-hl-key">Tilt Resolution</span>
-                <span class="spec-hl-val">0.0057&deg; Tri-Axial</span>
-              </div>
-              <div class="spec-hl-item">
-                <span class="spec-hl-key">Field Protection</span>
-                <span class="spec-hl-val">IP67 Enclosure &middot; TRL 8</span>
-              </div>
-            </div>
-
-            <div class="featured-actions">
-              <a href="tilt-vibration-system/" class="btn btn-primary">View Technical Datasheet</a>
-              <a href="contact/" class="btn btn-secondary">Project Enquiry</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 5: SERVICES & CAPABILITIES (3 Categories · 9 Services)
-         ========================================================= -->
+    <!-- 3. CORE ENGINEERING CAPABILITIES (3 Concise Categories) -->
     <section id="services" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Services &amp; Capabilities</span>
-          <h2 class="section-title">End-to-End Engineering. <span class="hl-teal">One Team.</span></h2>
-          <p class="section-lead">
-            From MCU selection and firmware architecture to PCB development, connectivity, testing and field deployment.
-          </p>
-        </div>
-
-        <!-- Category A: Firmware & Embedded Software -->
-        <div class="service-category-block reveal">
-          <div class="service-cat-head">
-            <span class="service-cat-tag">Category A</span>
-            <h3 class="service-cat-title">Firmware &amp; Embedded Software</h3>
-          </div>
-          <div class="services-grid">
-            <article class="service-card">
-              <span class="service-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" /><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5" /></svg>
-              </span>
-              <h4 class="service-title">Firmware Development</h4>
-              <p class="service-desc">Bare-metal, FreeRTOS, Zephyr, ThreadX. Drivers, HAL, bootloaders, and OTA pipelines.</p>
-              <div class="chip-list"><span class="chip">C / C++</span><span class="chip">RTOS</span><span class="chip">OTA</span></div>
-              <button type="button" class="link-inline" data-service-id="01">View Details <span aria-hidden="true">&rarr;</span></button>
-            </article>
-
-            <article class="service-card">
-              <span class="service-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-              </span>
-              <h4 class="service-title">Real-Time Systems (RTOS)</h4>
-              <p class="service-desc">Hard real-time, safety-critical, deterministic schedulers engineered in the microseconds.</p>
-              <div class="chip-list"><span class="chip">FreeRTOS</span><span class="chip">Zephyr</span><span class="chip">ThreadX</span></div>
-              <button type="button" class="link-inline" data-service-id="04">View Details <span aria-hidden="true">&rarr;</span></button>
-            </article>
-
-            <article class="service-card">
-              <span class="service-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5.5-3.4 9.7-8 11-4.6-1.3-8-5.5-8-11V6l8-4z" /><path d="M9 12l2 2 4-4" /></svg>
-              </span>
-              <h4 class="service-title">Bootloaders &amp; BSP</h4>
-              <p class="service-desc">Secure boot, A/B slots, fault-tolerant OTA, and board support packages for Linux &amp; RTOS.</p>
-              <div class="chip-list"><span class="chip">Secure Boot</span><span class="chip">A/B</span><span class="chip">BSP</span></div>
-              <button type="button" class="link-inline" data-service-id="05">View Details <span aria-hidden="true">&rarr;</span></button>
-            </article>
-
-            <article class="service-card">
-              <span class="service-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10" /><path d="M18 16l2 2-2 2" /></svg>
-              </span>
-              <h4 class="service-title">Driver Development</h4>
-              <p class="service-desc">Peripheral, sensor, and display drivers across Linux, RTOS, and bare-metal targets.</p>
-              <div class="chip-list"><span class="chip">Linux</span><span class="chip">I2C / SPI</span><span class="chip">MIPI</span></div>
-              <button type="button" class="link-inline" data-service-id="06">View Details <span aria-hidden="true">&rarr;</span></button>
-            </article>
-          </div>
-        </div>
-
-        <!-- Category B: Hardware & Product Engineering -->
-        <div class="service-category-block reveal">
-          <div class="service-cat-head">
-            <span class="service-cat-tag">Category B</span>
-            <h3 class="service-cat-title">Hardware &amp; Product Engineering</h3>
-          </div>
-          <div class="services-grid services-grid-3">
-            <article class="service-card">
-              <span class="service-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" /><path d="M7 8h4v4H7zM14 14h3v3h-3zM11 10h6M9 12v5h5" /></svg>
-              </span>
-              <h4 class="service-title">PCB &amp; Hardware Design</h4>
-              <p class="service-desc">Schematic capture, multi-layer layout, BOM optimization, DFM, and bring-up support.</p>
-              <div class="chip-list"><span class="chip">KiCad</span><span class="chip">Altium</span><span class="chip">DFM</span></div>
-              <button type="button" class="link-inline" data-service-id="02">View Details <span aria-hidden="true">&rarr;</span></button>
-            </article>
-
-            <article class="service-card">
-              <span class="service-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5M2 12l10 5 10-5" /></svg>
-              </span>
-              <h4 class="service-title">Product Design</h4>
-              <p class="service-desc">Industrial design, enclosures, mechanical integration, and material/finish selection.</p>
-              <div class="chip-list"><span class="chip">CAD</span><span class="chip">DFM</span><span class="chip">Enclosures</span></div>
-              <button type="button" class="link-inline" data-service-id="07">View Details <span aria-hidden="true">&rarr;</span></button>
-            </article>
-
-            <article class="service-card">
-              <span class="service-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
-              </span>
-              <h4 class="service-title">Prototyping</h4>
-              <p class="service-desc">Fast-turn proofs-of-concept, dev kits, and field-ready demos — sketch to solder in weeks.</p>
-              <div class="chip-list"><span class="chip">PoC</span><span class="chip">Fast-Turn</span><span class="chip">Demos</span></div>
-              <button type="button" class="link-inline" data-service-id="08">View Details <span aria-hidden="true">&rarr;</span></button>
-            </article>
-          </div>
-        </div>
-
-        <!-- Category C: Connectivity & Validation -->
-        <div class="service-category-block reveal">
-          <div class="service-cat-head">
-            <span class="service-cat-tag">Category C</span>
-            <h3 class="service-cat-title">Connectivity &amp; Validation</h3>
-          </div>
-          <div class="services-grid services-grid-2">
-            <article class="service-card">
-              <span class="service-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2" /><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14" /></svg>
-              </span>
-              <h4 class="service-title">IoT &amp; Connected Devices</h4>
-              <p class="service-desc">BLE 5, Wi-Fi, LTE-M/NB-IoT, LoRa. MQTT/CoAP telemetry, cloud dashboards, and fleet management.</p>
-              <div class="chip-list"><span class="chip">BLE</span><span class="chip">LTE-M</span><span class="chip">LoRa</span><span class="chip">MQTT</span></div>
-              <button type="button" class="link-inline" data-service-id="03">View Details <span aria-hidden="true">&rarr;</span></button>
-            </article>
-
-            <article class="service-card">
-              <span class="service-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
-              </span>
-              <h4 class="service-title">Testing &amp; Validation</h4>
-              <p class="service-desc">HIL rigs, automated regression, pre-compliance for FCC/CE, and long-term reliability testing.</p>
-              <div class="chip-list"><span class="chip">HIL</span><span class="chip">Pre-Compliance</span><span class="chip">Reliability</span></div>
-              <button type="button" class="link-inline" data-service-id="09">View Details <span aria-hidden="true">&rarr;</span></button>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 7: INDUSTRIES (6 Real-Image Cards)
-         ========================================================= -->
-    <section id="industries" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Industries</span>
-          <h2 class="section-title">Engineering Across <span class="hl-teal">Critical Industries.</span></h2>
-          <p class="section-lead">
-            Built for regulated and harsh environments where &ldquo;it works on the bench&rdquo; is only the starting point.
-          </p>
-        </div>
-
-        <div class="industries-grid reveal">
-          <article class="industry-card">
-            <div class="industry-media">
-              <img src="assets/case-wearable-patch.jpg" alt="Medical wearable biosensor hardware" decoding="async" />
-              <span class="industry-count">6 products</span>
-            </div>
-            <div class="industry-body">
-              <h3 class="industry-title">Medical Devices</h3>
-              <p class="industry-desc">Wearables, diagnostics, therapy devices. IEC 62304-aware firmware.</p>
-            </div>
-          </article>
-
-          <article class="industry-card">
-            <div class="industry-media">
-              <img src="assets/case-soil-mesh.jpg" alt="Solar-powered agricultural soil sensor IoT node" decoding="async" />
-              <span class="industry-count">4 products</span>
-            </div>
-            <div class="industry-body">
-              <h3 class="industry-title">Agriculture</h3>
-              <p class="industry-desc">Soil sensors, tractor telemetry, irrigation controllers. Solar + LTE at scale.</p>
-            </div>
-          </article>
-
-          <article class="industry-card">
-            <div class="industry-media">
-              <img src="assets/real/surge-box.jpg" alt="IP67 industrial surge protection enclosure BOX-SP02" decoding="async" />
-              <span class="industry-count">9 products</span>
-            </div>
-            <div class="industry-body">
-              <h3 class="industry-title">Industrial</h3>
-              <p class="industry-desc">Factory telemetry, predictive maintenance, edge gateways, SCADA integration.</p>
-            </div>
-          </article>
-
-          <article class="industry-card">
-            <div class="industry-media">
-              <img src="assets/lab/motor-display-proto.jpg" alt="Embedded consumer electronics display prototype" decoding="async" />
-              <span class="industry-count">11 products</span>
-            </div>
-            <div class="industry-body">
-              <h3 class="industry-title">Consumer Electronics</h3>
-              <p class="industry-desc">Smart-home, audio, fitness. From demo unit to 100k-unit production runs.</p>
-            </div>
-          </article>
-
-          <article class="industry-card">
-            <div class="industry-media">
-              <img src="assets/case-energy-meter.jpg" alt="High-current industrial energy meter hardware" decoding="async" />
-              <span class="industry-count">5 products</span>
-            </div>
-            <div class="industry-body">
-              <h3 class="industry-title">Energy &amp; Utilities</h3>
-              <p class="industry-desc">Smart meters, solar inverters, grid monitoring. Safety-cert-ready code.</p>
-            </div>
-          </article>
-
-          <article class="industry-card">
-            <div class="industry-media">
-              <img src="assets/lab/automation-wiring-bench.jpg" alt="Robotics and automation wiring test bench" decoding="async" />
-              <span class="industry-count">5 products</span>
-            </div>
-            <div class="industry-body">
-              <h3 class="industry-title">Robotics</h3>
-              <p class="industry-desc">Motor control, sensor fusion, real-time comms. From AGVs to surgical arms.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 8: AUTOMOTIVE & EV ENGINEERING (Deep Navy Dark Section)
-         ========================================================= -->
-    <section id="automotive" class="section section-navy">
-      <div class="container">
-        <div class="ev-top-grid reveal">
-          <div>
-            <span class="eyebrow eyebrow-dark">Automotive &amp; EV Engineering</span>
-            <h2 class="section-title section-title-light">Built for the Next Generation of <span class="hl-teal">Electric Mobility.</span></h2>
-            <p class="section-lead section-lead-light" style="margin-bottom:24px;">
-              Engineering embedded platforms, control systems, and electronics for electric scooters, three-wheelers,
-              four-wheelers, and automotive body applications.
+        <div class="section-header-split reveal">
+          <div class="section-header">
+            <span class="eyebrow">Capabilities</span>
+            <h2 class="section-title">End-to-End Engineering. <span class="hl-teal">One Team.</span></h2>
+            <p class="section-lead">
+              From microcontroller selection and firmware architecture to custom PCBs, connectivity, and field validation.
             </p>
-            <a href="automotive-ev/" class="btn btn-primary">Explore Automotive &amp; EV Page</a>
           </div>
-
-          <div class="ev-visual-frame">
-            <img src="assets/real/esp32-relay-pcb.jpg"
-              alt="Custom automotive and industrial embedded control PCB by Yuva Bharat Technologies" decoding="async" />
-          </div>
+          <a href="services/" class="btn btn-secondary btn-sm">All Capabilities &rarr;</a>
         </div>
 
-        <div class="ev-grid reveal">
-          <article class="ev-card">
-            <h3 class="ev-card-title">EV Sensorless Motor Control</h3>
-            <ul class="ev-list">
-              <li>BLDC and BDC drives</li>
-              <li>Vector control algorithms</li>
-              <li>Speed and torque tuning</li>
-              <li>E-scooters, 3W &amp; 4W platforms</li>
-            </ul>
+        <div class="home-cap-grid reveal">
+          <article class="home-cap-card">
+            <span class="service-cat-tag">Category A</span>
+            <h3 class="home-cap-title">Firmware &amp; Embedded Software</h3>
+            <p class="home-cap-desc">Bare-metal C/C++, RTOS platforms, secure bootloaders, BSPs, and peripheral drivers across 8-, 16-, and 32-bit MCUs.</p>
+            <div class="chip-list"><span class="chip">C / C++</span><span class="chip">RTOS</span><span class="chip">BSP</span><span class="chip">Drivers</span></div>
+            <a href="solutions/embedded-hardware/" class="link-inline">Explore Embedded &rarr;</a>
           </article>
 
-          <article class="ev-card">
-            <h3 class="ev-card-title">Actuators &amp; Body Control</h3>
-            <ul class="ev-list">
-              <li>Power window controllers</li>
-              <li>Coolant valve &amp; PWM fuel pump ECUs</li>
-              <li>ORVM fold and adjustment</li>
-              <li>Sunroof safety controllers</li>
-            </ul>
+          <article class="home-cap-card">
+            <span class="service-cat-tag">Category B</span>
+            <h3 class="home-cap-title">Hardware &amp; Product Engineering</h3>
+            <p class="home-cap-desc">Multi-layer PCB layout, analog/power electronics, enclosure integration, and rapid functional prototyping built for production.</p>
+            <div class="chip-list"><span class="chip">PCB Design</span><span class="chip">Power</span><span class="chip">Prototyping</span></div>
+            <a href="prototyping-lab/" class="link-inline">Visit R&amp;D Lab &rarr;</a>
           </article>
 
-          <article class="ev-card">
-            <h3 class="ev-card-title">Cockpit, HMI &amp; Telematics</h3>
-            <ul class="ev-list">
-              <li>Digital instrument clusters</li>
-              <li>CAN diagnostics</li>
-              <li>Embedded Linux / Android infotainment</li>
-              <li>GPS and cloud telematics</li>
-            </ul>
-          </article>
-
-          <article class="ev-card">
-            <h3 class="ev-card-title">Display &amp; Power Electronics</h3>
-            <ul class="ev-list">
-              <li>LED drivers</li>
-              <li>LCD drivers</li>
-              <li>DC-DC converters</li>
-              <li>Power management modules</li>
-            </ul>
+          <article class="home-cap-card">
+            <span class="service-cat-tag">Category C</span>
+            <h3 class="home-cap-title">Connectivity &amp; Validation</h3>
+            <p class="home-cap-desc">LoRa, BLE, Wi-Fi, GSM/GPRS, MQTT cloud pipelines, REST APIs, and lab-to-field reliability verification.</p>
+            <div class="chip-list"><span class="chip">LoRa</span><span class="chip">MQTT</span><span class="chip">IP67</span><span class="chip">Testing</span></div>
+            <a href="solutions/industrial-iot/" class="link-inline">Explore Industrial IoT &rarr;</a>
           </article>
         </div>
-
-        <div class="ecosystem-bar reveal">
-          <div class="eco-col">
-            <span class="eco-label">Automotive Protocols</span>
-            <div class="chip-list">
-              <span class="chip chip-dark">CAN</span>
-              <span class="chip chip-dark">CAN FD</span>
-              <span class="chip chip-dark">LIN</span>
-              <span class="chip chip-dark">UDS</span>
-            </div>
-          </div>
-          <div class="eco-col">
-            <span class="eco-label">Wireless Technologies</span>
-            <div class="chip-list">
-              <span class="chip chip-dark">LoRa</span>
-              <span class="chip chip-dark">Wi-Fi</span>
-              <span class="chip chip-dark">Bluetooth</span>
-              <span class="chip chip-dark">GSM/GPRS</span>
-              <span class="chip chip-dark">GPS</span>
-            </div>
-          </div>
-          <div class="eco-col">
-            <span class="eco-label">Microcontroller Platforms</span>
-            <div class="chip-list">
-              <span class="chip chip-dark">STM32</span>
-              <span class="chip chip-dark">NXP</span>
-              <span class="chip chip-dark">Renesas</span>
-              <span class="chip chip-dark">ESP32</span>
-              <span class="chip chip-dark">Microchip</span>
-            </div>
-          </div>
-        </div>
-        <p class="eco-note">Platform names reflect documented engineering experience and do not imply vendor partnerships.</p>
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 9: SELECTED WORK / PRODUCT PORTFOLIO
-         ========================================================= -->
+    <!-- 4. SELECTED WORK (4 Flagship Builds) -->
     <section id="work" class="section section-alt">
       <div class="container">
         <div class="section-header-split reveal">
           <div class="section-header">
-            <span class="eyebrow">Solutions</span>
-            <h2 class="section-title">Products We've Engineered. <span class="hl-teal">Systems We've Delivered.</span></h2>
+            <span class="eyebrow">Selected Work</span>
+            <h2 class="section-title">Products We&rsquo;ve Engineered. <span class="hl-teal">Systems We&rsquo;ve Delivered.</span></h2>
             <p class="section-lead">
-              A selection across medical, agriculture, infrastructure, industrial electronics, and highway safety.
+              Four flagship builds across wireless telemetry, medical wearables, agriculture IoT, and industrial PCB control.
             </p>
           </div>
-          <a href="prototyping-lab/" class="btn btn-secondary btn-sm">Explore R&amp;D Lab</a>
+          <a href="work/" class="btn btn-secondary btn-sm">View All Projects &rarr;</a>
         </div>
 
-        <div class="portfolio-grid reveal">
-          <!-- Wide Featured Card -->
-          <article class="project-card project-card-wide">
+        <div class="home-work-grid reveal">
+          <article class="project-card">
             <div class="project-media">
-              <img src="assets/real/telemetry-kit.jpg"
-                alt="Real-Time Tilt and Vibration Monitoring hardware kit" decoding="async" />
-              <span class="project-badge">CSIR-CBRI &middot; TRL 8</span>
+              <img src="assets/real/telemetry-kit.jpg" alt="Real-Time Tilt and Vibration Monitoring hardware kit" decoding="async" loading="lazy" />
+              <span class="project-badge">Telemetry &middot; TRL 8</span>
             </div>
             <div class="project-body">
               <h3 class="project-title">Tilt &amp; Vibration Monitoring System</h3>
-              <p class="project-desc">Authorized CSIR-CBRI Roorkee licensed system combining wireless tri-axial tilt and vibration transmitters, a 4-channel LoRa receiver, IP67 field enclosures, and REST API dashboard.</p>
+              <p class="project-desc">Wireless tri-axial tilt and vibration transmitters, a 4-channel LoRa receiver, IP67 field enclosures, and local REST API server.</p>
               <div class="project-metrics">
                 <div class="pm-item"><span class="pm-val">2&ndash;5 km</span><span class="pm-label">LoRa Range</span></div>
                 <div class="pm-item"><span class="pm-val hl-amber">0.0057&deg;</span><span class="pm-label">Tilt Res.</span></div>
                 <div class="pm-item"><span class="pm-val">IP67</span><span class="pm-label">Protection</span></div>
               </div>
-              <div class="project-actions">
-                <a href="tilt-vibration-system/" class="link-inline">Full Datasheet &rarr;</a>
-                <button type="button" class="link-inline" data-open-case="tilt">System Summary &rarr;</button>
-              </div>
+              <a href="tilt-vibration-system/" class="link-inline">View Datasheet &rarr;</a>
             </div>
           </article>
 
           <article class="project-card">
             <div class="project-media">
-              <img src="assets/case-wearable-patch.jpg" alt="30-day wearable biosensor patch" decoding="async" />
+              <img src="assets/case-wearable-patch.jpg" alt="30-day wearable biosensor patch" decoding="async" loading="lazy" />
               <span class="project-badge">Medical &middot; 2024</span>
             </div>
             <div class="project-body">
@@ -851,7 +347,7 @@
 
           <article class="project-card">
             <div class="project-media">
-              <img src="assets/case-soil-mesh.jpg" alt="Soil-sensor mesh solar IoT node" decoding="async" />
+              <img src="assets/case-soil-mesh.jpg" alt="Soil-sensor mesh solar IoT node" decoding="async" loading="lazy" />
               <span class="project-badge">Agriculture &middot; 2023</span>
             </div>
             <div class="project-body">
@@ -868,7 +364,7 @@
 
           <article class="project-card">
             <div class="project-media">
-              <img src="assets/real/esp32-relay-pcb.jpg" alt="Custom ESP32 multi-relay control PCB" decoding="async" />
+              <img src="assets/real/esp32-relay-pcb.jpg" alt="Custom ESP32 multi-relay control PCB" decoding="async" loading="lazy" />
               <span class="project-badge">Industrial &middot; PCB</span>
             </div>
             <div class="project-body">
@@ -882,176 +378,49 @@
               <button type="button" class="link-inline" data-open-case="relay">Inspect Relay PCB &rarr;</button>
             </div>
           </article>
-
-          <article class="project-card">
-            <div class="project-media project-media-contain">
-              <img src="assets/lab/smart-traffic-cones.jpg" alt="Smart Traffic Cone Master and Slave nodes" decoding="async" />
-              <span class="project-badge">Highway Safety IoT</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Smart Traffic Cone System</h3>
-              <p class="project-desc">LoRa wireless Master/Slave cone network for the Varanasi State Highway Project and CSIR-CBRI Foundation Day.</p>
-              <div class="project-metrics">
-                <div class="pm-item"><span class="pm-val">1 km</span><span class="pm-label">Range</span></div>
-                <div class="pm-item"><span class="pm-val">Solar</span><span class="pm-label">Power</span></div>
-                <div class="pm-item"><span class="pm-val">LoRa</span><span class="pm-label">Wireless</span></div>
-              </div>
-              <button type="button" class="link-inline" data-open-case="cone">Inspect Highway Pilot &rarr;</button>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media">
-              <img src="assets/case-water-level.jpg" alt="Sub-zero stainless-steel water-level sensor" decoding="async" />
-              <span class="project-badge">CSIR-CBRI &middot; Hydro</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Water-Level Measurement System</h3>
-              <p class="project-desc">Density-based water-level sensing engineered for sub-zero cold-region environments down to &minus;40&deg;C.</p>
-              <div class="project-metrics">
-                <div class="pm-item"><span class="pm-val hl-amber">&minus;40&deg;C</span><span class="pm-label">Spec</span></div>
-                <div class="pm-item"><span class="pm-val">Density</span><span class="pm-label">Sensing</span></div>
-                <div class="pm-item"><span class="pm-val">CBRI</span><span class="pm-label">Roorkee</span></div>
-              </div>
-              <button type="button" class="link-inline" data-open-case="waterlevel">Inspect Cold-Region Spec &rarr;</button>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media">
-              <img src="assets/case-energy-meter.jpg" alt="High-current 200A industrial energy meter" decoding="async" />
-              <span class="project-badge">CSIR-CBRI &middot; Energy</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">High Current Energy Meter</h3>
-              <p class="project-desc">Electrical measurement and signal-conditioning hardware rated up to 200 Amps for industrial workloads.</p>
-              <div class="project-metrics">
-                <div class="pm-item"><span class="pm-val hl-amber">200 A</span><span class="pm-label">Rating</span></div>
-                <div class="pm-item"><span class="pm-val">AC/DC</span><span class="pm-label">Cond.</span></div>
-                <div class="pm-item"><span class="pm-val">CBRI</span><span class="pm-label">Roorkee</span></div>
-              </div>
-              <button type="button" class="link-inline" data-open-case="energymeter">Inspect 200 A Meter &rarr;</button>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media">
-              <img src="assets/case-ptz-camera.jpg" alt="PTZ dome surveillance camera in hospital corridor" decoding="async" />
-              <span class="project-badge">Healthcare Surveillance</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">PTZ Camera Surveillance</h3>
-              <p class="project-desc">Pan-Tilt-Zoom surveillance engineering work for Delhi MCD Hospital, associated with Matrix and VVDN.</p>
-              <div class="project-metrics">
-                <div class="pm-item"><span class="pm-val">PTZ</span><span class="pm-label">System</span></div>
-                <div class="pm-item"><span class="pm-val">MCD</span><span class="pm-label">Hospital</span></div>
-                <div class="pm-item"><span class="pm-val">2</span><span class="pm-label">Assoc. Entities</span></div>
-              </div>
-              <button type="button" class="link-inline" data-open-case="ptz">Inspect Hospital System &rarr;</button>
-            </div>
-          </article>
-        </div>
-
-        <!-- Dedicated Indigenous R&D Initiatives Row (Balanced 2-Column Showcase) -->
-        <div class="portfolio-grid portfolio-grid-2 reveal" style="margin-top:22px;">
-          <article class="project-card">
-            <div class="project-media">
-              <img src="assets/case-water-controller.jpg" alt="Wireless overhead water-level controller mounted beside stainless-steel pipe and rooftop tank" decoding="async" />
-              <span class="project-badge">Water Conservation &middot; IoT</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Wireless Overhead Water-Level Controller</h3>
-              <p class="project-desc">Smart wireless overhead tank controllers for residential and industrial applications &mdash; engineered to reduce water wastage by more than 30% through intelligent automation.</p>
-              <div class="project-metrics">
-                <div class="pm-item"><span class="pm-val hl-amber">&gt;30%</span><span class="pm-label">Wastage Goal</span></div>
-                <div class="pm-item"><span class="pm-val">Wireless</span><span class="pm-label">Automation</span></div>
-                <div class="pm-item"><span class="pm-val">Home + Ind.</span><span class="pm-label">Deployment</span></div>
-              </div>
-              <button type="button" class="link-inline" data-open-case="watercontroller">Inspect Water Controller &rarr;</button>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media">
-              <img src="assets/case-agri-drone.jpg" alt="Made-in-India AI-powered agricultural drone spraying crops over green Indian farmland" decoding="async" />
-              <span class="project-badge">Make in India &middot; AI Drone</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">AI-Driven Agricultural Drone</h3>
-              <p class="project-desc">Indigenous AI-powered multipurpose drones enabling precision agriculture, smart fertilizer spraying, efficient water distribution, and intelligent crop monitoring.</p>
-              <div class="project-metrics">
-                <div class="pm-item"><span class="pm-val">AI</span><span class="pm-label">Precision Ops</span></div>
-                <div class="pm-item"><span class="pm-val">Dual</span><span class="pm-label">Fert. + Water</span></div>
-                <div class="pm-item"><span class="pm-val">India</span><span class="pm-label">Indigenous</span></div>
-              </div>
-              <button type="button" class="link-inline" data-open-case="agridrone">Inspect Agri-Drone R&amp;D &rarr;</button>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 10: HARDWARE GALLERY
-         ========================================================= -->
-    <section id="gallery" class="section">
+    <!-- 5. AUTOMOTIVE & EV TEASER -->
+    <section id="automotive" class="section section-navy">
       <div class="container">
-        <div class="section-header-split reveal">
-          <div class="section-header">
-            <span class="eyebrow">Hardware Gallery</span>
-            <h2 class="section-title">Real Hardware. <span class="hl-teal">Real Engineering.</span></h2>
-            <p class="section-lead">
-              Production enclosures, probes, surge units, cabling, and verification artifacts built for harsh field deployments.
+        <div class="home-ev-teaser reveal">
+          <div>
+            <span class="eyebrow eyebrow-dark">Automotive &amp; EV Engineering</span>
+            <h2 class="section-title section-title-light">Built for the Next Generation of <span class="hl-teal">Electric Mobility.</span></h2>
+            <p class="section-lead section-lead-light" style="margin-bottom: 20px;">
+              Sensorless BLDC/BDC motor drives, body actuators, instrument clusters, telematics, LED/LCD drivers, and automotive power electronics across 2W, 3W, and 4W platforms.
             </p>
+            <div class="hero-actions" style="margin-bottom: 0;">
+              <a href="automotive-ev/" class="btn btn-primary">Technology Solutions &rarr;</a>
+              <a href="automotive-ev/success-stories/" class="btn btn-secondary-light">Success Stories</a>
+            </div>
           </div>
-          <a href="gallery/" class="btn btn-secondary btn-sm">Full 23-Photo Gallery</a>
-        </div>
 
-        <div class="gallery-grid reveal">
-          <button type="button" class="gallery-card" data-open-photo="surge">
-            <div class="gallery-media"><img src="assets/real/surge-box.jpg" alt="IP67 Surge Protection Box BOX-SP02" decoding="async" /></div>
-            <div class="gallery-meta"><span class="gallery-cat">Protection</span><span class="gallery-title">IP67 Surge Protection Box</span></div>
-          </button>
-
-          <button type="button" class="gallery-card" data-open-photo="probe">
-            <div class="gallery-media"><img src="assets/real/submersible-probe.jpg" alt="Stainless-steel submersible sensor probe" decoding="async" /></div>
-            <div class="gallery-meta"><span class="gallery-cat">Sensing</span><span class="gallery-title">Submersible Sensor Probe</span></div>
-          </button>
-
-          <button type="button" class="gallery-card" data-open-photo="rs485">
-            <div class="gallery-media"><img src="assets/real/rs485-module.jpg" alt="RS485 Modbus interface module" decoding="async" /></div>
-            <div class="gallery-meta"><span class="gallery-cat">Interface</span><span class="gallery-title">RS485 Interface Module</span></div>
-          </button>
-
-          <button type="button" class="gallery-card" data-open-photo="report">
-            <div class="gallery-media"><img src="assets/real/sensor-test-report.jpg" alt="Factory test report and shielded cabling" decoding="async" /></div>
-            <div class="gallery-meta"><span class="gallery-cat">Validation</span><span class="gallery-title">Factory Test Report &amp; Cabling</span></div>
-          </button>
-
-          <button type="button" class="gallery-card" data-open-photo="enclosure">
-            <div class="gallery-media"><img src="assets/real/ip67-enclosure.jpg" alt="Weatherproof IP67 field enclosure" decoding="async" /></div>
-            <div class="gallery-meta"><span class="gallery-cat">Enclosure</span><span class="gallery-title">IP67 Field Enclosure</span></div>
-          </button>
-
-          <button type="button" class="gallery-card" data-open-photo="kit">
-            <div class="gallery-media"><img src="assets/real/sensor-cable-kit.jpg" alt="Sensor and shielded cable kit" decoding="async" /></div>
-            <div class="gallery-meta"><span class="gallery-cat">Turnkey Kit</span><span class="gallery-title">Sensor &amp; Cable Kit</span></div>
-          </button>
+          <div class="home-ev-chips" aria-label="Documented automotive protocols and platforms">
+            <span class="chip chip-dark">CAN / CAN FD</span>
+            <span class="chip chip-dark">LIN</span>
+            <span class="chip chip-dark">UDS</span>
+            <span class="chip chip-dark">BLDC / BDC</span>
+            <span class="chip chip-dark">STM32</span>
+            <span class="chip chip-dark">NXP</span>
+            <span class="chip chip-dark">Renesas</span>
+            <span class="chip chip-dark">ESP32</span>
+            <span class="chip chip-dark">Microchip</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 6: ENGINEERING PROCESS
-         ========================================================= -->
+    <!-- 6. ENGINEERING PROCESS -->
     <section id="process" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">Engineering Process</span>
           <h2 class="section-title">From First Concept to <span class="hl-teal">Final Deployment.</span></h2>
           <p class="section-lead">
-            Four disciplined phases under fixed-scope or time-&amp;-materials engagements — speak directly to an engineer
-            within one business day.
+            Four disciplined phases under fixed-scope or time-&amp;-materials engagements &mdash; speak directly to an engineer within one business day.
           </p>
         </div>
 
@@ -1099,202 +468,42 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 11: TECHNOLOGY ASSOCIATIONS
-         ========================================================= -->
-    <section id="associations" class="section">
+    <!-- 7. COMPACT COMPANY & TECHNOLOGY PARTNER STRIP -->
+    <section id="about" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Technology Transfer &amp; Institutional Associations</span>
-          <h2 class="section-title">Research Partnerships. <span class="hl-teal">Real-World Impact.</span></h2>
-        </div>
-
-        <div class="assoc-banner reveal">
-          <div class="assoc-entity">
-            <div class="assoc-logo-box"><img src="assets/logo.png?v=1" alt="Yuva Bharat Technologies logo" /></div>
-            <span class="assoc-entity-name">YUVA BHARAT TECHNOLOGIES</span>
-          </div>
-
-          <div class="assoc-bridge">
-            <span class="assoc-bridge-label">Technology Transferred From</span>
-          </div>
-
-          <div class="assoc-entity">
-            <div class="assoc-logo-box"><img src="assets/csir-cbri-logo.png" alt="Official CSIR-CBRI Roorkee logo" /></div>
-            <span class="assoc-entity-name">CSIR-Central Building Research Institute, Roorkee</span>
-            <span class="assoc-entity-sub">Real-Time Tilt &amp; Vibration Monitoring Technology</span>
-          </div>
-        </div>
-
-        <div class="assoc-content-grid reveal">
-          <div class="assoc-card">
-            <h3 class="assoc-card-title">Technology Association with CSIR-CBRI, Roorkee</h3>
-            <p class="assoc-copy">
-              <strong>YUVA BHARAT TECHNOLOGIES</strong> is proud to be associated with CSIR-Central Building Research
-              Institute (CBRI), Roorkee, through technology transfer initiatives.
+        <div class="home-company-grid reveal">
+          <div>
+            <span class="eyebrow">Company</span>
+            <h2 class="section-title">Engineering Innovation Through <span class="hl-teal">Research &amp; Development.</span></h2>
+            <p class="section-lead" style="margin-bottom: 18px;">
+              An indigenous, Made-in-India R&amp;D centre building reliable hardware and software systems across AI, automotive, medical technology, IoT, and industrial electronics.
             </p>
-            <p class="assoc-copy">
-              As part of this association, YUVA BHARAT TECHNOLOGIES has acquired technology relating to Real-Time Tilt
-              and Vibration Monitoring Systems with Wireless Receivers.
-            </p>
-            <p class="assoc-copy">
-              This technology strengthens our capabilities in structural health monitoring, wireless sensing, embedded
-              electronics, IoT-based monitoring, and intelligent data acquisition systems.
-            </p>
-            <div class="objective-box">
-              <span class="objective-label">Our Objective</span>
-              <p>To transform advanced research technologies into practical, reliable, and industry-ready products.</p>
-            </div>
-            <div class="featured-actions">
-              <a href="technology-associations/" class="btn btn-primary btn-sm">Full Association Details</a>
-              <button type="button" class="btn btn-secondary btn-sm" data-open-photo="certificate">Inspect Certificate</button>
+            <div class="hero-actions" style="margin-bottom: 0;">
+              <a href="about/" class="btn btn-secondary btn-sm">About the Company &rarr;</a>
+              <a href="contact/" class="btn btn-primary btn-sm">Get Expert Advice</a>
             </div>
           </div>
 
-          <div class="assoc-card">
-            <h3 class="assoc-card-title">Technology Highlights</h3>
-            <ul class="assoc-highlights">
-              <li>Wireless tilt and vibration monitoring</li>
-              <li>LoRa-based long-range communication</li>
-              <li>Real-time sensor data acquisition</li>
-              <li>Structural health monitoring applications</li>
-              <li>IoT-enabled monitoring dashboard</li>
-              <li>Remote monitoring and data logging</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 12: TESTIMONIALS
-         ========================================================= -->
-    <section id="testimonials" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Testimonials</span>
-          <h2 class="section-title">Trusted Engineering. Proven Delivery.</h2>
-        </div>
-
-        <div class="testimonial-grid reveal">
-          <figure class="testimonial-card">
-            <blockquote class="testimonial-quote">
-              &ldquo;They designed and delivered our core telemetry hardware and RTOS firmware within record time. The
-              systems have been running in the field with zero downtime.&rdquo;
-            </blockquote>
-            <div>
-              <figcaption class="testimonial-author" style="margin-bottom:20px;">
-                <span class="testimonial-avatar"><img src="assets/csir-cbri-logo.png" alt="CSIR-CBRI logo" /></span>
-                <div>
-                  <div class="author-name">CBRI Roorkee</div>
-                  <div class="author-role">R&amp;D Center Head Office</div>
-                </div>
-              </figcaption>
-              <div class="testimonial-meta">
-                <div><span class="tm-label">Association</span><span class="tm-val">CSIR-CBRI Licensee</span></div>
-                <div><span class="tm-label">Project</span><span class="tm-val">Tilt &amp; Vibration Telemetry</span></div>
-                <div><span class="tm-label">Validity</span><span class="tm-val">May 2026 &ndash; May 2031</span></div>
+          <div class="home-partner-card">
+            <span class="eyebrow" style="margin-bottom: 0;">Technology Partners</span>
+            <div class="home-partner-logos">
+              <div class="home-partner-tile">
+                <img src="assets/logo.png?v=1" alt="Yuva Bharat Technologies logo" loading="lazy" />
+              </div>
+              <div class="home-partner-tile">
+                <img src="assets/csir-cbri-logo.png" alt="CSIR-Central Building Research Institute, Roorkee logo" loading="lazy" />
               </div>
             </div>
-          </figure>
-
-          <button type="button" class="photo-card-btn" data-open-photo="handover"
-            aria-label="Inspect CSIR-CBRI Roorkee recognition handover photograph">
-            <img src="assets/real/cbri-handover.jpg" alt="Recognition and handover at CSIR-CBRI Roorkee" decoding="async" />
-            <span class="photo-caption">CSIR-CBRI Roorkee &middot; Recognition &amp; Handover</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 13: CERTIFICATIONS & RECOGNITION
-         ========================================================= -->
-    <section id="recognition" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Certifications &amp; Recognition</span>
-          <h2 class="section-title">Recognition Backed by Real Work.</h2>
-          <p class="section-lead">
-            Official technology transfer documentation and press coverage from institutional demonstrations.
-          </p>
-        </div>
-
-        <div class="recognition-grid reveal">
-          <article class="rec-card">
-            <button type="button" class="rec-media" data-open-photo="certificate" aria-label="Open CSIR-CBRI Certificate">
-              <img src="assets/real/cbri-certificate.jpg?v=2" alt="Official CSIR-CBRI Certificate of Technology Transferred" decoding="async" />
-            </button>
-            <div class="rec-body">
-              <span class="rec-date">CSIR-CBRI &middot; May 2026</span>
-              <h3 class="rec-title">Certificate of Technology Transferred</h3>
-              <p class="rec-desc">Authorized non-exclusive licensee for Real-Time Tilt and Vibration Monitoring System with Wireless Receiver (2026&ndash;2031).</p>
-              <button type="button" class="link-inline" data-open-photo="certificate">View Original &rarr;</button>
+            <div class="home-partner-foot">
+              <span class="home-partner-note">CSIR-Central Building Research Institute, Roorkee</span>
+              <a href="technology-associations/" class="link-inline">View Association &rarr;</a>
             </div>
-          </article>
-
-          <article class="rec-card">
-            <button type="button" class="rec-media" data-open-photo="hindustan" aria-label="Open Hindustan press clipping">
-              <img src="assets/real/press-hindustan.jpg" alt="Hindustan newspaper article featuring Smart Traffic Cone" decoding="async" />
-            </button>
-            <div class="rec-body">
-              <span class="rec-date">Press &middot; Hindustan</span>
-              <h3 class="rec-title">Smart Traffic Cone Feature</h3>
-              <p class="rec-desc">Coverage of the solar-powered Master/Slave Smart Traffic Cone network showcased at CSIR-CBRI Foundation Day.</p>
-              <button type="button" class="link-inline" data-open-photo="hindustan">View Clipping &rarr;</button>
-            </div>
-          </article>
-
-          <article class="rec-card">
-            <button type="button" class="rec-media" data-open-photo="press" aria-label="Open CSIR-CBRI event coverage">
-              <img src="assets/real/press-cbri.jpg" alt="CSIR-CBRI Roorkee event and technology showcase coverage" decoding="async" />
-            </button>
-            <div class="rec-body">
-              <span class="rec-date">Media &middot; CSIR-CBRI</span>
-              <h3 class="rec-title">Event &amp; Showcase Coverage</h3>
-              <p class="rec-desc">Institutional media coverage documenting technology demonstration and collaborative research transfer.</p>
-              <button type="button" class="link-inline" data-open-photo="press">View Clipping &rarr;</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 14: ABOUT THE COMPANY
-         ========================================================= -->
-    <section id="about" class="section section-alt">
-      <div class="container">
-        <div class="about-grid reveal">
-          <div>
-            <span class="eyebrow">About the Company</span>
-            <h2 class="section-title">Engineering Innovation Through Research &amp; Development.</h2>
-            <p class="section-lead">
-              An indigenous, Made-in-India Research &amp; Development centre committed to advancing next-generation technology through innovation, engineering, and applied research. We specialize in developing intelligent hardware and software solutions across <span class="hl-teal">AI</span>, <span class="hl-teal">automotive</span>, medical technology, IoT, and consumer &amp; industrial electronics, with a strong focus on microcontroller-based systems and security products. Our mission is to transform innovative ideas into reliable, scalable, and industry-ready technologies that address real-world challenges and contribute to India&rsquo;s technological advancement.
-            </p>
           </div>
-
-          <button type="button" class="photo-card-btn" data-open-photo="team"
-            aria-label="Inspect Yuva Bharat Technologies leadership recognition photo">
-            <img src="assets/real/cbri-team-award.jpg"
-              alt="Yuva Bharat Technologies leadership receiving recognition at CSIR-CBRI Roorkee" decoding="async" />
-            <span class="photo-caption">Yuva Bharat Technologies &middot; CSIR-CBRI Roorkee Recognition</span>
-          </button>
-        </div>
-
-        <div class="vision-bar reveal" style="margin-bottom:0;">
-          <span class="objective-label">Corporate Vision</span>
-          <p>&ldquo;To become a globally recognized innovation-driven R&amp;D organization delivering world-class automotive, EV, industrial, and embedded technology solutions.&rdquo;</p>
-          <span class="vision-slogan">&ldquo;Values that drive your success&rdquo;</span>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- =========================================================
-       SECTION 16: FOOTER (Deep Navy Corporate Footer)
-       ========================================================= -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
@@ -1323,25 +532,24 @@
         <div>
           <h4 class="footer-heading">Navigation</h4>
           <ul class="footer-links">
-            <li><a href="#services">Services</a></li>
+            <li><a href="services/">Services</a></li>
             <li><a href="automotive-ev/">Automotive &amp; EV</a></li>
             <li><a href="work/">Solutions</a></li>
             <li><a href="innovation/">Innovation &amp; Vision</a></li>
-            <li><a href="technology-associations/">Associations</a></li>
-            <li><a href="gallery/">Hardware Gallery</a></li>
+            <li><a href="technology-associations/">Technology Partners</a></li>
             <li><a href="about/">Company</a></li>
             <li><a href="careers/">Careers</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-heading">Engineering &amp; Pages</h4>
+          <h4 class="footer-heading">Engineering &amp; Blog</h4>
           <ul class="footer-links">
             <li><a href="tilt-vibration-system/">Tilt &amp; Vibration Datasheet</a></li>
             <li><a href="prototyping-lab/">R&amp;D &amp; Prototyping Lab</a></li>
-            <li><a href="#process">Engineering Process</a></li>
-            <li><a href="#industries">Industries</a></li>
-            <li><a href="#recognition">Certifications &amp; Recognition</a></li>
+            <li><a href="blog/">Blogs</a></li>
+            <li><a href="gallery/">Gallery</a></li>
+            <li><a href="news-stories/">News &amp; Stories</a></li>
           </ul>
         </div>
 
@@ -1359,7 +567,7 @@
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
         <span>&copy; 2026 Yuva Bharat Technologies. All rights reserved.</span>
-        <span>Authorized Licensee &middot; CSIR-CBRI, Roorkee &middot; Noida &amp; Greater Noida, India</span>
+        <span>D23, Sector 59, Noida, UP &ndash; 201301, India</span>
       </div>
     </div>
   </footer>

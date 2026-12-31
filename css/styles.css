@@ -5251,6 +5251,8 @@ body {
   background: rgba(179, 157, 255, 0.14);
   border-color: rgba(179, 157, 255, 0.30);
   color: #C4B5FD;
+  align-self: flex-start;
+  width: fit-content;
 }
 
 .rail-dot {

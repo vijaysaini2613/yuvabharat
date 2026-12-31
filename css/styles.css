@@ -5484,10 +5484,10 @@ body {
 }
 
 .blog-article-body {
-  padding: clamp(20px, 2.2vw, 26px) clamp(22px, 2.4vw, 28px);
+  padding: clamp(20px, 2.2vw, 28px) clamp(22px, 2.4vw, 30px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   gap: 16px;
   height: 100%;
 }
@@ -5524,7 +5524,7 @@ body {
 
 .blog-article-copy {
   display: grid;
-  gap: 7px;
+  gap: 14px;
 }
 
 .blog-article-copy p {

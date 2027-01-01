@@ -372,6 +372,15 @@
       desc: 'Yuva Bharat Technologies team members presenting the company banner — Innovation for New India.',
       tags: ['Yuva Bharat Technologies', 'Team', 'Made in India']
     },
+    iimtVisit: {
+      kicker: 'Academic Collaboration · 5 Dec 2026',
+      title: 'IIMT University Industrial Visit to Sundak Solar Solutions',
+      img: 'assets/real/iimt-industrial-visit-sundak.jpg',
+      alt: 'IIMT University Meerut Electrical and Electronics Engineering students and faculty during industrial visit to Sundak Solar Solutions Pvt. Ltd. on 5 December 2026',
+      contain: true,
+      desc: 'Students and faculty from the Department of Electrical and Electronics Engineering, School of Engineering and Technology, IIMT University, Meerut during an industrial visit to Sundak Solar Solutions Pvt. Ltd. on 5th December 2026.',
+      tags: ['IIMT University', 'Industrial Visit', 'Solar Energy', 'Dec 2026']
+    },
     certificate: {
       kicker: 'Official Certificate',
       title: 'CSIR-CBRI Certificate of Technology Transferred',

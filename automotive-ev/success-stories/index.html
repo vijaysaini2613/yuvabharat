@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/styles.css?v=118" />
+  <link rel="stylesheet" href="../../css/styles.css?v=119" />
 </head>
 
 <body>
@@ -41,12 +41,17 @@
                   <li class="dropdown-item"><a href="../../automotive-ev/success-stories/" class="dropdown-link is-active">Success Stories</a></li>
                 </ul>
               </li>
-              <li class="dropdown-item"><a href="../../tilt-vibration-system/" class="dropdown-link">Structural &amp; Wireless Telemetry</a></li>
-              <li class="dropdown-item"><a href="../../solutions/industrial-iot/" class="dropdown-link">Industrial IoT &amp; Automation</a></li>
-              <li class="dropdown-item"><a href="../../solutions/agriculture-ai-drones/" class="dropdown-link">Agriculture &amp; AI Drones</a></li>
-              <li class="dropdown-item"><a href="../../solutions/medical-healthcare/" class="dropdown-link">Medical &amp; Healthcare Systems</a></li>
-              <li class="dropdown-item"><a href="../../solutions/smart-water/" class="dropdown-link">Smart Water Management</a></li>
-              <li class="dropdown-item"><a href="../../solutions/energy-power/" class="dropdown-link">Energy &amp; Power Monitoring</a></li>
+              <li class="dropdown-item dropdown-item-has-sub">
+                <span class="dropdown-link dropdown-subtrigger" tabindex="0" aria-haspopup="true">Industrial IoT &amp; Automation</span>
+                <ul class="dropdown-submenu" aria-label="Industrial IoT &amp; Automation solutions">
+                  <li class="dropdown-item"><a href="../../solutions/industrial-iot/" class="dropdown-link">Safety &amp; Security</a></li>
+                  <li class="dropdown-item"><a href="../../tilt-vibration-system/" class="dropdown-link">Structural &amp; Wireless Telemetry</a></li>
+                  <li class="dropdown-item"><a href="../../solutions/agriculture-ai-drones/" class="dropdown-link">Agriculture &amp; AI Drones</a></li>
+                  <li class="dropdown-item"><a href="../../solutions/medical-healthcare/" class="dropdown-link">Medical &amp; Healthcare Systems</a></li>
+                  <li class="dropdown-item"><a href="../../solutions/smart-water/" class="dropdown-link">Smart Water Management</a></li>
+                  <li class="dropdown-item"><a href="../../solutions/energy-power/" class="dropdown-link">Energy &amp; Power Monitoring</a></li>
+                </ul>
+              </li>
               <li class="dropdown-item"><a href="../../solutions/embedded-hardware/" class="dropdown-link">Embedded Firmware &amp; PCB</a></li>
             </ul>
           </div>
@@ -83,12 +88,17 @@
             <a href="../../automotive-ev/" class="mobile-sublink">Technology Solutions</a>
             <a href="../../automotive-ev/success-stories/" class="mobile-sublink is-active">Success Stories</a>
           </div>
-          <a href="../../tilt-vibration-system/" class="mobile-sublink">Structural &amp; Wireless Telemetry</a>
-          <a href="../../solutions/industrial-iot/" class="mobile-sublink">Industrial IoT &amp; Automation</a>
-          <a href="../../solutions/agriculture-ai-drones/" class="mobile-sublink">Agriculture &amp; AI Drones</a>
-          <a href="../../solutions/medical-healthcare/" class="mobile-sublink">Medical &amp; Healthcare Systems</a>
-          <a href="../../solutions/smart-water/" class="mobile-sublink">Smart Water Management</a>
-          <a href="../../solutions/energy-power/" class="mobile-sublink">Energy &amp; Power Monitoring</a>
+          <button type="button" class="mobile-acc-toggle mobile-sub-acc-toggle" aria-expanded="false" aria-controls="mobileIndustrialPanel">
+            <span>Industrial IoT &amp; Automation</span><span class="mobile-acc-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="mobile-sub-acc-panel" id="mobileIndustrialPanel">
+            <a href="../../solutions/industrial-iot/" class="mobile-sublink">Safety &amp; Security</a>
+            <a href="../../tilt-vibration-system/" class="mobile-sublink">Structural &amp; Wireless Telemetry</a>
+            <a href="../../solutions/agriculture-ai-drones/" class="mobile-sublink">Agriculture &amp; AI Drones</a>
+            <a href="../../solutions/medical-healthcare/" class="mobile-sublink">Medical &amp; Healthcare Systems</a>
+            <a href="../../solutions/smart-water/" class="mobile-sublink">Smart Water Management</a>
+            <a href="../../solutions/energy-power/" class="mobile-sublink">Energy &amp; Power Monitoring</a>
+          </div>
           <a href="../../solutions/embedded-hardware/" class="mobile-sublink">Embedded Firmware &amp; PCB</a>
         </div>
         <a href="../../innovation/" class="mobile-link">Innovation &amp; Vision</a>

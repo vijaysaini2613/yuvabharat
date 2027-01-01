@@ -677,7 +677,7 @@ button, input, select, textarea {
   position: absolute;
   top: -1px;
   left: 100%;
-  min-width: 230px;
+  min-width: 268px;
   background: #FFFFFF;
   border: 1px solid #DFE6EB;
   border-top: 2px solid #E8AF14;

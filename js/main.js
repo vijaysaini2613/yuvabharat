@@ -120,14 +120,14 @@
     },
     relay: {
       kicker: 'Industrial · Custom PCB',
-      title: 'ESP32 Multi-Relay Control Board',
+      title: 'Multi-Relay Control Board',
       img: 'assets/real/esp32-relay-pcb.jpg',
-      alt: 'Custom green ESP32 multi-relay control PCB',
+      alt: 'Custom green multi-relay control PCB',
       contain: true,
-      desc: 'In-house custom PCB integrating an ESP32 wireless microcontroller, three isolated relay channels, screw-terminal field I/O, and onboard AC/DC power conversion.',
-      tags: ['ESP32', 'Custom PCB', '3× Relays', 'AC/DC PSU'],
+      desc: 'In-house custom PCB integrating a wireless microcontroller, three isolated relay channels, screw-terminal field I/O, and onboard AC/DC power conversion.',
+      tags: ['Wireless MCU', 'Custom PCB', '3× Relays', 'AC/DC PSU'],
       metrics: [
-        { val: 'ESP32', label: 'Wireless MCU' },
+        { val: 'MCU', label: 'Wireless' },
         { val: '3×', label: 'Relays' },
         { val: 'AC/DC', label: 'Onboard PSU' }
       ]
@@ -320,12 +320,12 @@
     },
     pcbBench: {
       kicker: 'Prototyping · Custom PCB',
-      title: 'ESP32 Control PCB Bench Bring-Up',
+      title: 'Wireless Control PCB Bench Bring-Up',
       img: 'assets/real/esp32-pcb-bench.jpg',
-      alt: 'Custom ESP32 PCB during workbench inspection and bring-up',
+      alt: 'Custom wireless control PCB during workbench inspection and bring-up',
       contain: true,
-      desc: 'In-house ESP32 multi-relay PCB undergoing hardware inspection, continuity checks, and firmware bring-up on the engineering workbench.',
-      tags: ['ESP32', 'PCB Bring-Up', 'Bench Test']
+      desc: 'In-house multi-relay PCB undergoing hardware inspection, continuity checks, and firmware bring-up on the engineering workbench.',
+      tags: ['Wireless MCU', 'PCB Bring-Up', 'Bench Test']
     },
     probeKit: {
       kicker: 'Field Hardware',
@@ -450,12 +450,12 @@
     },
     ivSchematic: {
       kicker: 'Medical R&D · Circuit Design',
-      title: 'ESP32 / LM358 Signal-Conditioning Schematic',
+      title: 'LM358 Signal-Conditioning Schematic',
       img: 'assets/lab/iv-controller-schematic.jpg',
-      alt: 'Proteus 8 schematic capture showing LM358 op-amp signal conditioning powered by 3.3V ESP32 supply',
+      alt: 'Proteus 8 schematic capture showing LM358 op-amp signal conditioning powered by 3.3V microcontroller supply',
       contain: true,
-      desc: 'Proteus 8 schematic capture illustrating the LM358 op-amp signal-conditioning stage with 1 µF coupling capacitor, resistive bias network, and 3.3 V supply from the ESP32 controller.',
-      tags: ['Proteus 8', 'ESP32', 'LM358', 'Signal Conditioning']
+      desc: 'Proteus 8 schematic capture illustrating the LM358 op-amp signal-conditioning stage with 1 µF coupling capacitor, resistive bias network, and 3.3 V microcontroller supply.',
+      tags: ['Proteus 8', 'Microcontroller', 'LM358', 'Signal Conditioning']
     },
     certificate: {
       kicker: 'Official Certificate',

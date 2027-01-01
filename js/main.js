@@ -421,6 +421,22 @@
       desc: 'Live outdoor technology showcase at CSIR-CBRI featuring smart wireless traffic cones, telemetry hardware, real-time monitoring dashboard, and snow avalanche monitoring posters.',
       tags: ['CSIR-CBRI', 'Exhibition', 'Smart Traffic Cones', 'Live Demo']
     },
+    cbriLibraryBoard: {
+      kicker: 'CSIR-CBRI Roorkee · Library Display',
+      title: 'Knowledge Resource Centre — Library Notice Board',
+      img: 'assets/real/cbri-library-noticeboard.jpg',
+      alt: 'CSIR-CBRI Roorkee Knowledge Resource Centre Library board featuring research publications and press clippings',
+      desc: 'Official CSIR-CBRI Roorkee Knowledge Resource Centre (Library) display board featuring CBRI research publications alongside featured press coverage including the Smart Traffic Cone showcase.',
+      tags: ['CSIR-CBRI', 'Library', 'Research Publications', 'Press']
+    },
+    cbriPressBoard: {
+      kicker: 'Press Coverage · CSIR-CBRI Library',
+      title: 'Smart Traffic Cone & CSIR-CBRI Press Clippings',
+      img: 'assets/real/cbri-library-press-clippings.jpg',
+      alt: 'Close-up of newspaper clippings displayed at CSIR-CBRI Roorkee Library highlighting Smart Traffic Cone road safety innovation',
+      desc: 'Close-up of newspaper clippings displayed at the CSIR-CBRI Roorkee Library board highlighting Smart Traffic Cone road safety innovation and institutional milestones.',
+      tags: ['Press Coverage', 'Smart Traffic Cone', 'CSIR-CBRI']
+    },
     ivGear: {
       kicker: 'Medical R&D · Actuator Prototype',
       title: 'Smart IV Gear-Cam Flow-Control Mechanism',

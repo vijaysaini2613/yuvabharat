@@ -437,6 +437,15 @@
       desc: 'Close-up of newspaper clippings displayed at the CSIR-CBRI Roorkee Library board highlighting Smart Traffic Cone road safety innovation and institutional milestones.',
       tags: ['Press Coverage', 'Smart Traffic Cone', 'CSIR-CBRI']
     },
+    cbriGlacialEws: {
+      kicker: 'Press Coverage · Amar Ujala · 4 Sep 2026',
+      title: 'CSIR-CBRI Glacial Lake Early Warning System',
+      img: 'assets/real/press-cbri-glacial-ews-2026.jpg',
+      alt: 'Amar Ujala newspaper report on Uttarakhand government approval for CSIR-CBRI Early Warning System deployment at Vasundhara and glacial lakes, September 2026',
+      contain: true,
+      desc: 'Amar Ujala (Dehradun, 4 September 2026) report covering approval granted to CSIR-CBRI to deploy Early Warning Systems at sensitive glacial lakes in Uttarakhand, beginning with Vasundhara Lake.',
+      tags: ['Amar Ujala', 'CSIR-CBRI', 'Early Warning System', 'Sep 2026']
+    },
     ivGear: {
       kicker: 'Medical R&D · Actuator Prototype',
       title: 'Smart IV Gear-Cam Flow-Control Mechanism',

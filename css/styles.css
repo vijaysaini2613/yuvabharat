@@ -1312,40 +1312,48 @@ button, input, select, textarea {
 }
 
 .hero-tab {
-  background: none;
-  border: none;
-  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 12px;
   text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   color: #93A7B8;
-  transition: color var(--ease);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.hero-tab:hover,
+.hero-tab:hover {
+  background: rgba(124, 58, 237, 0.14);
+  border-color: rgba(179, 157, 255, 0.36);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.hero-tab:hover .hero-tab-kicker {
+  color: #C7B6FF;
+  opacity: 1;
+}
+
 .hero-tab.is-active {
+  background: rgba(124, 58, 237, 0.20);
+  border-color: rgba(232, 175, 20, 0.44);
   color: #FFFFFF;
 }
 
+.hero-tab:focus-visible {
+  outline: 2px solid var(--color-electric-teal);
+  outline-offset: 2px;
+}
+
 .hero-tab-track {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 3px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-  margin-bottom: 2px;
+  display: none;
 }
 
 .hero-tab-fill {
-  display: block;
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--color-accent-light), var(--color-highlight));
-  border-radius: 2px;
+  display: none;
 }
 
 .hero-tab-kicker {
@@ -4576,8 +4584,9 @@ a.contact-val:hover {
     padding-bottom: 12px;
   }
   .hero-tabs {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
   }
   .hero-slide-controls {
     gap: 4px;
@@ -4591,13 +4600,26 @@ a.contact-val:hover {
   .hero-ctrl-btn .hero-ctrl-label {
     display: none;
   }
+  .hero-tab {
+    padding: 0;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    border: none;
+    transform: none;
+  }
+  .hero-tab:hover {
+    background: rgba(179, 157, 255, 0.65);
+    border-color: transparent;
+    transform: none;
+  }
+  .hero-tab.is-active {
+    background: #E8AF14;
+    border-color: transparent;
+  }
   .hero-tab-kicker,
   .hero-tab-title {
     display: none;
-  }
-  .hero-tab-track {
-    height: 4px;
-    margin-bottom: 0;
   }
 
   /* ========================================================================
@@ -6089,23 +6111,9 @@ body {
   text-shadow: 0 1px 8px rgba(4, 12, 26, 0.8);
 }
 
-.hero-splash-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.14);
-  z-index: 2;
-  pointer-events: none;
-}
-
+.hero-splash-progress,
 .hero-splash-progress-fill {
-  display: block;
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg, #7C3AED 0%, #B39DFF 60%, #E8AF14 100%);
-  will-change: width;
+  display: none;
 }
 
 @media (max-width: 768px) {

@@ -6354,7 +6354,8 @@ body {
 
 .blog-book-spread + .blog-book-spread {
   margin-top: 0;
-  border-top: 1px solid rgba(31, 27, 24, 0.14);
+  border-top: 12px solid #EFEAE3;
+  box-shadow: inset 0 1px 0 rgba(31, 27, 24, 0.14);
 }
 
 .blog-book-spread::after {
@@ -6397,10 +6398,14 @@ body {
 .blog-folio-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(31, 27, 24, 0.12);
+}
+
+.blog-folio-row-right {
+  justify-content: flex-end;
 }
 
 .blog-folio-meta,

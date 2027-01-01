@@ -1259,7 +1259,7 @@
 
   if (heroCarousel && heroSlides.length > 0) {
     const SLIDE_MS = 6000;
-    const SPLASH_MS = 10000;
+    const SPLASH_MS = 16000;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mobileVideoMq = window.matchMedia('(max-width: 640px)');
     let currentSlide = 0;
@@ -1567,7 +1567,7 @@
       });
     });
 
-    // Show dual-drone studio splash for 10s on reload, then start Slide 0
+    // Show dual-drone studio splash for 16s on reload, then start Slide 0
     if (splashActive) {
       clearAllProgress();
       heroTabs.forEach((tab) => {

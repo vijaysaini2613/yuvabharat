@@ -457,15 +457,6 @@
       desc: 'Proteus 8 schematic capture illustrating the LM358 op-amp signal-conditioning stage with 1 µF coupling capacitor, resistive bias network, and 3.3 V microcontroller supply.',
       tags: ['Proteus 8', 'Microcontroller', 'LM358', 'Signal Conditioning']
     },
-    certificate: {
-      kicker: 'Official Certificate',
-      title: 'CSIR-CBRI Certificate of Technology Transferred',
-      img: 'assets/real/cbri-certificate.jpg?v=2',
-      alt: 'Official CSIR-CBRI Roorkee Certificate of Technology Transferred to M/s Yuva Bharat Technologies',
-      contain: true,
-      desc: 'Authorized non-exclusive license issued by CSIR–Central Building Research Institute, Roorkee to M/s Yuva Bharat Technologies, Greater Noida (UP – 201 310) for Real-Time Tilt and Vibration Monitoring System with Wireless Receiver (11 May 2026 – 10 May 2031).',
-      tags: ['Authorized Licensee', '5-Year Transfer', 'CSIR-CBRI']
-    },
     hindustan: {
       kicker: 'Press Coverage · Hindustan',
       title: 'Smart Traffic Cone Featured in Hindustan',
@@ -753,20 +744,54 @@
     headerMeta.appendChild(modalCounter);
   }
 
+  const createSvgIcon = (kind) => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    if (kind === 'prev' || kind === 'next') {
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2.2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', kind === 'prev' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6');
+      svg.appendChild(path);
+    } else if (kind === 'play') {
+      svg.setAttribute('fill', 'currentColor');
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', 'M8 5v14l11-7z');
+      svg.appendChild(path);
+    } else {
+      svg.setAttribute('fill', 'currentColor');
+      [6, 14].forEach((x) => {
+        const rect = document.createElementNS(NS, 'rect');
+        rect.setAttribute('x', String(x));
+        rect.setAttribute('y', '5');
+        rect.setAttribute('width', '4');
+        rect.setAttribute('height', '14');
+        rect.setAttribute('rx', '1');
+        svg.appendChild(rect);
+      });
+    }
+    return svg;
+  };
+
   if (modalMedia) {
     modalPrevBtn = document.createElement('button');
     modalPrevBtn.type = 'button';
     modalPrevBtn.className = 'modal-nav-btn modal-nav-prev';
     modalPrevBtn.setAttribute('aria-label', 'Previous photo');
     modalPrevBtn.hidden = true;
-    modalPrevBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+    modalPrevBtn.appendChild(createSvgIcon('prev'));
 
     modalNextBtn = document.createElement('button');
     modalNextBtn.type = 'button';
     modalNextBtn.className = 'modal-nav-btn modal-nav-next';
     modalNextBtn.setAttribute('aria-label', 'Next photo');
     modalNextBtn.hidden = true;
-    modalNextBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+    modalNextBtn.appendChild(createSvgIcon('next'));
 
     modalMedia.appendChild(modalPrevBtn);
     modalMedia.appendChild(modalNextBtn);
@@ -1329,24 +1354,17 @@
   }
 
   /* -------------------------------------------------------------------------
-     Hero Inline Intro Video & Auto-Sliding Carousel (6 Slides)
+     Hero Carousel (16s Dual-Drone Splash + 5 Auto-Sliding Full-Bleed Slides)
      ------------------------------------------------------------------------- */
   const heroCarousel = document.getElementById('heroCarousel');
   const heroDroneSplash = document.getElementById('heroDroneSplash');
-  const heroSplashFill = document.getElementById('heroSplashFill');
   const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
   const heroTabs = Array.from(document.querySelectorAll('.hero-tab'));
-  const videoBanner = document.getElementById('videoBanner');
-  const introVideo = document.getElementById('introVideo');
-  const videoToggleBtn = document.getElementById('videoToggleBtn');
-  const nextSlideBtn = document.getElementById('nextSlideBtn');
-  const videoTabFill = document.getElementById('videoTabFill');
 
   if (heroCarousel && heroSlides.length > 0) {
     const SLIDE_MS = 6000;
     const SPLASH_MS = 16000;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const mobileVideoMq = window.matchMedia('(max-width: 640px)');
     let currentSlide = 0;
     let slideRaf = null;
     let slideStart = 0;
@@ -1356,7 +1374,15 @@
     let splashStart = 0;
     let splashElapsed = 0;
     let isPaused = false;
-    let videoAdvanceTimer = null;
+
+    const setPauseBtnContent = (btn, paused) => {
+      const label = document.createElement('span');
+      label.className = 'hero-ctrl-label';
+      label.style.marginLeft = '5px';
+      label.textContent = paused ? 'Play' : 'Pause';
+      btn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      btn.replaceChildren(createSvgIcon(paused ? 'play' : 'pause'), label);
+    };
 
     // Persistent Prev / Pause-Play / Next controls inside .hero-tabs-wrap
     let globalPrevBtn = null;
@@ -1372,19 +1398,18 @@
       globalPrevBtn.type = 'button';
       globalPrevBtn.className = 'hero-ctrl-btn';
       globalPrevBtn.setAttribute('aria-label', 'Previous slide');
-      globalPrevBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+      globalPrevBtn.appendChild(createSvgIcon('prev'));
 
       globalPauseBtn = document.createElement('button');
       globalPauseBtn.type = 'button';
       globalPauseBtn.className = 'hero-ctrl-btn';
-      globalPauseBtn.setAttribute('aria-label', 'Pause slideshow');
-      globalPauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span class="hero-ctrl-label" style="margin-left:5px;">Pause</span>';
+      setPauseBtnContent(globalPauseBtn, false);
 
       globalNextBtn = document.createElement('button');
       globalNextBtn.type = 'button';
       globalNextBtn.className = 'hero-ctrl-btn';
       globalNextBtn.setAttribute('aria-label', 'Next slide');
-      globalNextBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+      globalNextBtn.appendChild(createSvgIcon('next'));
 
       ctrlBar.appendChild(globalPrevBtn);
       ctrlBar.appendChild(globalPauseBtn);
@@ -1393,62 +1418,25 @@
     }
 
     const syncPauseButtons = (paused) => {
-      if (globalPauseBtn) {
-        globalPauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-        globalPauseBtn.innerHTML = paused
-          ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="hero-ctrl-label" style="margin-left:5px;">Play</span>'
-          : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span class="hero-ctrl-label" style="margin-left:5px;">Pause</span>';
-      }
-      if (videoToggleBtn) {
-        videoToggleBtn.textContent = paused ? 'Play' : 'Pause';
-        videoToggleBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
-      }
+      if (globalPauseBtn) setPauseBtnContent(globalPauseBtn, paused);
     };
 
-    const syncIntroVideoSource = (forceReload = false) => {
-      if (!introVideo) return;
-      const isMob = mobileVideoMq.matches;
-      const nextSrc = isMob ? introVideo.dataset.srcMobile : introVideo.dataset.srcDesktop;
-      const nextPoster = isMob ? introVideo.dataset.posterMobile : introVideo.dataset.posterDesktop;
-      if (nextPoster && introVideo.getAttribute('poster') !== nextPoster) {
-        introVideo.setAttribute('poster', nextPoster);
-      }
-      if (nextSrc && (forceReload || introVideo.getAttribute('src') !== nextSrc)) {
-        introVideo.setAttribute('src', nextSrc);
-        introVideo.load();
-        if (currentSlide === 0 && !prefersReduced) {
-          introVideo.play().catch(() => {});
-        }
-      }
-    };
-
-    const setFill = (tabIdx, pct) => {
-      const fill = heroTabs[tabIdx]?.querySelector('.hero-tab-fill');
-      if (fill) fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
-    };
-
-    const clearAllProgress = () => {
+    const stopTimers = () => {
       cancelAnimationFrame(slideRaf);
       slideRaf = null;
-      clearTimeout(videoAdvanceTimer);
-      heroTabs.forEach((_, idx) => setFill(idx, 0));
+      cancelAnimationFrame(splashRaf);
+      splashRaf = null;
     };
 
     const startSlideTimer = (idx, initialElapsed = 0) => {
-      if (prefersReduced) {
-        setFill(idx, 100);
-        return;
-      }
+      if (prefersReduced) return;
       slideElapsed = Math.max(0, Math.min(SLIDE_MS, initialElapsed));
-      setFill(idx, (slideElapsed / SLIDE_MS) * 100);
       if (isPaused) return;
       slideStart = performance.now() - slideElapsed;
       const tick = (now) => {
-        if (currentSlide !== idx || isPaused) return;
+        if (currentSlide !== idx || isPaused || splashActive) return;
         slideElapsed = now - slideStart;
-        const pct = (slideElapsed / SLIDE_MS) * 100;
-        setFill(idx, pct);
-        if (pct >= 100) {
+        if (slideElapsed >= SLIDE_MS) {
           if (currentSlide === heroSlides.length - 1 && heroDroneSplash) {
             showSplash();
           } else {
@@ -1461,10 +1449,6 @@
       slideRaf = requestAnimationFrame(tick);
     };
 
-    const setSplashFill = (pct) => {
-      if (heroSplashFill) heroSplashFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
-    };
-
     const dismissSplash = () => {
       if (!splashActive) return;
       splashActive = false;
@@ -1474,7 +1458,6 @@
         heroDroneSplash.classList.remove('is-active');
         heroDroneSplash.setAttribute('aria-hidden', 'true');
       }
-      setSplashFill(100);
     };
 
     const showSplash = () => {
@@ -1482,9 +1465,7 @@
         goToSlide(0);
         return;
       }
-      clearAllProgress();
-      cancelAnimationFrame(splashRaf);
-      splashRaf = null;
+      stopTimers();
       splashActive = true;
       splashElapsed = 0;
       heroDroneSplash.classList.add('is-active');
@@ -1498,21 +1479,14 @@
     };
 
     const startSplashTimer = (initialElapsed = 0) => {
-      if (!splashActive) return;
-      if (prefersReduced) {
-        setSplashFill(0);
-        return;
-      }
+      if (!splashActive || prefersReduced) return;
       splashElapsed = Math.max(0, Math.min(SPLASH_MS, initialElapsed));
-      setSplashFill((splashElapsed / SPLASH_MS) * 100);
       if (isPaused) return;
       splashStart = performance.now() - splashElapsed;
       const tickSplash = (now) => {
         if (!splashActive || isPaused) return;
         splashElapsed = now - splashStart;
-        const pct = (splashElapsed / SPLASH_MS) * 100;
-        setSplashFill(pct);
-        if (pct >= 100) {
+        if (splashElapsed >= SPLASH_MS) {
           dismissSplash();
           goToSlide(0);
         } else {
@@ -1523,77 +1497,17 @@
     };
 
     const togglePause = () => {
-      if (splashActive) {
-        isPaused = !isPaused;
-        if (isPaused) {
-          cancelAnimationFrame(splashRaf);
-          splashRaf = null;
-          syncPauseButtons(true);
-        } else {
-          syncPauseButtons(false);
-          startSplashTimer(splashElapsed >= SPLASH_MS ? 0 : splashElapsed);
-        }
-        return;
-      }
-
-      if (currentSlide === 0 && introVideo) {
-        if (introVideo.paused) {
-          isPaused = false;
-          if (introVideo.ended) {
-            playHeroVideo();
-            return;
-          }
-          clearTimeout(videoAdvanceTimer);
-          introVideo.play().catch(() => {});
-          syncPauseButtons(false);
-        } else {
-          isPaused = true;
-          introVideo.pause();
-          clearTimeout(videoAdvanceTimer);
-          syncPauseButtons(true);
-        }
-        return;
-      }
-
       isPaused = !isPaused;
       if (isPaused) {
-        cancelAnimationFrame(slideRaf);
-        slideRaf = null;
+        stopTimers();
         syncPauseButtons(true);
       } else {
         syncPauseButtons(false);
-        startSlideTimer(currentSlide, slideElapsed >= SLIDE_MS ? 0 : slideElapsed);
-      }
-    };
-
-    const playHeroVideo = () => {
-      if (!introVideo) {
-        startSlideTimer(0);
-        return;
-      }
-      videoBanner?.classList.remove('is-white-bg');
-      setFill(0, 0);
-      if (prefersReduced) {
-        videoBanner?.classList.add('is-white-bg');
-        introVideo.pause();
-        if (videoToggleBtn) videoToggleBtn.textContent = 'Play';
-        setFill(0, 100);
-        return;
-      }
-      try { introVideo.currentTime = 0; } catch (_) {}
-      const p = introVideo.play();
-      if (videoToggleBtn) {
-        videoToggleBtn.textContent = 'Pause';
-        videoToggleBtn.setAttribute('aria-label', 'Pause video');
-      }
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          if (videoToggleBtn) {
-            videoToggleBtn.textContent = 'Play';
-            videoToggleBtn.setAttribute('aria-label', 'Play video');
-          }
-          startSlideTimer(0);
-        });
+        if (splashActive) {
+          startSplashTimer(splashElapsed >= SPLASH_MS ? 0 : splashElapsed);
+        } else {
+          startSlideTimer(currentSlide, slideElapsed >= SLIDE_MS ? 0 : slideElapsed);
+        }
       }
     };
 
@@ -1601,7 +1515,8 @@
       if (splashActive) dismissSplash();
       const next = ((targetIdx % heroSlides.length) + heroSlides.length) % heroSlides.length;
       currentSlide = next;
-      clearAllProgress();
+      stopTimers();
+      slideElapsed = 0;
 
       heroSlides.forEach((slide, i) => {
         slide.classList.toggle('is-active', i === next);
@@ -1612,43 +1527,10 @@
         tab.setAttribute('aria-selected', String(active));
       });
 
-      if (next === 0) {
-        isPaused = false;
-        syncPauseButtons(false);
-        playHeroVideo();
-      } else {
-        introVideo?.pause();
-        slideElapsed = 0;
-        syncPauseButtons(isPaused);
-        startSlideTimer(next, 0);
-      }
+      syncPauseButtons(isPaused);
+      startSlideTimer(next, 0);
     };
 
-    if (introVideo) {
-      syncIntroVideoSource(false);
-      if (typeof mobileVideoMq.addEventListener === 'function') {
-        mobileVideoMq.addEventListener('change', () => syncIntroVideoSource(true));
-      }
-
-      introVideo.addEventListener('timeupdate', () => {
-        if (currentSlide !== 0 || !introVideo.duration || !videoTabFill) return;
-        const pct = (introVideo.currentTime / introVideo.duration) * 100;
-        videoTabFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
-        if (pct >= 90) videoBanner?.classList.add('is-white-bg');
-      });
-
-      introVideo.addEventListener('ended', () => {
-        if (currentSlide !== 0) return;
-        videoBanner?.classList.add('is-white-bg');
-        setFill(0, 100);
-        clearTimeout(videoAdvanceTimer);
-        videoAdvanceTimer = setTimeout(() => {
-          if (currentSlide === 0 && !prefersReduced && !isPaused) goToSlide(1);
-        }, 700);
-      });
-    }
-
-    videoToggleBtn?.addEventListener('click', togglePause);
     globalPauseBtn?.addEventListener('click', togglePause);
     globalPrevBtn?.addEventListener('click', () => {
       if (splashActive) {
@@ -1670,8 +1552,6 @@
         goToSlide(currentSlide + 1);
       }
     });
-
-    nextSlideBtn?.addEventListener('click', () => goToSlide(1));
 
     heroTabs.forEach((tab) => {
       tab.addEventListener('click', () => {

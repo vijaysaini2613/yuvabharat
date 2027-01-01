@@ -1364,7 +1364,11 @@
         const pct = (slideElapsed / SLIDE_MS) * 100;
         setFill(idx, pct);
         if (pct >= 100) {
-          goToSlide((currentSlide + 1) % heroSlides.length);
+          if (currentSlide === heroSlides.length - 1 && heroDroneSplash) {
+            showSplash();
+          } else {
+            goToSlide((currentSlide + 1) % heroSlides.length);
+          }
         } else {
           slideRaf = requestAnimationFrame(tick);
         }
@@ -1386,6 +1390,26 @@
         heroDroneSplash.setAttribute('aria-hidden', 'true');
       }
       setSplashFill(100);
+    };
+
+    const showSplash = () => {
+      if (!heroDroneSplash) {
+        goToSlide(0);
+        return;
+      }
+      clearAllProgress();
+      cancelAnimationFrame(splashRaf);
+      splashRaf = null;
+      splashActive = true;
+      splashElapsed = 0;
+      heroDroneSplash.classList.add('is-active');
+      heroDroneSplash.setAttribute('aria-hidden', 'false');
+      heroTabs.forEach((tab) => {
+        tab.classList.remove('is-active');
+        tab.setAttribute('aria-selected', 'false');
+      });
+      syncPauseButtons(isPaused);
+      startSplashTimer(0);
     };
 
     const startSplashTimer = (initialElapsed = 0) => {
@@ -1545,6 +1569,8 @@
       if (splashActive) {
         dismissSplash();
         goToSlide(heroSlides.length - 1);
+      } else if (currentSlide === 0 && heroDroneSplash) {
+        showSplash();
       } else {
         goToSlide(currentSlide - 1);
       }
@@ -1553,6 +1579,8 @@
       if (splashActive) {
         dismissSplash();
         goToSlide(0);
+      } else if (currentSlide === heroSlides.length - 1 && heroDroneSplash) {
+        showSplash();
       } else {
         goToSlide(currentSlide + 1);
       }
@@ -1567,15 +1595,10 @@
       });
     });
 
-    // Show dual-drone studio splash for 16s on reload, then start Slide 0
-    if (splashActive) {
-      clearAllProgress();
-      heroTabs.forEach((tab) => {
-        tab.classList.remove('is-active');
-        tab.setAttribute('aria-selected', 'false');
-      });
-      syncPauseButtons(false);
-      startSplashTimer(0);
+    // Show dual-drone studio splash for 16s on reload and after each full slide cycle
+    if (heroDroneSplash) {
+      isPaused = false;
+      showSplash();
     } else {
       goToSlide(0);
     }

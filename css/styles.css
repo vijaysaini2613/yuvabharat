@@ -4751,6 +4751,10 @@ a.contact-val:hover {
     text-transform: uppercase;
   }
 
+  #work:has(.home-work-grid) .section-header::after {
+    display: none;
+  }
+
   #automotive .ev-top-grid > div:first-child::after {
     background: rgba(255, 255, 255, 0.08);
     color: #EBC860;
@@ -5705,8 +5709,50 @@ body {
 
 .home-work-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-work-grid .project-body {
+  padding: 14px 16px 16px;
+}
+
+.home-work-grid .project-title {
+  font-size: var(--text-lead);
+  margin-bottom: 6px;
+  line-height: 1.28;
+}
+
+.home-work-grid .project-desc {
+  font-size: var(--text-sm);
+  line-height: 1.48;
+  margin-bottom: 12px;
+}
+
+.home-work-grid .project-metrics {
+  gap: 6px;
+  padding: 10px 0;
+  margin-bottom: 12px;
+}
+
+.home-work-grid .pm-val {
+  font-size: var(--text-body);
+}
+
+.home-work-grid .project-badge {
+  top: 10px;
+  left: 10px;
+  padding: 3px 8px;
+}
+
+.home-work-grid .project-media-contain .project-badge {
+  top: auto;
+  bottom: 8px;
+  left: 8px;
+}
+
+.home-work-grid .project-media-contain img {
+  padding: 8px 6px 32px;
 }
 
 .home-ev-teaser {
@@ -5795,7 +5841,13 @@ body {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 1080px) {
+  .home-work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
   .home-work-grid {
     grid-template-columns: 1fr;
   }

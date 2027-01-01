@@ -5635,8 +5635,100 @@ body {
   color: #F4F7FC;
 }
 
+.blog-article-spaced {
+  margin-top: clamp(22px, 2.8vw, 32px);
+}
+
+.blog-article-top-cones {
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+}
+
+.blog-article-media-contain {
+  background: #EFECE5;
+  justify-content: center;
+  padding: 16px;
+}
+
+.blog-article-media-contain img {
+  width: auto;
+  max-width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.blog-article-body-top {
+  justify-content: center;
+  gap: 18px;
+}
+
+.blog-article-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #F4F7FC;
+}
+
+.blog-subhead {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #B39DFF;
+}
+
+.blog-key-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.blog-key-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: #C8D7EC;
+}
+
+.blog-key-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: #B39DFF;
+}
+
+.blog-key-list strong {
+  color: #F4F7FC;
+  font-weight: 500;
+}
+
+.blog-apps-band {
+  padding: 18px clamp(20px, 2.4vw, 28px);
+  background: rgba(11, 30, 59, 0.55);
+  border-top: 1px solid rgba(147, 197, 253, 0.16);
+}
+
+.blog-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
 @media (max-width: 1024px) {
-  .blog-article-top {
+  .blog-article-top,
+  .blog-article-top-cones {
     grid-template-columns: 1fr;
   }
 
@@ -5647,13 +5739,15 @@ body {
 }
 
 @media (max-width: 820px) {
-  .blog-highlights {
+  .blog-highlights,
+  .blog-apps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
   .blog-highlights,
+  .blog-apps-grid,
   .blog-related-strip {
     grid-template-columns: 1fr;
   }

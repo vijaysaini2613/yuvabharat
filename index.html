@@ -23,7 +23,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=106" />
+  <link rel="preload" as="image" href="assets/hero-dual-drones.jpg?v=1" />
+  <link rel="stylesheet" href="css/styles.css?v=109" />
 
   <script type="application/ld+json">
   {
@@ -150,6 +151,25 @@
     <!-- 1. HERO: Intro Video & Primary Positioning Slide -->
     <section class="hero hero-carousel" id="heroCarousel" aria-label="Featured showcase">
       <div class="hero-stage" id="heroStage">
+        <!-- Reload Splash: Studio Dual-Drone Showcase (10s, then slides start) -->
+        <div class="hero-drone-splash is-active" id="heroDroneSplash" role="region"
+          aria-label="Dual-drone studio showcase">
+          <img class="hero-drone-splash-img" src="assets/hero-dual-drones.jpg?v=1"
+            alt="Pair of sleek royal-blue and silver-grey industrial quadcopter drones in studio lighting"
+            width="1344" height="756" decoding="async" fetchpriority="high" />
+          <div class="hero-splash-vignette" aria-hidden="true"></div>
+          <div class="hero-splash-brand">
+            <span class="hero-splash-brand-logo"><img src="assets/logo.png?v=1" alt="Yuva Bharat Technologies logo" width="36" height="36" /></span>
+            <span class="hero-splash-brand-text">
+              <span class="hero-splash-brand-name">Yuva Bharat Technologies</span>
+              <span class="hero-splash-brand-sub">Engineering | Research &amp; Development</span>
+            </span>
+          </div>
+          <div class="hero-splash-progress" aria-hidden="true">
+            <span class="hero-splash-progress-fill" id="heroSplashFill"></span>
+          </div>
+        </div>
+
         <!-- Slide 0: Flagship Engineering Hero (Full-Bleed Background) -->
         <article class="hero-slide hero-slide-fullbg is-active" data-slide="0"
           style="background-image: url('assets/lab/lab-banner.jpg');"
@@ -731,7 +751,7 @@
     </svg>
   </button>
 
-  <script src="js/main.js?v=43"></script>
+  <script src="js/main.js?v=44"></script>
 </body>
 
 </html>

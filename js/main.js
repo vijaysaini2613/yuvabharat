@@ -1247,6 +1247,8 @@
      Hero Inline Intro Video & Auto-Sliding Carousel (6 Slides)
      ------------------------------------------------------------------------- */
   const heroCarousel = document.getElementById('heroCarousel');
+  const heroDroneSplash = document.getElementById('heroDroneSplash');
+  const heroSplashFill = document.getElementById('heroSplashFill');
   const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
   const heroTabs = Array.from(document.querySelectorAll('.hero-tab'));
   const videoBanner = document.getElementById('videoBanner');
@@ -1257,12 +1259,17 @@
 
   if (heroCarousel && heroSlides.length > 0) {
     const SLIDE_MS = 6000;
+    const SPLASH_MS = 10000;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mobileVideoMq = window.matchMedia('(max-width: 640px)');
     let currentSlide = 0;
     let slideRaf = null;
     let slideStart = 0;
     let slideElapsed = 0;
+    let splashActive = Boolean(heroDroneSplash);
+    let splashRaf = null;
+    let splashStart = 0;
+    let splashElapsed = 0;
     let isPaused = false;
     let videoAdvanceTimer = null;
 
@@ -1365,7 +1372,61 @@
       slideRaf = requestAnimationFrame(tick);
     };
 
+    const setSplashFill = (pct) => {
+      if (heroSplashFill) heroSplashFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    };
+
+    const dismissSplash = () => {
+      if (!splashActive) return;
+      splashActive = false;
+      cancelAnimationFrame(splashRaf);
+      splashRaf = null;
+      if (heroDroneSplash) {
+        heroDroneSplash.classList.remove('is-active');
+        heroDroneSplash.setAttribute('aria-hidden', 'true');
+      }
+      setSplashFill(100);
+    };
+
+    const startSplashTimer = (initialElapsed = 0) => {
+      if (!splashActive) return;
+      if (prefersReduced) {
+        setSplashFill(0);
+        return;
+      }
+      splashElapsed = Math.max(0, Math.min(SPLASH_MS, initialElapsed));
+      setSplashFill((splashElapsed / SPLASH_MS) * 100);
+      if (isPaused) return;
+      splashStart = performance.now() - splashElapsed;
+      const tickSplash = (now) => {
+        if (!splashActive || isPaused) return;
+        splashElapsed = now - splashStart;
+        const pct = (splashElapsed / SPLASH_MS) * 100;
+        setSplashFill(pct);
+        if (pct >= 100) {
+          dismissSplash();
+          goToSlide(0);
+        } else {
+          splashRaf = requestAnimationFrame(tickSplash);
+        }
+      };
+      splashRaf = requestAnimationFrame(tickSplash);
+    };
+
     const togglePause = () => {
+      if (splashActive) {
+        isPaused = !isPaused;
+        if (isPaused) {
+          cancelAnimationFrame(splashRaf);
+          splashRaf = null;
+          syncPauseButtons(true);
+        } else {
+          syncPauseButtons(false);
+          startSplashTimer(splashElapsed >= SPLASH_MS ? 0 : splashElapsed);
+        }
+        return;
+      }
+
       if (currentSlide === 0 && introVideo) {
         if (introVideo.paused) {
           isPaused = false;
@@ -1428,6 +1489,7 @@
     };
 
     const goToSlide = (targetIdx) => {
+      if (splashActive) dismissSplash();
       const next = ((targetIdx % heroSlides.length) + heroSlides.length) % heroSlides.length;
       currentSlide = next;
       clearAllProgress();
@@ -1479,8 +1541,22 @@
 
     videoToggleBtn?.addEventListener('click', togglePause);
     globalPauseBtn?.addEventListener('click', togglePause);
-    globalPrevBtn?.addEventListener('click', () => goToSlide(currentSlide - 1));
-    globalNextBtn?.addEventListener('click', () => goToSlide(currentSlide + 1));
+    globalPrevBtn?.addEventListener('click', () => {
+      if (splashActive) {
+        dismissSplash();
+        goToSlide(heroSlides.length - 1);
+      } else {
+        goToSlide(currentSlide - 1);
+      }
+    });
+    globalNextBtn?.addEventListener('click', () => {
+      if (splashActive) {
+        dismissSplash();
+        goToSlide(0);
+      } else {
+        goToSlide(currentSlide + 1);
+      }
+    });
 
     nextSlideBtn?.addEventListener('click', () => goToSlide(1));
 
@@ -1491,7 +1567,17 @@
       });
     });
 
-    // Ensure clean top start and launch Slide 0 inline video immediately
-    goToSlide(0);
+    // Show dual-drone studio splash for 10s on reload, then start Slide 0
+    if (splashActive) {
+      clearAllProgress();
+      heroTabs.forEach((tab) => {
+        tab.classList.remove('is-active');
+        tab.setAttribute('aria-selected', 'false');
+      });
+      syncPauseButtons(false);
+      startSplashTimer(0);
+    } else {
+      goToSlide(0);
+    }
   }
 })();

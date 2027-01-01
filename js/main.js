@@ -389,6 +389,38 @@
       desc: 'Participants gathered on stage during the CSIR Monthly Technology Transfer Program (May 2026) celebrating National Technology Day.',
       tags: ['CSIR', 'National Technology Day', 'Technology Transfer', 'May 2026']
     },
+    csirStageGroup: {
+      kicker: 'CSIR Event · May 2026',
+      title: 'National Technology Day — Dignitaries & Stage Group',
+      img: 'assets/real/csir-stage-group-may-2026.jpg',
+      alt: 'Dignitaries and team members standing behind the CSIR podium on stage during National Technology Day, May 2026',
+      desc: 'Dignitaries, scientists, and industry participants lined up on stage behind the CSIR podium during the Monthly Technology Transfer Program (May 2026).',
+      tags: ['CSIR', 'National Technology Day', 'May 2026']
+    },
+    csirAuditorium: {
+      kicker: 'CSIR Event · May 2026',
+      title: 'Monthly Technology Transfer Program — Auditorium Gathering',
+      img: 'assets/real/csir-auditorium-may-2026.jpg',
+      alt: 'Wide auditorium photograph of scientists, dignitaries, and attendees during the CSIR Monthly Technology Transfer Program in May 2026',
+      desc: 'Full auditorium gathering of scientists, faculty, and industry partners during the CSIR Monthly Technology Transfer Program (May 2026).',
+      tags: ['CSIR', 'Auditorium', 'Technology Transfer', 'May 2026']
+    },
+    csirAgreement: {
+      kicker: 'CSIR-CBRI · Technology Transfer',
+      title: 'Technology Transfer Agreement Exchange',
+      img: 'assets/real/csir-agreement-exchange.jpg',
+      alt: 'Formal exchange of technology transfer agreement folder on stage with CSIR-CBRI officials',
+      desc: 'Formal exchange of technology transfer documentation on stage with CSIR-CBRI dignitaries and officials.',
+      tags: ['CSIR-CBRI', 'Technology Transfer', 'Ceremony']
+    },
+    csirExhStall: {
+      kicker: 'Exhibition · CSIR-CBRI Showcase',
+      title: 'Yuva Bharat Technologies Exhibition Stall at CSIR-CBRI',
+      img: 'assets/real/csir-ybt-exhibition-stall.jpg',
+      alt: 'Outdoor Yuva Bharat Technologies exhibition stall at CSIR-CBRI featuring smart traffic cones, technical posters, and a live monitoring dashboard',
+      desc: 'Live outdoor technology showcase at CSIR-CBRI featuring smart wireless traffic cones, telemetry hardware, real-time monitoring dashboard, and snow avalanche monitoring posters.',
+      tags: ['CSIR-CBRI', 'Exhibition', 'Smart Traffic Cones', 'Live Demo']
+    },
     certificate: {
       kicker: 'Official Certificate',
       title: 'CSIR-CBRI Certificate of Technology Transferred',

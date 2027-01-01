@@ -421,6 +421,42 @@
       desc: 'Live outdoor technology showcase at CSIR-CBRI featuring smart wireless traffic cones, telemetry hardware, real-time monitoring dashboard, and snow avalanche monitoring posters.',
       tags: ['CSIR-CBRI', 'Exhibition', 'Smart Traffic Cones', 'Live Demo']
     },
+    ivGear: {
+      kicker: 'Medical R&D · Actuator Prototype',
+      title: 'Smart IV Gear-Cam Flow-Control Mechanism',
+      img: 'assets/lab/iv-actuator-gear-mechanism.jpg',
+      alt: '3D-printed servo-driven gear-cam IV pinch flow-control actuator internal view',
+      contain: true,
+      desc: 'Top-open view of the 3D-printed dual-cam gear mechanism driven by a micro-servo to pinch or regulate IV fluid tubing accurately during automatic shutoff and flow control.',
+      tags: ['Smart IV', 'Gear-Cam', '3D-Printed', 'Medical R&D']
+    },
+    ivFront: {
+      kicker: 'Medical R&D · Mechanical Housing',
+      title: 'Smart IV Flow-Control Housing (Front View)',
+      img: 'assets/lab/iv-actuator-front.jpg',
+      alt: '3D-printed Smart IV flow-control housing front view with dual tubing guides',
+      contain: true,
+      desc: 'Front view of the 3D-printed flow-control actuator enclosure showing the dual alignment ports and internal pinion gear assembly.',
+      tags: ['Smart IV', 'Enclosure', 'Prototyping']
+    },
+    ivServo: {
+      kicker: 'Medical R&D · Servo Drive',
+      title: 'Micro-Servo Actuator Mount & Harness',
+      img: 'assets/lab/iv-actuator-servo-rear.jpg',
+      alt: 'Micro-servo actuator rear mounting and harness for IV flow control',
+      contain: true,
+      desc: 'Rear view showing the compact micro-servo actuator mounted directly onto the 3D-printed housing with its 3-pin control harness.',
+      tags: ['Smart IV', 'Micro-Servo', 'Flow Control']
+    },
+    ivSchematic: {
+      kicker: 'Medical R&D · Circuit Design',
+      title: 'ESP32 / LM358 Signal-Conditioning Schematic',
+      img: 'assets/lab/iv-controller-schematic.jpg',
+      alt: 'Proteus 8 schematic capture showing LM358 op-amp signal conditioning powered by 3.3V ESP32 supply',
+      contain: true,
+      desc: 'Proteus 8 schematic capture illustrating the LM358 op-amp signal-conditioning stage with 1 µF coupling capacitor, resistive bias network, and 3.3 V supply from the ESP32 controller.',
+      tags: ['Proteus 8', 'ESP32', 'LM358', 'Signal Conditioning']
+    },
     certificate: {
       kicker: 'Official Certificate',
       title: 'CSIR-CBRI Certificate of Technology Transferred',

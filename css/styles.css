@@ -5928,14 +5928,32 @@ body {
   }
 }
 
-/* Full-Bleed Background Hero Slides (No Video) */
+/* Full-Bleed Background Hero Slides (Full Viewport Height) */
+.hero-carousel {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+}
+
+.hero-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.hero-tabs-wrap {
+  flex: 0 0 auto;
+}
+
 .hero-slide.hero-slide-fullbg {
   position: relative;
   background-color: #081831;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  min-height: clamp(440px, 58vh, 540px);
+  min-height: clamp(460px, 62vh, 760px);
+  height: 100%;
   padding-block: clamp(34px, 4.4vw, 56px);
   overflow: hidden;
 }
@@ -6091,8 +6109,20 @@ body {
 }
 
 @media (max-width: 768px) {
+  .hero-carousel {
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+  }
+
+  .hero-stage {
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 430px;
+  }
+
   .hero-slide.hero-slide-fullbg {
     min-height: 430px;
+    height: 100%;
     padding-block: 30px 26px;
   }
 

@@ -16,11 +16,11 @@
   <link rel="icon" type="image/png" href="../assets/logo.png?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=114" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css?v=115" />
 </head>
 
-<body>
+<body class="blog-page">
   <a href="#mainContent" class="skip-link">Skip to main content</a>
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -109,19 +109,24 @@
   </header>
 
   <main id="mainContent">
-    <section class="section section-hero-grid" style="padding-top: clamp(20px, 2.4vw, 30px);">
+    <section class="section blog-editorial-stage">
       <div class="container">
         <div class="blog-wrap">
           <div class="blog-page-head">
-            <h1 class="section-title" style="margin-bottom: 6px;">Engineering Knowledge &amp; <span class="hl-teal">Smart Automation.</span></h1>
-            <p class="section-lead" style="max-width: none;">
+            <h1 class="section-title">Engineering Knowledge &amp; <span>Smart Automation.</span></h1>
+            <p class="section-lead">
               Practical guides on embedded electronics, smart automation, resource conservation, and connected systems for sustainable everyday living.
             </p>
           </div>
 
-          <article class="blog-article-card">
-            <div class="blog-article-top">
-              <div class="blog-article-media">
+          <article class="blog-book-spread" aria-label="Smart Water Conservation">
+            <div class="blog-book-page blog-book-page-left">
+              <div class="blog-folio-row">
+                <span class="blog-folio-meta">Smart Water Management</span>
+                <span class="blog-folio-num">01</span>
+              </div>
+
+              <div class="blog-book-media">
                 <img
                   src="../assets/blog-smart-water-controller.jpg?v=2"
                   alt="Smart Wireless Water Level Controller — Control, monitor anytime and anywhere with live status, remote pump control, instant alerts, and usage history"
@@ -131,84 +136,104 @@
                 />
               </div>
 
-              <div class="blog-article-body">
-                <div class="blog-article-copy">
-                  <p>Protecting water and electricity begins with stopping avoidable waste. Smart water level controllers automate overhead tank monitoring and pump operation, helping cut unnecessary water overflow and excess power consumption by up to 30%.</p>
-                  <p>Beyond conserving vital natural resources, automated water management improves everyday convenience and helps lower monthly electricity bills. Even a small step toward intelligent automation makes a measurable difference for a cleaner, greener tomorrow.</p>
+              <div class="blog-book-cap-grid" aria-label="Key capabilities">
+                <div class="blog-book-cap">
+                  <span class="blog-book-cap-label">Live Status</span>
+                  <span class="blog-book-cap-desc">Real-time overhead tank water-level updates.</span>
+                </div>
+                <div class="blog-book-cap">
+                  <span class="blog-book-cap-label">Remote Control</span>
+                  <span class="blog-book-cap-desc">Turn the pump ON or OFF via free Wi-Fi mobile control.</span>
+                </div>
+                <div class="blog-book-cap">
+                  <span class="blog-book-cap-label">Instant Alerts</span>
+                  <span class="blog-book-cap-desc">Smart notifications to prevent overflow and dry-run waste.</span>
+                </div>
+                <div class="blog-book-cap">
+                  <span class="blog-book-cap-label">No Subscription</span>
+                  <span class="blog-book-cap-desc">Automated local operation with zero monthly fees.</span>
                 </div>
               </div>
             </div>
 
-            <div class="blog-highlights" aria-label="Key capabilities">
-              <div class="blog-highlight-item">
-                <span class="blog-highlight-label">Live Status</span>
-                <span class="blog-highlight-desc">Real-time overhead tank water-level updates.</span>
+            <div class="blog-book-page blog-book-page-right">
+              <div class="blog-folio-row blog-folio-row-right">
+                <span class="blog-folio-num">02</span>
+                <span class="blog-folio-meta">Conservation Notes</span>
               </div>
-              <div class="blog-highlight-item">
-                <span class="blog-highlight-label">Remote Control</span>
-                <span class="blog-highlight-desc">Turn the pump ON or OFF via free Wi-Fi mobile control.</span>
+
+              <div class="blog-book-essay">
+                <p>Protecting water and electricity begins with stopping avoidable waste. Smart water level controllers automate overhead tank monitoring and pump operation, helping cut unnecessary water overflow and excess power consumption by up to 30%.</p>
+                <p>Beyond conserving vital natural resources, automated water management improves everyday convenience and helps lower monthly electricity bills. Even a small step toward intelligent automation makes a measurable difference for a cleaner, greener tomorrow.</p>
               </div>
-              <div class="blog-highlight-item">
-                <span class="blog-highlight-label">Instant Alerts</span>
-                <span class="blog-highlight-desc">Smart notifications to prevent overflow and dry-run waste.</span>
-              </div>
-              <div class="blog-highlight-item">
-                <span class="blog-highlight-label">No Subscription</span>
-                <span class="blog-highlight-desc">Automated local operation with zero monthly fees.</span>
-              </div>
+
+              <div class="blog-folio-foot">Resource Efficiency &middot; Wireless Automation</div>
             </div>
           </article>
 
-          <article class="blog-article-card blog-article-spaced" id="smart-traffic-cones">
-            <div class="blog-article-top blog-article-top-cones">
-              <div class="blog-article-media blog-article-media-contain">
-                <img
-                  src="../assets/lab/smart-traffic-cones.jpg"
-                  alt="Smart Traffic Cone wireless safety network trio labeled Slave I cone, Slave II cone, and Master cone"
-                  decoding="async"
-                  loading="lazy"
-                />
+          <article class="blog-book-spread" id="smart-traffic-cones" aria-label="How Smart Traffic Cones Work">
+            <div class="blog-book-page blog-book-page-left">
+              <div class="blog-folio-row">
+                <span class="blog-folio-meta">Road Safety &middot; Wireless Sensing</span>
+                <span class="blog-folio-num">03</span>
               </div>
 
-              <div class="blog-article-body blog-article-body-top">
-                <div class="blog-article-copy">
-                  <h2 class="blog-article-heading">How Smart Traffic Cones Work</h2>
-                  <p>Our proposed system integrates wireless communication technology with intelligent sensors, enabling traffic cones to communicate with one another and monitor designated safety boundaries.</p>
-                </div>
+              <h2 class="blog-book-title">How Smart Traffic Cones Work</h2>
+              <p class="blog-book-lead">Our proposed system integrates wireless communication technology with intelligent sensors, enabling traffic cones to communicate with one another and monitor designated safety boundaries.</p>
 
-                <div class="blog-key-list" aria-label="Key Features">
-                  <h3 class="blog-subhead">Key Features</h3>
-                  <ul>
-                    <li><strong>Wireless Cone-to-Cone Communication:</strong> Each smart traffic cone communicates wirelessly with neighboring cones, creating an interconnected safety monitoring network.</li>
-                    <li><strong>Security Breach Detection:</strong> Detects unauthorized movement or vehicle intrusion across the monitored boundary between two traffic cones.</li>
-                    <li><strong>Cone Fall Detection:</strong> Identifies when a traffic cone is knocked over, displaced, or tilted beyond its permitted position.</li>
-                    <li><strong>Instant Mobile Alerts:</strong> Sends real-time notifications to authorized personnel when a security breach, vehicle intrusion, or cone-fall event is detected.</li>
-                    <li><strong>Continuous Safety Monitoring:</strong> Enables remote monitoring of designated road safety zones to support faster responses to potential hazards.</li>
-                  </ul>
-                </div>
+              <div class="blog-book-section">
+                <h3 class="blog-book-subhead">Key Features</h3>
+                <ul class="blog-book-list">
+                  <li><strong>Wireless Cone-to-Cone Communication:</strong> Each smart traffic cone communicates wirelessly with neighboring cones, creating an interconnected safety monitoring network.</li>
+                  <li><strong>Security Breach Detection:</strong> Detects unauthorized movement or vehicle intrusion across the monitored boundary between two traffic cones.</li>
+                  <li><strong>Cone Fall Detection:</strong> Identifies when a traffic cone is knocked over, displaced, or tilted beyond its permitted position.</li>
+                  <li><strong>Instant Mobile Alerts:</strong> Sends real-time notifications to authorized personnel when a security breach, vehicle intrusion, or cone-fall event is detected.</li>
+                  <li><strong>Continuous Safety Monitoring:</strong> Enables remote monitoring of designated road safety zones to support faster responses to potential hazards.</li>
+                </ul>
               </div>
             </div>
 
-            <div class="blog-apps-band" aria-label="Applications in India">
-              <h3 class="blog-subhead">Applications in India</h3>
-              <div class="blog-apps-grid">
-                <div class="blog-highlight-item">
-                  <span class="blog-highlight-label">1. Road Construction &amp; Maintenance</span>
-                  <span class="blog-highlight-desc">Smart traffic cones can help protect workers and equipment by detecting vehicles entering restricted construction areas and immediately alerting site supervisors.</span>
+            <div class="blog-book-page blog-book-page-right">
+              <div class="blog-folio-row blog-folio-row-right">
+                <span class="blog-folio-num">04</span>
+                <span class="blog-folio-meta">Field Applications</span>
+              </div>
+
+              <figure class="blog-book-figure">
+                <div class="blog-book-figure-frame">
+                  <img
+                    src="../assets/lab/smart-traffic-cones.jpg"
+                    alt="Smart Traffic Cone wireless safety network trio labeled Slave I cone, Slave II cone, and Master cone"
+                    decoding="async"
+                    loading="lazy"
+                  />
                 </div>
-                <div class="blog-highlight-item">
-                  <span class="blog-highlight-label">2. Highway Safety During Dense Fog</span>
-                  <span class="blog-highlight-desc">During winter fog conditions, particularly on highways and expressways, cones positioned along road boundaries trigger immediate mobile alerts if a vehicle crosses the line.</span>
-                </div>
-                <div class="blog-highlight-item">
-                  <span class="blog-highlight-label">3. Accident-Prone Areas</span>
-                  <span class="blog-highlight-desc">Wireless traffic cones can help monitor temporary safety boundaries around accident sites, emergency response areas, and hazardous road sections.</span>
-                </div>
-                <div class="blog-highlight-item">
-                  <span class="blog-highlight-label">4. Industrial &amp; Restricted Zones</span>
-                  <span class="blog-highlight-desc">The technology can also support perimeter monitoring at industrial facilities, construction sites, and temporary restricted-access areas.</span>
+                <figcaption>Master &amp; Slave wireless traffic cone network prototype</figcaption>
+              </figure>
+
+              <div class="blog-book-section">
+                <h3 class="blog-book-subhead">Applications in India</h3>
+                <div class="blog-book-apps">
+                  <div class="blog-book-app">
+                    <span class="blog-book-cap-label">1. Road Construction &amp; Maintenance</span>
+                    <span class="blog-book-cap-desc">Helps protect workers and equipment by detecting vehicles entering restricted construction areas and immediately alerting site supervisors.</span>
+                  </div>
+                  <div class="blog-book-app">
+                    <span class="blog-book-cap-label">2. Highway Safety During Dense Fog</span>
+                    <span class="blog-book-cap-desc">Cones placed along highway and expressway boundaries trigger immediate mobile alerts if a vehicle crosses the monitored line.</span>
+                  </div>
+                  <div class="blog-book-app">
+                    <span class="blog-book-cap-label">3. Accident-Prone Areas</span>
+                    <span class="blog-book-cap-desc">Monitors temporary safety boundaries around accident sites, emergency response areas, and hazardous road sections.</span>
+                  </div>
+                  <div class="blog-book-app">
+                    <span class="blog-book-cap-label">4. Industrial &amp; Restricted Zones</span>
+                    <span class="blog-book-cap-desc">Supports perimeter monitoring at industrial facilities, construction sites, and temporary restricted-access areas.</span>
+                  </div>
                 </div>
               </div>
+
+              <div class="blog-folio-foot">Applications in India</div>
             </div>
           </article>
         </div>

@@ -6359,23 +6359,7 @@ body {
 }
 
 .blog-book-spread::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 56px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    90deg,
-    rgba(31, 27, 24, 0) 0%,
-    rgba(31, 27, 24, 0.03) 34%,
-    rgba(31, 27, 24, 0.10) 50%,
-    rgba(31, 27, 24, 0.03) 66%,
-    rgba(31, 27, 24, 0) 100%
-  );
-  pointer-events: none;
-  z-index: 2;
+  display: none;
 }
 
 .blog-book-page {
@@ -6387,12 +6371,9 @@ body {
   color: #3E3631;
 }
 
-.blog-book-page-left {
-  background: linear-gradient(90deg, #FFFFFF 0%, #FDFCFB 90%, #F5F2EE 100%);
-}
-
+.blog-book-page-left,
 .blog-book-page-right {
-  background: linear-gradient(270deg, #FFFFFF 0%, #FDFCFB 90%, #F5F2EE 100%);
+  background: #FFFFFF;
 }
 
 .blog-folio-row {

@@ -381,6 +381,14 @@
       desc: 'Students and faculty from the Department of Electrical and Electronics Engineering, School of Engineering and Technology, IIMT University, Meerut during an industrial visit to Sundak Solar Solutions Pvt. Ltd. on 5th December 2026.',
       tags: ['IIMT University', 'Industrial Visit', 'Solar Energy', 'Dec 2026']
     },
+    techDayMay2026: {
+      kicker: 'CSIR Event · May 2026',
+      title: 'National Technology Day — Monthly Technology Transfer Program',
+      img: 'assets/real/csir-national-tech-day-may-2026.jpg',
+      alt: 'Group photograph on stage at the CSIR Monthly Technology Transfer Program and National Technology Day event in May 2026',
+      desc: 'Participants gathered on stage during the CSIR Monthly Technology Transfer Program (May 2026) celebrating National Technology Day.',
+      tags: ['CSIR', 'National Technology Day', 'Technology Transfer', 'May 2026']
+    },
     certificate: {
       kicker: 'Official Certificate',
       title: 'CSIR-CBRI Certificate of Technology Transferred',

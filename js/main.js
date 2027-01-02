@@ -1310,7 +1310,7 @@
       if (result.state === 'sent') {
         if (formStatus) {
           formStatus.className = 'form-status is-success';
-          formStatus.textContent = `Enquiry sent directly to ${FORM_RECIPIENT_EMAIL}. Our team will respond shortly.`;
+          formStatus.textContent = 'Thank you! Your enquiry has been sent. Our team will respond shortly.';
         }
         contactForm.reset();
         return;
@@ -1327,7 +1327,7 @@
       renderFallbackStatus(
         formStatus,
         'Direct sending is unavailable right now. ',
-        `Open pre-filled email to ${FORM_RECIPIENT_EMAIL} \u2192`,
+        'Open pre-filled email draft \u2192',
         mailtoUrl
       );
     });
@@ -1467,7 +1467,7 @@
       if (result.state === 'sent') {
         if (careerStatus) {
           careerStatus.className = 'form-status is-success';
-          careerStatus.textContent = `Application sent directly to ${FORM_RECIPIENT_EMAIL}. Thank you for applying!`;
+          careerStatus.textContent = 'Thank you for applying! Your application has been sent. Our team will respond shortly.';
         }
         careerForm.reset();
         return;
@@ -1484,7 +1484,7 @@
       renderFallbackStatus(
         careerStatus,
         'Direct sending is unavailable right now. ',
-        `Open pre-filled email to ${FORM_RECIPIENT_EMAIL} & attach your CV \u2192`,
+        'Open pre-filled email draft & attach your CV \u2192',
         mailtoUrl
       );
     });

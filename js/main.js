@@ -1137,9 +1137,12 @@
   });
 
   /* -------------------------------------------------------------------------
-     Honest Project Enquiry Form (Inline Validation, Honeypot + Real Mailto Draft)
-     Note: Static website has no server backend, so we never fake success.
+     Project Enquiry & Careers Forms (Cloudflare Worker /api/submit + Mailto Fallback)
+     Delivers directly to vipin.duhoon@yuvabharattechnologies.com via Cloudflare
+     Email Service when deployed; falls back gracefully to a pre-filled mailto
+     draft if the API endpoint is unreachable (e.g. offline or local static server).
      ------------------------------------------------------------------------- */
+  const FORM_ENDPOINT = '/api/submit';
   const FORM_RECIPIENT_EMAIL = 'vipin.duhoon@yuvabharattechnologies.com';
   const formatSubmissionTime = () => {
     try {
@@ -1150,6 +1153,34 @@
   };
   const EMAIL_RULE = '============================================================';
   const EMAIL_SUBRULE = '------------------------------------------------------------';
+
+  const submitFormToEndpoint = async (payload) => {
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const contentType = response.headers.get('Content-Type') || '';
+      const data = contentType.includes('application/json') ? await response.json().catch(() => null) : null;
+      if (response.ok && data?.ok) return { state: 'sent' };
+      if (response.status === 400 && data?.error) return { state: 'validation_error', error: data.error };
+      return { state: 'fallback' };
+    } catch {
+      return { state: 'fallback' };
+    }
+  };
+
+  const renderFallbackStatus = (statusEl, leadText, linkText, mailtoUrl) => {
+    if (!statusEl) return;
+    statusEl.className = 'form-status is-info';
+    const draftLink = document.createElement('a');
+    draftLink.href = mailtoUrl;
+    draftLink.className = 'link-inline';
+    draftLink.style.marginLeft = '4px';
+    draftLink.textContent = linkText;
+    statusEl.replaceChildren(document.createTextNode(leadText), draftLink);
+  };
 
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
@@ -1171,7 +1202,7 @@
       el?.addEventListener('input', () => setFieldError(el, `${id}Error`, ''));
     });
 
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       // Honeypot spam trap: silently abort if populated by bots
       const hp = contactForm.querySelector('input[name="_gotcha"]')?.value.trim();
@@ -1224,7 +1255,7 @@
       const origLabel = contactSubmitBtn?.textContent || 'Get Expert Advice →';
       if (contactSubmitBtn) {
         contactSubmitBtn.disabled = true;
-        contactSubmitBtn.textContent = 'Preparing email draft…';
+        contactSubmitBtn.textContent = 'Sending enquiry…';
       }
 
       const subjectText = `[Project Enquiry] ${category} | ${company || name}${stage ? ` (${stage})` : ''}`;
@@ -1258,25 +1289,47 @@
       ];
       const mailtoUrl = `mailto:${FORM_RECIPIENT_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(lines.join('\n'))}`;
 
-      setTimeout(() => {
-        if (contactSubmitBtn) {
-          contactSubmitBtn.disabled = false;
-          contactSubmitBtn.textContent = origLabel;
-        }
+      const result = await submitFormToEndpoint({
+        formType: 'contact',
+        _gotcha: hp,
+        name,
+        email,
+        company,
+        phone: visitorPhone,
+        category,
+        stage,
+        docRef,
+        message,
+      });
+
+      if (contactSubmitBtn) {
+        contactSubmitBtn.disabled = false;
+        contactSubmitBtn.textContent = origLabel;
+      }
+
+      if (result.state === 'sent') {
         if (formStatus) {
-          formStatus.className = 'form-status is-info';
-          const draftLink = document.createElement('a');
-          draftLink.href = mailtoUrl;
-          draftLink.className = 'link-inline';
-          draftLink.style.marginLeft = '4px';
-          draftLink.textContent = `Open pre-filled email to ${FORM_RECIPIENT_EMAIL} \u2192`;
-          formStatus.replaceChildren(
-            document.createTextNode('Draft ready! Because this is a static website, no message is auto-sent. '),
-            draftLink
-          );
+          formStatus.className = 'form-status is-success';
+          formStatus.textContent = `Enquiry sent directly to ${FORM_RECIPIENT_EMAIL}. Our team will respond shortly.`;
         }
-        window.location.href = mailtoUrl;
-      }, 220);
+        contactForm.reset();
+        return;
+      }
+
+      if (result.state === 'validation_error') {
+        if (formStatus) {
+          formStatus.className = 'form-status is-error';
+          formStatus.textContent = result.error;
+        }
+        return;
+      }
+
+      renderFallbackStatus(
+        formStatus,
+        'Direct sending is unavailable right now. ',
+        `Open pre-filled email to ${FORM_RECIPIENT_EMAIL} \u2192`,
+        mailtoUrl
+      );
     });
   }
 
@@ -1306,7 +1359,7 @@
       el?.addEventListener('input', () => setFieldError(el, `${id}Error`, ''));
     });
 
-    careerForm.addEventListener('submit', (e) => {
+    careerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const hp = careerForm.querySelector('input[name="_gotcha"]')?.value.trim();
       if (hp) return;
@@ -1359,7 +1412,7 @@
       const origLabel = careerSubmitBtn?.textContent || 'Submit Application →';
       if (careerSubmitBtn) {
         careerSubmitBtn.disabled = true;
-        careerSubmitBtn.textContent = 'Preparing application draft…';
+        careerSubmitBtn.textContent = 'Sending application…';
       }
 
       const subjectText = `[Career Application] ${role} | ${name}${exp ? ` (${exp})` : ''}`;
@@ -1394,25 +1447,46 @@
       ];
       const mailtoUrl = `mailto:${FORM_RECIPIENT_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(lines.join('\n'))}`;
 
-      setTimeout(() => {
-        if (careerSubmitBtn) {
-          careerSubmitBtn.disabled = false;
-          careerSubmitBtn.textContent = origLabel;
-        }
+      const result = await submitFormToEndpoint({
+        formType: 'career',
+        _gotcha: hp,
+        name,
+        email,
+        phone,
+        role,
+        exp,
+        resumeRef,
+        note,
+      });
+
+      if (careerSubmitBtn) {
+        careerSubmitBtn.disabled = false;
+        careerSubmitBtn.textContent = origLabel;
+      }
+
+      if (result.state === 'sent') {
         if (careerStatus) {
-          careerStatus.className = 'form-status is-info';
-          const draftLink = document.createElement('a');
-          draftLink.href = mailtoUrl;
-          draftLink.className = 'link-inline';
-          draftLink.style.marginLeft = '4px';
-          draftLink.textContent = `Open pre-filled email to ${FORM_RECIPIENT_EMAIL} & attach your CV \u2192`;
-          careerStatus.replaceChildren(
-            document.createTextNode('Application draft ready! Because this is a static website, no application is auto-sent. '),
-            draftLink
-          );
+          careerStatus.className = 'form-status is-success';
+          careerStatus.textContent = `Application sent directly to ${FORM_RECIPIENT_EMAIL}. Thank you for applying!`;
         }
-        window.location.href = mailtoUrl;
-      }, 220);
+        careerForm.reset();
+        return;
+      }
+
+      if (result.state === 'validation_error') {
+        if (careerStatus) {
+          careerStatus.className = 'form-status is-error';
+          careerStatus.textContent = result.error;
+        }
+        return;
+      }
+
+      renderFallbackStatus(
+        careerStatus,
+        'Direct sending is unavailable right now. ',
+        `Open pre-filled email to ${FORM_RECIPIENT_EMAIL} & attach your CV \u2192`,
+        mailtoUrl
+      );
     });
   }
 

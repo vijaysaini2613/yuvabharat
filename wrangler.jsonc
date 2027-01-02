@@ -1,0 +1,27 @@
+{
+  "name": "yuva-bharat-technologies",
+  "main": "worker/index.js",
+  "compatibility_date": "2027-01-02",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "vipin.duhoon@yuvabharattechnologies.com"
+    }
+  ],
+  "vars": {
+    "RECIPIENT_EMAIL": "vipin.duhoon@yuvabharattechnologies.com",
+    "SENDER_EMAIL": "noreply@yuvabharattechnologies.com",
+    "SENDER_NAME": "Yuva Bharat Technologies Website"
+  }
+}

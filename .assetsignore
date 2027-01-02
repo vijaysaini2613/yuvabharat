@@ -1,0 +1,16 @@
+# Backend Worker, config, and repository files (never serve publicly)
+worker/
+wrangler.jsonc
+wrangler.json
+wrangler.toml
+package.json
+package-lock.json
+node_modules/
+.git/
+.gitignore
+.assetsignore
+.nojekyll
+README.md
+*.html.bak
+prototyping-lab.html
+tilt-vibration-system.html

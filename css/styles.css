@@ -493,13 +493,13 @@ button, input, select, textarea {
 .nav-wrap {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 18px;
 }
 
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 16px;
 }
 
 .nav-link {

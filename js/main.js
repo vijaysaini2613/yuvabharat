@@ -1138,8 +1138,19 @@
 
   /* -------------------------------------------------------------------------
      Honest Project Enquiry Form (Inline Validation, Honeypot + Real Mailto Draft)
-     Note: Static GitHub Pages has no server backend, so we never fake success.
+     Note: Static website has no server backend, so we never fake success.
      ------------------------------------------------------------------------- */
+  const FORM_RECIPIENT_EMAIL = 'vipin.duhoon@yuvabharattechnologies.com';
+  const formatSubmissionTime = () => {
+    try {
+      return new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+    } catch {
+      return new Date().toISOString();
+    }
+  };
+  const EMAIL_RULE = '============================================================';
+  const EMAIL_SUBRULE = '------------------------------------------------------------';
+
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   const contactSubmitBtn = document.getElementById('contactSubmitBtn');
@@ -1216,23 +1227,36 @@
         contactSubmitBtn.textContent = 'Preparing email draft…';
       }
 
-      const subject = encodeURIComponent(`[${category}] Enquiry — ${company || name} (${stage})`);
+      const subjectText = `[Project Enquiry] ${category} | ${company || name}${stage ? ` (${stage})` : ''}`;
       const lines = [
-        `Name: ${name}`,
-        `Work Email: ${email}`,
-        `Company: ${company || '—'}`,
-        `Callback Phone: ${visitorPhone || '—'}`,
-        `Project Category: ${category}`,
-        `Project Stage: ${stage}`,
-        `Document / Spec Reference: ${docRef || '—'}`,
+        EMAIL_RULE,
+        'PROJECT ENQUIRY | YUVA BHARAT TECHNOLOGIES',
+        EMAIL_RULE,
         '',
-        'Project Description:',
+        'CONTACT DETAILS',
+        EMAIL_SUBRULE,
+        `Full Name         : ${name}`,
+        `Work Email        : ${email}`,
+        `Company / Org     : ${company || 'Not provided'}`,
+        `Callback Phone    : ${visitorPhone || 'Not provided'}`,
+        '',
+        'PROJECT DETAILS',
+        EMAIL_SUBRULE,
+        `Category          : ${category}`,
+        `Project Stage     : ${stage || 'Not specified'}`,
+        `Spec / Doc Ref    : ${docRef || 'Not provided'}`,
+        '',
+        'PROJECT DESCRIPTION',
+        EMAIL_SUBRULE,
         message,
         '',
-        '(Attach any supporting PDFs, schematics, or RFQs directly before sending.)'
+        EMAIL_SUBRULE,
+        'Attachment Note   : Please attach any supporting PDFs, schematics, or RFQs before sending.',
+        'Submitted From    : Contact Form (yuvabharattechnologies.com/contact/)',
+        `Prepared On       : ${formatSubmissionTime()}`,
+        EMAIL_RULE
       ];
-      const body = encodeURIComponent(lines.join('\n'));
-      const mailtoUrl = `mailto:projects@yuvabharattechnologies.com?subject=${subject}&body=${body}`;
+      const mailtoUrl = `mailto:${FORM_RECIPIENT_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(lines.join('\n'))}`;
 
       setTimeout(() => {
         if (contactSubmitBtn) {
@@ -1245,9 +1269,9 @@
           draftLink.href = mailtoUrl;
           draftLink.className = 'link-inline';
           draftLink.style.marginLeft = '4px';
-          draftLink.textContent = 'Open pre-filled email to projects@yuvabharattechnologies.com \u2192';
+          draftLink.textContent = `Open pre-filled email to ${FORM_RECIPIENT_EMAIL} \u2192`;
           formStatus.replaceChildren(
-            document.createTextNode('Draft ready! Because this site runs on static GitHub Pages, no message is auto-sent. '),
+            document.createTextNode('Draft ready! Because this is a static website, no message is auto-sent. '),
             draftLink
           );
         }
@@ -1338,23 +1362,37 @@
         careerSubmitBtn.textContent = 'Preparing application draft…';
       }
 
-      const subject = encodeURIComponent(`[Career Application] ${role} — ${name} (${exp})`);
+      const subjectText = `[Career Application] ${role} | ${name}${exp ? ` (${exp})` : ''}`;
       const lines = [
-        `Applicant Name: ${name}`,
-        `Email: ${email}`,
-        ...(phone ? [`Phone: ${phone}`] : []),
-        `Role / Track: ${role}`,
-        `Experience Level: ${exp}`,
-        ...(city ? [`Location: ${city}`] : []),
-        ...(portfolio ? [`Portfolio / LinkedIn / GitHub: ${portfolio}`] : []),
-        ...(resumeRef ? [`Resume / Portfolio Link: ${resumeRef}`] : []),
+        EMAIL_RULE,
+        'CAREER APPLICATION | YUVA BHARAT TECHNOLOGIES',
+        EMAIL_RULE,
         '',
-        'Introduction & Relevant Work:',
+        'CANDIDATE DETAILS',
+        EMAIL_SUBRULE,
+        `Full Name          : ${name}`,
+        `Email Address      : ${email}`,
+        `Phone Number       : ${phone || 'Not provided'}`,
+        ...(city ? [`Current Location   : ${city}`] : []),
+        '',
+        'ROLE & PROFILE',
+        EMAIL_SUBRULE,
+        `Role / Track       : ${role}`,
+        `Experience Level   : ${exp || 'Not specified'}`,
+        ...(portfolio ? [`Portfolio / Links  : ${portfolio}`] : []),
+        `Resume / Portfolio : ${resumeRef || 'Not provided'}`,
+        '',
+        'INTRODUCTION & RELEVANT WORK',
+        EMAIL_SUBRULE,
         note,
         '',
-        '(Attach your Resume/CV PDF directly to this email before sending.)'
+        EMAIL_SUBRULE,
+        'Attachment Note    : Please attach your Resume / CV (PDF) before sending.',
+        'Submitted From     : Careers Form (yuvabharattechnologies.com/careers/)',
+        `Prepared On        : ${formatSubmissionTime()}`,
+        EMAIL_RULE
       ];
-      const mailtoUrl = `mailto:projects@yuvabharattechnologies.com?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
+      const mailtoUrl = `mailto:${FORM_RECIPIENT_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(lines.join('\n'))}`;
 
       setTimeout(() => {
         if (careerSubmitBtn) {
@@ -1367,9 +1405,9 @@
           draftLink.href = mailtoUrl;
           draftLink.className = 'link-inline';
           draftLink.style.marginLeft = '4px';
-          draftLink.textContent = 'Open pre-filled email & attach your CV \u2192';
+          draftLink.textContent = `Open pre-filled email to ${FORM_RECIPIENT_EMAIL} & attach your CV \u2192`;
           careerStatus.replaceChildren(
-            document.createTextNode('Application draft ready! Because this site runs on static GitHub Pages, no application is auto-sent. '),
+            document.createTextNode('Application draft ready! Because this is a static website, no application is auto-sent. '),
             draftLink
           );
         }
